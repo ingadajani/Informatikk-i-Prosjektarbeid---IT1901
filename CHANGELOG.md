@@ -1,5 +1,8 @@
 11.09.2024:
+    
+    
     // Før Multi-Module
+    
     Opprettet et nytt Maven Prosjekt med archetype-javafx org.openjfx
     ProsjektNavn: "gruppe25",
     Modul: "gruppe25.app",
