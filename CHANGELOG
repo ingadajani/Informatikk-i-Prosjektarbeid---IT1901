@@ -1,6 +1,0 @@
-11.09.2024:
-    Opprettet et nytt Maven Prosjekt med archetype-javafx org.openjfx
-    ProsjektNavn: "gruppe25",
-    Modul: "gruppe25.app",
-    Pakke: "gruppe25.app"
-    
