@@ -1,9 +1,9 @@
 11.09.2024:
-// Før Multi-Module
-Opprettet et nytt Maven Prosjekt med archetype-javafx org.openjfx
-ProsjektNavn: "gruppe25",
-Modul: "gruppe25.app",
-Pakke: "gruppe25.app"
+    // Før Multi-Module
+    Opprettet et nytt Maven Prosjekt med archetype-javafx org.openjfx
+    ProsjektNavn: "gruppe25",
+    Modul: "gruppe25.app",
+    Pakke: "gruppe25.app"
 
     // 16:30 Endrer hele mappestrukturen s.a den har en multi-module løsning der man kan separere kode
 
