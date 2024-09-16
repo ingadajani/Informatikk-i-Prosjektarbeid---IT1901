@@ -17,7 +17,7 @@ public class RepsAndRecordsUI extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("newUser"), 320, 568);
+        scene = new Scene(loadFXML("newWorkout"), 320, 568);
         stage.setScene(scene);
         stage.show();
     }
