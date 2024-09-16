@@ -1,0 +1,46 @@
+package com.gruppe25;
+
+import java.io.IOException;
+
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.ListCell;
+import javafx.scene.layout.HBox;
+
+public class CustomListCell extends ListCell<Exercise> {
+    
+    private HBox root;
+    private exerciseComponentController controller;
+
+
+    public CustomListCell() {
+        
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseListComponent.fxml"));
+            root = loader.load();
+            controller = loader.getController();
+
+            controller.getRemoveButton().setOnAction(e -> {
+                getListView().getItems().remove(getItem());
+            });
+            
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    protected void updateItem(Exercise exercise, boolean empty) {
+        super.updateItem(exercise, empty);
+
+        if (empty || exercise == null) {
+            setText(null);
+            setGraphic(null);
+        } else {
+            controller.setExerciseNameLabel(exercise.getName());
+            controller.setTargetMuscleLabel(exercise.getMuscle());
+            setGraphic(root);
+        }
+    }
+
+
+}
