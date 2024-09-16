@@ -1,7 +1,7 @@
 package com.gruppe25;
 
 /**
- * 
+ * Exercise
  *
  */
 

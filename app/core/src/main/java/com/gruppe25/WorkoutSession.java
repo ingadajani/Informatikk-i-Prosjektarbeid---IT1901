@@ -1,4 +1,4 @@
-package main.java.com.gruppe25;
+package com.gruppe25;
 
 import java.util.*;
 

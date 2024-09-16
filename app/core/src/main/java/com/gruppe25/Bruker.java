@@ -1,6 +1,11 @@
-package main.java.com.gruppe25;
+package com.gruppe25;
 
-import java.util.*;
+/**
+ * Bruker
+ *
+ */
+
+ import java.util.*;
 
 public class Bruker {
     String name;
