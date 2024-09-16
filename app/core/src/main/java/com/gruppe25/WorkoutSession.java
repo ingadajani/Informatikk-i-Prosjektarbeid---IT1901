@@ -2,8 +2,6 @@ package com.gruppe25;
 
 import java.util.*;
 
-import com.gruppe25.Exercise;
-
 public class WorkoutSession {
     String name;
     enum typeEnum {CARDIO, STYRKE};
