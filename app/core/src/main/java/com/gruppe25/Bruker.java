@@ -35,4 +35,7 @@ public class Bruker {
             throw new NullPointerException();
         }
     }
+    public String getName(){
+        return this.name;
+    }
 }
