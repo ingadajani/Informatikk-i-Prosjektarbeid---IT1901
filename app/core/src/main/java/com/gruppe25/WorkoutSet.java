@@ -1,5 +1,7 @@
 package main.java.com.gruppe25;
 
+import com.gruppe25.Exercise;
+
 /**
  * 
  *

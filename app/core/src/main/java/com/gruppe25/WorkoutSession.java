@@ -1,5 +1,7 @@
 package main.java.com.gruppe25;
 
+import java.util.*;
+
 import com.gruppe25.Exercise;
 
 public class WorkoutSession {
@@ -14,15 +16,17 @@ public class WorkoutSession {
     public WorkoutSession(String n, typeEnum t, intensEnum i){
         this.name = n;
         this.type = t;
-        this.intens = i;
+        this.intensitet = i;
     }
 
     public void addWorkoutSet(WorkoutSet wset){
-        this.workoutSession[wset.getExercise()] = wset;
+        List<WorkoutSet> ex = this.workoutSession.get(wset.getExercise());
+        ex.add(wset);
+        workoutSession.put(wset.getExercise(),ex);
     }
     public void removeWorkoutSet(WorkoutSet wset){
         try{
-            workoutSession.remove(wset);
+            workoutSession.remove(wset.getExercise());
         }catch (NullPointerException e){
             
         }
@@ -30,14 +34,14 @@ public class WorkoutSession {
     public String getName(){
         return this.name;
     }
-    
+
     //Hvis man ønsker å endre noen av øvelsene underveis
 
-    public WorkoutSet getSet(Exercise ex){
+    public List<WorkoutSet> getSet(Exercise ex){
         try{
-            return this.workoutSession.get(ex);
+            return  this.workoutSession.get(ex);
         }catch (NullPointerException e){
-
+            throw new NullPointerException();
         }
     }
 }
