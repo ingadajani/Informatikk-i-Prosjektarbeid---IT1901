@@ -3,6 +3,7 @@ package com.gruppe25;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 import javafx.util.Callback;
 
 public class ExerciseSetsController {
@@ -39,5 +40,11 @@ public class ExerciseSetsController {
 
     public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
         this.newWorkoutController = newWorkoutController;
+    }
+
+    @FXML
+    void handleReturnButton() {
+        Stage stage = (Stage) warmupListView.getScene().getWindow();
+        stage.close();
     }
 }

@@ -17,7 +17,7 @@
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink alignment="BOTTOM_LEFT" prefHeight="70.0" prefWidth="275.0" text="Tilbake" underline="true">
+            <Hyperlink fx:id="returnButton" alignment="BOTTOM_LEFT" onAction="#handleReturnButton" prefHeight="70.0" prefWidth="275.0" text="Tilbake" underline="true">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
