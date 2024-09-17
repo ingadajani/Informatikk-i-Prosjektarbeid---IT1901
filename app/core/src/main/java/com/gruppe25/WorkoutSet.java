@@ -1,7 +1,5 @@
 package com.gruppe25;
 
-import com.gruppe25.Exercise;
-
 /**
  * WorkoutSet
  *
