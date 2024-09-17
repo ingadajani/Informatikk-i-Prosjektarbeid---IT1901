@@ -10,11 +10,12 @@ package com.gruppe25;
 public class Bruker {
     String name;
     String password;
-    Map<String, WorkoutSession> brukerworkouts;
+    HashMap<String, WorkoutSession> brukerworkouts;
 
     public Bruker(String n, String p){
         this.name = n;
         this.password = p;
+        this.brukerworkouts = new HashMap<>();
     }
     public void addSession(WorkoutSession wsession){
         this.brukerworkouts.put(wsession.getName(), wsession);

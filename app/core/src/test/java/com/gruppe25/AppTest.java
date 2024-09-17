@@ -20,13 +20,13 @@ public class AppTest {
     public void start(){
         this.bruker = new Bruker("Inga Dajani", "passord123");
 
-        Exercise exercise1 = new Exercise("Pushups", ARMER, COMPOUND, PUSH);
-        Exercise exercise2 = new Exercise("Situps", MAGE, COMPOUND, PULL);
+        Exercise exercise1 = new Exercise("Pushups", Purpose.ARMER, Mechanics.COMPOUND, Kraft.PUSH);
+        Exercise exercise2 = new Exercise("Situps", Purpose.MAGE, Mechanics.COMPOUND, Kraft.PULL);
 
         WorkoutSet wset1 = new WorkoutSet(exercise1, 60, 10);
         WorkoutSet wset2 = new WorkoutSet(exercise2, 30, 15);
 
-        WorkoutSession wsession1 = new WorkoutSession("Styrketrening", STYRKE, MIDDELS);
+        WorkoutSession wsession1 = new WorkoutSession("Styrketrening", Type.STYRKE, Intens.MIDDELS);
 
         wsession1.addWorkoutSet(wset1);
         wsession1.addWorkoutSet(wset2);

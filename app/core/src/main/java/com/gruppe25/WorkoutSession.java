@@ -4,23 +4,28 @@ import java.util.*;
 
 public class WorkoutSession {
     String name;
-    enum typeEnum {CARDIO, STYRKE};
-    enum intensEnum {LAV, MIDDELS, HØY}
-    typeEnum type;
-    intensEnum intensitet;
+    Type type;
+    Intens intensitet;
 
-    Map<Exercise, List<WorkoutSet>> workoutSession;
+    HashMap<Exercise, ArrayList<WorkoutSet>> workoutSession;
     
-    public WorkoutSession(String n, typeEnum t, intensEnum i){
+    public WorkoutSession(String n, Type t, Intens i){
         this.name = n;
         this.type = t;
         this.intensitet = i;
+        this.workoutSession = new HashMap<Exercise, ArrayList<WorkoutSet>>();
     }
 
     public void addWorkoutSet(WorkoutSet wset){
-        List<WorkoutSet> ex = this.workoutSession.get(wset.getExercise());
-        ex.add(wset);
-        workoutSession.put(wset.getExercise(),ex);
+        if (workoutSession.isEmpty()||(!this.workoutSession.keySet().contains(wset.getExercise()))){
+            ArrayList<WorkoutSet> workoutsets = new ArrayList<>();
+            workoutsets.add(wset);
+            this.workoutSession.put(wset.getExercise(), workoutsets);
+        }else{
+            ArrayList<WorkoutSet> ex = this.workoutSession.get(wset.getExercise());
+            ex.add(wset);
+            workoutSession.put(wset.getExercise(),ex);
+        }
     }
     public void removeWorkoutSet(WorkoutSet wset){
         try{
