@@ -40,7 +40,7 @@ public class WorkoutSession {
 
     //Hvis man ønsker å endre noen av øvelsene underveis
 
-    public List<WorkoutSet> getSet(Exercise ex){
+    public List<WorkoutSet> getSets(Exercise ex){
         try{
             return  this.workoutSession.get(ex);
         }catch (NullPointerException e){
