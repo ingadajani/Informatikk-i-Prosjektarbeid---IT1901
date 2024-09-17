@@ -2,14 +2,21 @@ package com.gruppe25;
 
 import java.io.IOException;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import javafx.util.Callback;
+import javafx.util.Duration;
+
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class NewWorkoutController {
     
@@ -19,6 +26,13 @@ public class NewWorkoutController {
     @FXML
     private ListView<Exercise> exerciseListView;
 
+    @FXML
+    private Label clockLabel;
+
+    private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+    
+    private LocalTime currentTime = LocalTime.of(0, 0, 0);
+
     //FXML METHODS
 
     @FXML
@@ -26,33 +40,36 @@ public class NewWorkoutController {
         exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new CustomListCell(false);
+                return new ExerciseListCell(false);
             }
         });
+
+        startClock();
 
 
         exerciseListView.getItems().add(new Exercise("Push-ups", "Chest"));
         exerciseListView.getItems().add(new Exercise("Jogging", "Legs"));
 
-        // exerciseListView.setOnMouseClicked(event -> {
-        //     Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
-        //     if (selectedExercise != null) {
+        exerciseListView.setOnMouseClicked(event -> {
+            Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
+            if (selectedExercise != null) {
 
-        //         try {
-        //         FXMLLoader loader = new FXMLLoader(getClass().getResource("exercise.fxml"));
-        //         Parent root = loader.load();
+                try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
+                Parent root = loader.load();
 
-        //         ExerciseController exerciseController = loader.getController();
+                ExerciseSetsController exerciseSetsController = loader.getController();
+                exerciseSetsController.setNewWorkoutController(this);
 
-        //         Stage stage = new Stage();
-        //         stage.setScene(new Scene(root));
-        //         stage.show();
+                Stage stage = new Stage();
+                stage.setScene(new Scene(root));
+                stage.show();
 
-        //         } catch (IOException e) {
-        //             e.printStackTrace();
-        //         }
-        //     }
-        // });
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        });
     }
 
     public void addExerciseToWorkoutSession(Exercise exercise) {
@@ -93,5 +110,16 @@ public class NewWorkoutController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void startClock() {
+        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+            currentTime = currentTime.plusSeconds(1);
+            clockLabel.setText(currentTime.format(timeFormatter));
+        }));
+
+        // Run the timeline indefinitely
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
     }
 }

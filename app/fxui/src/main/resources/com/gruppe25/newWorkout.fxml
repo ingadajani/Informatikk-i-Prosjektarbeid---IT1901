@@ -36,7 +36,7 @@
          </children>
       </HBox>
       <Line endX="320.0" />
-      <Label alignment="CENTER" prefWidth="320.0" text="Label" />
+      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" />
       <Line endX="320.0" />
       <Button mnemonicParsing="false" onAction="#handleAddExercise" prefHeight="26.0" prefWidth="335.0" text="+ Add exercise">
          <VBox.margin>

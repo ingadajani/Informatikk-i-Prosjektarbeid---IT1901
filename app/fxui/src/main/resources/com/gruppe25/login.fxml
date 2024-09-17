@@ -51,7 +51,7 @@
             <Insets top="5.0" />
          </VBox.margin>
       </Hyperlink>
-      <Hyperlink prefHeight="24.0" prefWidth="358.0" text="Opprett Ny Bruker">
+      <Hyperlink onAction="#handleNewUser" prefHeight="24.0" prefWidth="358.0" text="Opprett Ny Bruker">
          <padding>
             <Insets left="30.0" />
          </padding>

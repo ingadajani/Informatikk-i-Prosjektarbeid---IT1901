@@ -17,7 +17,6 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gruppe25.MainPageController">
    <center>
       <TabPane prefHeight="366.0" prefWidth="320.0" side="BOTTOM" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
@@ -114,7 +113,6 @@
                               </Hyperlink>
                            </children>
                         </HBox>
-                        <Line endX="320.0" />
                      </children>
                   </AnchorPane>
               </content>
@@ -143,7 +141,6 @@
                               </Hyperlink>
                            </children>
                         </HBox>
-                        <Line endX="320.0" />
                      </children>
                   </AnchorPane>
             </content>
@@ -167,7 +164,6 @@
                               </Label>
                            </children>
                         </HBox>
-                        <Line endX="320.0" AnchorPane.bottomAnchor="470.0" AnchorPane.leftAnchor="-0.5" AnchorPane.rightAnchor="-0.19999999999998863" AnchorPane.topAnchor="-0.5" />
                      </children>
                   </AnchorPane>
               </content>

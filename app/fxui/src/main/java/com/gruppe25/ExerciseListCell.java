@@ -6,14 +6,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 
-public class CustomListCell extends ListCell<Exercise> {
+public class ExerciseListCell extends ListCell<Exercise> {
     
     private HBox root;
     private ExerciseComponentController controller;
     private boolean hideRemoveButton;
 
 
-    public CustomListCell(boolean hideRemoveButton) {
+    public ExerciseListCell(boolean hideRemoveButton) {
         this.hideRemoveButton = hideRemoveButton;
         
         try {

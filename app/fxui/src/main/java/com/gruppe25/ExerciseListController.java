@@ -27,7 +27,7 @@ public class ExerciseListController {
          exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new CustomListCell(true);
+                return new ExerciseListCell(true);
             }
         });
         // Load the saved exercises into the ListView

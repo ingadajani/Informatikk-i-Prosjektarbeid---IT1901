@@ -15,4 +15,13 @@ public class LoginController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    void handleNewUser() {
+        try {
+            RepsAndRecordsUI.setRoot("newUser");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
