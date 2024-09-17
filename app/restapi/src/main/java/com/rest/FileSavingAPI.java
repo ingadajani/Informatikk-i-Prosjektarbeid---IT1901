@@ -1,14 +1,12 @@
 package com.rest;
 
 import java.io.IOException;
-import java.util.List;
-import com.gruppe25.WorkoutSession; 
+import com.gruppe25.Bruker;
+
 
 public interface FileSavingAPI {
-
-    // Save all workout sessions to a file
-    void saveWorkoutSessions(List<WorkoutSession> sessions) throws IOException;
-
-    // Load all workout sessions from a file
-    List<WorkoutSession> loadWorkoutSessions() throws IOException;
+    void saveAllUsers(String fileName) throws IOException;
+    void loadAllUsers(String fileName) throws IOException;
+    void saveUser(Bruker bruker, String fileName) throws IOException;
+    void loadUser(String username, String fileName) throws IOException;
 }
