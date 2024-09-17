@@ -11,6 +11,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
@@ -31,7 +32,7 @@ public class NewWorkoutController {
 
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
     
-    private LocalTime currentTime = LocalTime.of(0, 0, 0);
+    private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
 
     //FXML METHODS
 
@@ -63,6 +64,7 @@ public class NewWorkoutController {
 
                 Stage stage = new Stage();
                 stage.setScene(new Scene(root));
+                stage.initModality(Modality.NONE);
                 stage.show();
 
                 } catch (IOException e) {
@@ -114,8 +116,8 @@ public class NewWorkoutController {
 
     private void startClock() {
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            currentTime = currentTime.plusSeconds(1);
-            clockLabel.setText(currentTime.format(timeFormatter));
+            currentTimeTotal = currentTimeTotal.plusSeconds(1);
+            clockLabel.setText(currentTimeTotal.format(timeFormatter));
         }));
 
         // Run the timeline indefinitely

@@ -29,8 +29,8 @@
          </children>
       </HBox>
       <Line endX="320.0" />
-      <Label alignment="CENTER" prefWidth="320.0" text="EXERCISE" />
-      <Label alignment="CENTER" prefWidth="320.0" text="CLOCK" />
+      <Label fx:id="exerciseLabel" alignment="CENTER" prefWidth="320.0" text="EXERCISE" />
+      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" />
       <Line endX="320.0" />
       <ScrollPane hbarPolicy="NEVER" prefHeight="459.0" prefWidth="320.0">
          <content>

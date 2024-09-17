@@ -35,5 +35,5 @@ public class RepsAndRecordsUI extends Application {
         launch();
     }
 
-    
+
 }
