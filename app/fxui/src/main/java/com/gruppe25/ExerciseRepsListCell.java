@@ -9,6 +9,8 @@ import javafx.scene.layout.HBox;
 public class ExerciseRepsListCell extends ListCell<WorkoutSet> {
     
 
+    // TODO: Kan flytte denne klassen over til fxutility mappe //
+
     private HBox root;
     private RepsAndKilosComponentController controller;
 

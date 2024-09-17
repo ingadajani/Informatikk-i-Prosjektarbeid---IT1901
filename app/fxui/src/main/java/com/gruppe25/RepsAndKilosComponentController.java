@@ -15,20 +15,24 @@ public class RepsAndKilosComponentController {
     @FXML
     private TextField repsTextField;
 
+    // TODO //
+    
+    @FXML
+    void handleRemoveButton() {
+        
+    }
+
+    // METODER
+
     public Button getRemoveButton() {
         return removeButton;
     }
-
+    
     public void setKilosLabel(String kilos) {
         kilosTextField.setText(kilos);
     }
-
+    
     public void setRepsLabel(String reps) {
         repsTextField.setText(reps);
-    }
-
-    @FXML
-    void handleRemoveButton() {
-
     }
 }

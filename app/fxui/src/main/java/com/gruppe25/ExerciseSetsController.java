@@ -57,9 +57,7 @@ public class ExerciseSetsController {
         startClock();
     }
 
-    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
-        this.newWorkoutController = newWorkoutController;
-    }
+    
 
     @FXML
     void handleReturnButton() {
@@ -73,8 +71,13 @@ public class ExerciseSetsController {
             clockLabel.setText(currentTime.format(timeFormatter));
         }));
 
-        // Run the timeline indefinitely
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
+    }
+
+    // METODER
+
+    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
+        this.newWorkoutController = newWorkoutController;
     }
 }

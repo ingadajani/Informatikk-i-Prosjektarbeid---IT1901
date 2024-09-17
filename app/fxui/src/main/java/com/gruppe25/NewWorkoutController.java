@@ -20,9 +20,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 public class NewWorkoutController {
-    
 
-    //FXML FIELDS
+    // FXML FIELDS
 
     @FXML
     private ListView<Exercise> exerciseListView;
@@ -31,14 +30,20 @@ public class NewWorkoutController {
     private Label clockLabel;
 
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
-    
+
     private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
 
-    //FXML METHODS
+    // FXML METHODS
+
+    /*
+     * Denne metoden initialiserer ListView s.a man kan bruke egendefinerte FXML celler
+     * Når man trykker på en celle, åpnes et nytt vindu der man skal kunne skrive inn KILO og REPS per sett.
+     * SE [ExerciseSetsController]
+     */
 
     @FXML
     private void initialize() {
-        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
+        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() { // Linje 40-45 generert ved hjelp av ChatGPT for å kunne lage egendefinerte ListView Celler
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
                 return new ExerciseListCell(false);
@@ -47,25 +52,26 @@ public class NewWorkoutController {
 
         startClock();
 
-
         exerciseListView.getItems().add(new Exercise("Push-ups", "Chest"));
         exerciseListView.getItems().add(new Exercise("Jogging", "Legs"));
+
+        // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
             Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
 
                 try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
-                Parent root = loader.load();
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
+                    Parent root = loader.load();
 
-                ExerciseSetsController exerciseSetsController = loader.getController();
-                exerciseSetsController.setNewWorkoutController(this);
+                    ExerciseSetsController exerciseSetsController = loader.getController();
+                    exerciseSetsController.setNewWorkoutController(this);
 
-                Stage stage = new Stage();
-                stage.setScene(new Scene(root));
-                stage.initModality(Modality.NONE);
-                stage.show();
+                    Stage stage = new Stage();
+                    stage.setScene(new Scene(root));
+                    stage.initModality(Modality.NONE);
+                    stage.show();
 
                 } catch (IOException e) {
                     e.printStackTrace();
@@ -74,10 +80,11 @@ public class NewWorkoutController {
         });
     }
 
-    public void addExerciseToWorkoutSession(Exercise exercise) {
-        exerciseListView.getItems().add(exercise);
-    }
-
+    /*
+     * Åpner et nytt vindu med exercises,
+     * her skal alle exercises i databasen vises.
+     * Når man trykker på en øvelse i databasen, legges den til i nåværende økt
+     */
 
     @FXML
     private void handleAddExercise() throws IOException {
@@ -93,10 +100,18 @@ public class NewWorkoutController {
 
     }
 
+    // TODO //
+
     @FXML
     void handleHelpClick() {
-        
+
     }
+
+    /* 
+     * void handleCloseButton() åpner et nytt vindu der brukeren må
+     * ta enda en avgjørelse på om man vil avslutte økten uten lagring, eller
+     * om man vil lagre økten og avslutte.
+     */
 
     @FXML
     void handleCloseButton() {
@@ -114,13 +129,27 @@ public class NewWorkoutController {
         }
     }
 
-    private void startClock() {
+    // METODER
+
+    public void addExerciseToWorkoutSession(Exercise exercise) {
+        exerciseListView.getItems().add(exercise);
+    }
+
+    // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
+    // kontinuerlig (Klokke)
+
+    /*
+     * TODO:
+     * 
+     * Må kunne lagre endelig klokkeslett når brukeren lukker og lagrer økten sin.
+     */
+
+    private void startClock() { // DENNE ER GENERERT VED HJELP AV CHATGPT
         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
             currentTimeTotal = currentTimeTotal.plusSeconds(1);
             clockLabel.setText(currentTimeTotal.format(timeFormatter));
         }));
 
-        // Run the timeline indefinitely
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }

@@ -45,20 +45,20 @@ public class ExerciseListController {
         });
     }
 
-    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
-        this.newWorkoutController = newWorkoutController;
-    }
-
+    
     @FXML
     void handleCloseButton() {
         closeWindow();
     }
-
+    
     @FXML
     void handleAddNewExercise() {
         
     }
-
+    
+    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
+        this.newWorkoutController = newWorkoutController;
+    }
 
 
     private void closeWindow() {

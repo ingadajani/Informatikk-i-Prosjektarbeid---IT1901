@@ -22,6 +22,8 @@ public class RepsAndRecordsUI extends Application {
         stage.show();
     }
 
+    // Bruker denne metoden for å bytte mellom scene's
+
     static void setRoot(String fxml) throws IOException {
         scene.setRoot(loadFXML(fxml));
     }

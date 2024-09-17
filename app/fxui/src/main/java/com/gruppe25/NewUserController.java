@@ -5,7 +5,13 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 
 public class NewUserController {
-    
+
+    /*
+     * TODO:
+     * 
+     * Må implementere logikk for å hente ut informasjon.
+     * Må også implementere lagringslogikk
+     */
 
     @FXML
     void handleReturnButton() {
