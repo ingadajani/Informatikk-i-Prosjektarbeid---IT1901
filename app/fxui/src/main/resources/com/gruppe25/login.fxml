@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gruppe25.LoginController">
    <children>
       <Label alignment="BOTTOM_CENTER" prefHeight="160.0" prefWidth="320.0" text="Reps &amp; Records" textAlignment="CENTER">
          <font>
@@ -59,7 +59,7 @@
             <Insets top="10.0" />
          </VBox.margin>
       </Hyperlink>
-      <Button mnemonicParsing="false" prefHeight="75.0" prefWidth="280.0" text="LOGG INN">
+      <Button mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="75.0" prefWidth="280.0" text="LOGG INN">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="10.0" />
          </VBox.margin>

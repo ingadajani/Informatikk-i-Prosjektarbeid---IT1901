@@ -81,6 +81,17 @@ public class NewWorkoutController {
 
     @FXML
     void handleCloseButton() {
-        
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
