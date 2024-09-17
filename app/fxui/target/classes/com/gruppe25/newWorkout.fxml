@@ -11,21 +11,26 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gruppe25.newWorkoutController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.gruppe25.NewWorkoutController">
    <children>
-      <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="200.0">
+      <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="251.0" text="Reps &amp; Records">
+            <Hyperlink onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Avslutt" underline="true">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Hyperlink>
+            <Label alignment="BOTTOM_CENTER" prefHeight="46.0" prefWidth="221.0" text="Reps &amp; Records">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Hyperlink alignment="BOTTOM_RIGHT" onAction="#handleHelpClick" prefHeight="26.0" prefWidth="43.0" style="-fx-border-width: 0;" text="Help" underline="true">
+            <Hyperlink alignment="BASELINE_CENTER" onAction="#handleHelpClick" prefHeight="48.0" prefWidth="43.0" style="-fx-border-width: 0;" text="Help" underline="true">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
                <HBox.margin>
-                  <Insets left="25.0" />
+                  <Insets />
                </HBox.margin>
             </Hyperlink>
          </children>

@@ -9,15 +9,21 @@ import javafx.scene.layout.HBox;
 public class CustomListCell extends ListCell<Exercise> {
     
     private HBox root;
-    private exerciseComponentController controller;
+    private ExerciseComponentController controller;
+    private boolean hideRemoveButton;
 
 
-    public CustomListCell() {
+    public CustomListCell(boolean hideRemoveButton) {
+        this.hideRemoveButton = hideRemoveButton;
         
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseListComponent.fxml"));
             root = loader.load();
             controller = loader.getController();
+
+            if (hideRemoveButton) {
+                controller.exerciseListVersion();
+            }
 
             controller.getRemoveButton().setOnAction(e -> {
                 getListView().getItems().remove(getItem());

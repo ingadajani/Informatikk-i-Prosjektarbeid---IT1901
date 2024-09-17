@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-public class exerciseComponentController {
+public class ExerciseComponentController {
     
 
     @FXML
@@ -32,6 +32,10 @@ public class exerciseComponentController {
 
     public void setTargetMuscleLabel(String muscle) {
         targetMuscleLabel.setText(muscle);
+    }
+
+    public void exerciseListVersion() {
+        removeButton.setVisible(false);
     }
 
 }
