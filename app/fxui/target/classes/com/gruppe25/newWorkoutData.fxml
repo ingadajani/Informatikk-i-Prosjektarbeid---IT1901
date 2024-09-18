@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -37,7 +39,7 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <TextField prefHeight="50.0" promptText="Skriv her">
+      <TextField fx:id="newWorkoutName" prefHeight="50.0" promptText="Skriv her">
          <VBox.margin>
             <Insets left="20.0" right="20.0" />
          </VBox.margin>
@@ -57,28 +59,31 @@
       </Label>
       <HBox alignment="CENTER" prefHeight="69.0" prefWidth="320.0">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="CARDIO">
-               <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
-               </graphic>
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="CARDIO">
                <HBox.margin>
                   <Insets left="60.0" right="20.0" />
                </HBox.margin>
-            </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="STYRKE">
-               <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
-               </graphic>
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
+               <graphic>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+               <toggleGroup>
+                  <ToggleGroup fx:id="group1" />
+               </toggleGroup>
+            </ToggleButton>
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="STYRKE" toggleGroup="$group1">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
                <HBox.margin>
                   <Insets left="20.0" right="60.0" />
                </HBox.margin>
-            </Button>
+            </ToggleButton>
          </children>
          <VBox.margin>
             <Insets top="10.0" />
@@ -99,33 +104,42 @@
       </Label>
       <HBox alignment="CENTER" prefHeight="70.0" prefWidth="200.0">
          <children>
-            <Button contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="LAV">
-               <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
-               </graphic>
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="LAV">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
-            </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="MIDDELS">
+               <graphic>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+               </graphic>
+               <toggleGroup>
+                  <ToggleGroup fx:id="group2" />
+               </toggleGroup>
+               <HBox.margin>
+                  <Insets right="10.0" />
+               </HBox.margin>
+            </ToggleButton>
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="MIDDELS" toggleGroup="$group2">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
                </graphic>
                <HBox.margin>
-                  <Insets left="20.0" right="20.0" />
+                  <Insets left="10.0" right="10.0" />
                </HBox.margin>
+            </ToggleButton>
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="HØY" toggleGroup="$group2">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
-            </Button>
-            <Button contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="HØY">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
                </graphic>
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+            </ToggleButton>
          </children>
          <VBox.margin>
             <Insets top="10.0" />

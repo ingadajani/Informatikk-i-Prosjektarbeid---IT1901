@@ -1,11 +1,25 @@
 package com.gruppe25;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 
 public class NewWorkoutDataController {
     
+
+    @FXML
+    private ToggleGroup group1;
+
+    @FXML
+    private ToggleGroup group2;
+
+    @FXML
+    private TextField newWorkoutName;
 
     /*
      * TODO
@@ -17,6 +31,7 @@ public class NewWorkoutDataController {
     @FXML
     void handleFinishedButton() {
         try {
+            getWorkoutInformation();
             RepsAndRecordsUI.setRoot("newWorkout");
         } catch (IOException e) {
             e.printStackTrace();
@@ -30,5 +45,27 @@ public class NewWorkoutDataController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    // Metode for å hente ut input data fra brukeren
+
+    public List<String> getWorkoutInformation() {
+
+        List<String> exerciseData = new ArrayList<>();
+
+        ToggleButton buttonGroupOne = (ToggleButton) group1.getSelectedToggle();
+        ToggleButton buttonGroupTwo = (ToggleButton) group2.getSelectedToggle();
+
+        if (newWorkoutName != null && buttonGroupOne != null && buttonGroupTwo != null) {
+            exerciseData.add(newWorkoutName.getText());
+            exerciseData.add(buttonGroupOne.getText());
+            exerciseData.add(buttonGroupTwo.getText());
+        } else {
+            System.out.println("No button is selected");
+        }
+
+        System.out.println(exerciseData);
+
+        return exerciseData;
     }
 }
