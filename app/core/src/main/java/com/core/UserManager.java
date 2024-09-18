@@ -48,4 +48,15 @@ public class UserManager {
         return userList;
     }
 
+    public boolean validateUser(String username, String password) {
+        boolean userValidated = false;
+        for (User user : userList) {
+            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                userValidated = true;
+            }
+        }
+
+        return userValidated;
+    }
+
 }

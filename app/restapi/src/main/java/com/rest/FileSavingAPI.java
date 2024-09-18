@@ -1,13 +1,13 @@
 package com.rest;
 
 import java.io.IOException;
+import java.util.List;
+import java.util.Map;
 
-import com.core.Bruker;
+import com.core.User;
 
 
 public interface FileSavingAPI {
-    void saveAllUsers(String fileName) throws IOException;
-    void loadAllUsers(String fileName) throws IOException;
-    void saveUser(Bruker bruker, String fileName) throws IOException;
-    void loadUser(String username, String fileName) throws IOException;
+    void saveToFile(User bruker) throws IOException;
+    Map<String, List<String>> loadExistingData() throws IOException;
 }
