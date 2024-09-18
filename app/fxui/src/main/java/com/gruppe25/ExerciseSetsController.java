@@ -34,6 +34,8 @@ public class ExerciseSetsController {
 
     private LocalTime currentTime = LocalTime.of(0, 0, 0);
 
+    // DENNE initialiserer ListView elementene med selvdefinerte celler.
+
     public void initialize() {
 
         warmupListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
@@ -65,18 +67,18 @@ public class ExerciseSetsController {
         stage.close();
     }
 
-     private void startClock() {
-        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            currentTime = currentTime.plusSeconds(1);
-            clockLabel.setText(currentTime.format(timeFormatter));
-        }));
-
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
-    }
-
+    
     // METODER
+    
+    private void startClock() {  //Denne metoden er lik som i [NewWorkoutController]
+       Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+           currentTime = currentTime.plusSeconds(1);
+           clockLabel.setText(currentTime.format(timeFormatter));
+       }));
 
+       timeline.setCycleCount(Timeline.INDEFINITE);
+       timeline.play();
+   }
     public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
         this.newWorkoutController = newWorkoutController;
     }

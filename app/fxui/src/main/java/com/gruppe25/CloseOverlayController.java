@@ -20,6 +20,12 @@ public class CloseOverlayController {
         }
     }
 
+    /*
+     * TODO:
+     * 
+     * Implementere lukking og lagringslogikk
+     */
+
     @FXML
     void handleCloseAndSaveButton() {
 

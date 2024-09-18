@@ -1,10 +1,16 @@
 package com.gruppe25;
 
+import java.io.IOException;
+
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
@@ -30,12 +36,15 @@ public class ExerciseListController {
                 return new ExerciseListCell(true);
             }
         });
-        // Load the saved exercises into the ListView
+        // Må lage en metode for å laste inn alle øvelser i databasen
+
         // exerciseListView.setItems(ExerciseRepository.getAllExercises());
+
+
         exerciseListView.getItems().add(new Exercise("Benkpress", "Chest"));
         exerciseListView.getItems().add(new Exercise("Squat", "Legs"));
 
-        // When an exercise is clicked, add it to the workout session
+        // Denne legger celle-elementet til i workout listen.
         exerciseListView.setOnMouseClicked(event -> {
             Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
@@ -45,6 +54,11 @@ public class ExerciseListController {
         });
     }
 
+    /*
+     * TODO:
+     * 
+     * Implementere de to metodene under.
+     */
     
     @FXML
     void handleCloseButton() {
@@ -54,6 +68,17 @@ public class ExerciseListController {
     @FXML
     void handleAddNewExercise() {
         
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.NONE);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
     
     public void setNewWorkoutController(NewWorkoutController newWorkoutController) {

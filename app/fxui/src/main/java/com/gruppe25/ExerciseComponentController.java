@@ -16,15 +16,18 @@ public class ExerciseComponentController {
     @FXML
     private Button removeButton;
 
-    public Button getRemoveButton() {
-        return removeButton;
-    }
+    // TODO: implementere metoden
 
     @FXML
     private void handleInfoButtonClick() {
-
+        
     }
-
+    
+    // METODER
+    
+    public Button getRemoveButton() {
+        return removeButton;
+    }
 
     public void setExerciseNameLabel(String exercise) {
         exerciseNameLabel.setText(exercise);
