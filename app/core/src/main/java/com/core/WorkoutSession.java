@@ -6,14 +6,14 @@ import com.core.enums.*;
 public class WorkoutSession {
     private String name;
     private Type type;
-    private Intensity intensitet;
+    private Intensity intensity;
 
     private HashMap<Exercise, ArrayList<WorkoutSet>> workoutSession;
     
     public WorkoutSession(String n, Type t, Intensity i){
         this.name = n;
         this.type = t;
-        this.intensitet = i;
+        this.intensity = i;
         this.workoutSession = new HashMap<Exercise, ArrayList<WorkoutSet>>();
     }
 
@@ -38,7 +38,9 @@ public class WorkoutSession {
     public String getName(){
         return this.name;
     }
-
+    public HashMap<Exercise, ArrayList<WorkoutSet>> getWorkoutSession(){
+        return this.workoutSession;
+    }
     //Hvis man ønsker å endre noen av øvelsene underveis
 
     public List<WorkoutSet> getSets(Exercise ex){
@@ -47,5 +49,11 @@ public class WorkoutSession {
         }catch (NullPointerException e){
             throw new NullPointerException();
         }
+    }
+    public Type getType(){
+        return this.type;
+    }
+    public Intensity getIntensity(){
+        return this.intensity;
     }
 }
