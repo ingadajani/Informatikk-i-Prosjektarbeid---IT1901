@@ -53,7 +53,7 @@ public class Bruker {
             }
         }
         return this.exercises;
-        
+
     }
 }
 //username,                     x
@@ -61,4 +61,4 @@ public class Bruker {
 //session-id: date-time, 
 //session type,                 x
 //get intensity,                x
-//get exercises
+//get exercises                 x
