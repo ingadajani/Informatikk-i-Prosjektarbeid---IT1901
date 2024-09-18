@@ -1,12 +1,9 @@
-package com.gruppe25;
+package com.fxui;
 
 import java.io.IOException;
 
-<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/ExerciseListCell.java
 import com.core.Exercise;
 
-=======
->>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/ExerciseListCell.java
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;

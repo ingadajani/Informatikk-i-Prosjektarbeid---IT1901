@@ -1,4 +1,4 @@
-package com.gruppe25;
+package com.fxui;
 
 import java.io.IOException;
 
@@ -19,14 +19,11 @@ import javafx.util.Duration;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
-<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/NewWorkoutController.java
 import com.core.Exercise;
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
 
-=======
->>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/NewWorkoutController.java
 public class NewWorkoutController {
 
     // FXML FIELDS
@@ -60,13 +57,8 @@ public class NewWorkoutController {
 
         startClock();
 
-<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/NewWorkoutController.java
         exerciseListView.getItems().add(new Exercise("Push-ups", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
         exerciseListView.getItems().add(new Exercise("Jogging", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-=======
-        exerciseListView.getItems().add(new Exercise("Push-ups", "Chest"));
-        exerciseListView.getItems().add(new Exercise("Jogging", "Legs"));
->>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/NewWorkoutController.java
 
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
