@@ -1,7 +1,8 @@
-module com.gruppe25 {
+module fxui {
     requires javafx.controls;
     requires javafx.fxml;
+    requires core;
 
-    opens com.gruppe25 to javafx.fxml;
-    exports com.gruppe25;
+    opens com.fxui to javafx.fxml;
+    exports com.fxui;
 }
