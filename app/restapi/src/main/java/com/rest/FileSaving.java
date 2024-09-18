@@ -28,7 +28,7 @@ public class FileSaving {
     // Save WorkoutSession
     public void saveWorkoutSession(WorkoutSession session) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
-            writer.write(session.getSessionId() + "," + session.getUserId() + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDateTime());
+            writer.write(session.getSessionId() + "," + session.getUserId() + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDate());
             writer.newLine();
         }
     }
@@ -44,7 +44,7 @@ public class FileSaving {
     // Save WorkoutSet
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
-            writer.write(set.getSetId() + "," + exerciseId + "," + set.getKilosLifted() + "," + set.getReps());
+            writer.write(set.getSetId() + "," + exerciseId + "," + set.getKilos() + "," + set.getReps());
             writer.newLine();
         }
     }
