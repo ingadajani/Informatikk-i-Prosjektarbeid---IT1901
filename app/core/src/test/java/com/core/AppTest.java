@@ -3,7 +3,7 @@ package com.core;
 import org.junit.Before;
 import org.junit.Test;
 
-import com.core.Bruker;
+import com.core.User;
 import com.core.Exercise;
 import com.core.enums.*;
 import com.core.WorkoutSession;
@@ -19,14 +19,14 @@ public class AppTest {
     /**
      * Rigorous Test :-)
      */
-    Bruker bruker;
+    User bruker;
     WorkoutSet wset;
     WorkoutSession wsession;
 
 
     @Before
     public void start(){
-        this.bruker = new Bruker("Inga Dajani", "passord123");
+        this.bruker = new User("Inga Dajani", "passord123");
 
         Exercise exercise1 = new Exercise("Pushups", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
         Exercise exercise2 = new Exercise("Situps", Purpose.ABDOMINALS, Mechanics.COMPOUND, Force.PULL);
@@ -44,7 +44,7 @@ public class AppTest {
 
     @Test
     public void Brukertest(){
-        assertTrue(this.bruker.getName().equals("Inga Dajani"));
+        assertTrue(this.bruker.getUsername().equals("Inga Dajani"));
         assertTrue(this.bruker.getSession("Styrketrening").equals(this.wsession));
 
         this.bruker.removeSession("Styrketrening");
