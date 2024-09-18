@@ -3,10 +3,10 @@ package com.rest;
 import java.io.*;
 import java.util.*;
 
-import com.gruppe25.Bruker;
-import com.gruppe25.Exercise;
-import com.gruppe25.WorkoutSession;
-import com.gruppe25.WorkoutSet;
+import com.core.Bruker;
+import com.core.Exercise;
+import com.core.WorkoutSession;
+import com.core.WorkoutSet;
 
 import java.time.LocalDateTime;
 

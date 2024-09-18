@@ -1,7 +1,7 @@
-module fxui {
+module com.fxui {
     requires javafx.controls;
     requires javafx.fxml;
-    requires core;
+    requires com.core;
 
     opens com.fxui to javafx.fxml;
     exports com.fxui;

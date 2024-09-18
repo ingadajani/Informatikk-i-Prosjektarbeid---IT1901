@@ -1,7 +1,8 @@
 package com.rest;
 
 import java.io.IOException;
-import com.gruppe25.Bruker;
+
+import com.core.Bruker;
 
 
 public interface FileSavingAPI {
