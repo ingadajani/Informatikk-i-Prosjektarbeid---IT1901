@@ -53,6 +53,7 @@ public class Bruker {
             }
         }
         return this.exercises;
+        
     }
 }
 //username,                     x

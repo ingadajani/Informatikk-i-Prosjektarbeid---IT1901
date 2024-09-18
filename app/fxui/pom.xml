@@ -9,7 +9,7 @@
   </parent>
 
 
-    <groupId>com.gruppe25</groupId>
+    <groupId>com.fxui</groupId>
     <artifactId>fxui</artifactId>
     <version>1.0-SNAPSHOT</version>
     
