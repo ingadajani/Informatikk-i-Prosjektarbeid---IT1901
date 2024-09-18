@@ -8,12 +8,13 @@ package com.core;
  import java.util.*;
 
 public class Bruker {
-    private String name;
+    private String username;
     private String password;
     private HashMap<String, WorkoutSession> brukerworkouts;
+    private ArrayList<Exercise> exercises;
 
     public Bruker(String n, String p){
-        this.name = n;
+        this.username = n;
         this.password = p;
         this.brukerworkouts = new HashMap<>();
     }
@@ -39,7 +40,25 @@ public class Bruker {
     public HashMap<String, WorkoutSession> getSessions(){
         return this.brukerworkouts;
     }
-    public String getName(){
-        return this.name;
+    
+    public String getUsername(){
+        return this.username;
+    }
+    public ArrayList<Exercise> getExercises(){
+        for (WorkoutSession w : brukerworkouts.values()){
+            for (Exercise e : w.getWorkoutSession().keySet()){
+                if (!this.exercises.contains(e)){
+                    this.exercises.add(e);
+                }
+            }
+        }
+        return this.exercises;
+        
     }
 }
+//username,                     x
+//hente sessions,               x
+//session-id: date-time, 
+//session type,                 x
+//get intensity,                x
+//get exercises

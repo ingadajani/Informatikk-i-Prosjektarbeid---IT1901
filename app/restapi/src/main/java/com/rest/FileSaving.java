@@ -37,7 +37,7 @@ public class FileSaving implements FileSavingAPI {
             while ((line = reader.readLine()) != null) {
                 if (line.endsWith(":")) {
                     String username = line.replace(":", "").trim();
-                    currentUser = new User(username, ""); // Password management could be added
+                    currentUser = new Bruker(username, ""); // Password management could be added
                     userMap.put(username, currentUser);
                 } else if (currentUser != null && line.contains(",")) {
                     String[] parts = line.split(",");
