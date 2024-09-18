@@ -10,4 +10,4 @@ Every set is containing an exercise, a number of repetitions and amount of kg (i
 
 As a user, you can log in or sign up to the application and then continiously add sets of exersices to a workout session. The login page is the first interface you meet as a user, and this is the figma sheet made for inspiration before implementing the user interface: 
 
-<img src="images/login.png" width="200" height="400">
+<img src="images/login.png" width="200" height="400"> <img src="images/newUser.png" width="200" height="400">
