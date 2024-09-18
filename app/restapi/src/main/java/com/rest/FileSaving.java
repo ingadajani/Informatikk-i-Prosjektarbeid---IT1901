@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.Map.Entry;
 
-import com.core.Bruker;
+import com.core.User;
 import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
@@ -15,7 +15,7 @@ public class FileSaving implements FileSavingAPI {
     private static final String FILE_PATH = "workouts.csv";
 
     @Override
-    public void saveToFile(Bruker bruker) throws IOException {
+    public void saveToFile(User bruker) throws IOException {
         // Check if file exists
         File file = new File(FILE_PATH);
         if (!file.exists()) {

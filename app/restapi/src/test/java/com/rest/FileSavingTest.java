@@ -2,6 +2,7 @@ package com.rest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 
@@ -34,7 +35,7 @@ public class FileSavingTest {
     @Test
     public void testSaveWorkoutSession() throws IOException {
         // Create a user and add a workout session
-        Bruker user = new Bruker("john_doe", "password123");
+        User user = new User("john_doe", "password123");
         WorkoutSession session = new WorkoutSession("Morning Workout", Type.STRENGTH, Intensity.HIGH);
         Exercise exercise = new Exercise("Push-up", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
         WorkoutSet set = new WorkoutSet(exercise, 50, 10);
@@ -46,7 +47,7 @@ public class FileSavingTest {
         fileSaving.saveToFile(user);
 
         // Verify that the file is created
-        assertTrue( "CSV file should be created.",Files.exists(Paths.get(FILE_PATH)));
+        assertTrue( "CSV file should be created.", Files.exists(Paths.get(FILE_PATH)));
 
         // Verify that the saved data is correct by loading it back
         Map<String, List<String>> loadedData = fileSaving.loadExistingData();
@@ -66,7 +67,7 @@ public class FileSavingTest {
     @Test
     public void testSaveMultipleSessionsForSameUser() throws IOException {
         // Create a user with multiple workout sessions
-        Bruker user = new Bruker("jane_doe", "securePassword");
+        User user = new User("jane_doe", "securePassword");
         
         // First session
         WorkoutSession session1 = new WorkoutSession("Evening Workout", Type.CARDIO, Intensity.MEDIUM);
@@ -102,8 +103,8 @@ public class FileSavingTest {
     @Test
     public void testMultipleUsers() throws IOException {
         // Create two users with workout sessions
-        Bruker user1 = new Bruker("john_doe", "password123");
-        Bruker user2 = new Bruker("jane_doe", "securePassword");
+        User user1 = new User("john_doe", "password123");
+        User user2 = new User("jane_doe", "securePassword");
 
         // John's session
         WorkoutSession johnSession = new WorkoutSession("John's Morning Session", Type.STRENGTH, Intensity.HIGH);

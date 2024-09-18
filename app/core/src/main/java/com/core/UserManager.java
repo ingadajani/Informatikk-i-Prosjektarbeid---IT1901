@@ -13,7 +13,6 @@ public class UserManager {
     private UserManager() {
         userList = new ArrayList<>();
         listeners.add(new UserManagerListenerImpl());
-        userList.add(new User("chripaul", "Mjau123!"));
         // Metode her som loader alle brukere fra databasen inn i userList TODO //
     }
 
