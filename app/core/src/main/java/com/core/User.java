@@ -7,15 +7,24 @@ package com.core;
 
  import java.util.*;
 
-public class Bruker {
+public class User {
     private String username;
     private String password;
+    private String eMail;
+    private String fullName;
     private HashMap<String, WorkoutSession> brukerworkouts;
     private ArrayList<Exercise> exercises;
 
-    public Bruker(String n, String p){
-        this.username = n;
-        this.password = p;
+    public User(String username, String password, String fullName, String eMail) {
+        this.username = username;
+        this.password = password;
+        this.eMail = eMail;
+        this.fullName = fullName;
+    }
+
+    public User(String username, String password){
+        this.username = username;
+        this.password = password;
         this.brukerworkouts = new HashMap<>();
     }
     public void addSession(WorkoutSession wsession){
