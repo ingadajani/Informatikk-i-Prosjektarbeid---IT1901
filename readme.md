@@ -1,8 +1,23 @@
 # Group gr2425 repository
 
-[Open in Eclipse Che] (https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2425/gr2425?new)
+[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2425/gr2425?new)
 
 This project is for group 25 in the course IT1901 fall 2024. The project is an application named **Reps&Records** with a purpose of keeping track of progression of gym sessions.
+
+**How to run this application**
+
+To run this application you have to have java and maven installed. After cloning the repository locally to your computer, you have to change to the correct directiory by following this instructions in the terminal: 
+
+`cd app`
+`mvn clean install`
+`cd app/fxui`
+`mvn javafx:run`
+
+**How to run the tests**
+
+To run the tests for the project, you have to change the directory to app, and then enter the following command in the terminal: 
+
+`mvn test`
 
 **This file is describing wished functionality for the completed product, and all of the features will not be completed in the first releases**
 
