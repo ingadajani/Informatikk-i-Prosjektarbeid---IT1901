@@ -2,10 +2,28 @@ package com.fxui;
 
 import java.io.IOException;
 
+import com.core.UserManager;
+import com.fxui.util.DisplayErrorMessage;
+import com.fxui.util.LoadPage;
+
 import javafx.fxml.FXML;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 
 public class LoginController {
 
+    @FXML
+    private TextField usernameTextField;
+
+    @FXML
+    private PasswordField passwordField;
+
+    private UserManager userManager;
+
+    @FXML
+    public void initialize() {
+        this.userManager = UserManager.getUserManager();
+    }
     /*
      * TODO:
      * 
@@ -18,19 +36,27 @@ public class LoginController {
 
     @FXML
     void handleLoginButton() {
-        try {
-            RepsAndRecordsUI.setRoot("mainPage");
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        String username = usernameTextField.getText();
+        String password = passwordField.getText();
+        
+        if (username.isBlank() || password.isBlank()) {
+            DisplayErrorMessage.showError("Enter your username and password",
+            "Field Validation Error",
+            "Empty Fields");
+        }
+        
+        if (!userManager.validateUser(username, password)) {
+            DisplayErrorMessage.showError("Enter your username and password",
+             "Field Validation Error",
+            "Invalid username or Password");
+        } else {
+            LoadPage.loadPage("mainPage");
         }
     }
 
     @FXML
     void handleNewUser() {
-        try {
-            RepsAndRecordsUI.setRoot("newUser");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        LoadPage.loadPage("newUser");
     }
 }

@@ -53,6 +53,11 @@ public class User {
     public String getUsername(){
         return this.username;
     }
+
+    public String getPassword() {
+        return password;
+    }
+    
     public ArrayList<Exercise> getExercises(){
         for (WorkoutSession w : brukerworkouts.values()){
             for (Exercise e : w.getWorkoutSession().keySet()){

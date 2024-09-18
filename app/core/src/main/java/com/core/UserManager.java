@@ -13,6 +13,7 @@ public class UserManager {
     private UserManager() {
         userList = new ArrayList<>();
         listeners.add(new UserManagerListenerImpl());
+        userList.add(new User("chripaul", "Mjau123!"));
         // Metode her som loader alle brukere fra databasen inn i userList TODO //
     }
 
@@ -46,6 +47,17 @@ public class UserManager {
 
     public List<User> getUsers() {
         return userList;
+    }
+
+    public boolean validateUser(String username, String password) {
+        boolean userValidated = false;
+        for (User user : userList) {
+            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+                userValidated = true;
+            }
+        }
+
+        return userValidated;
     }
 
 }

@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.LoginController">
    <children>
       <Label alignment="BOTTOM_CENTER" prefHeight="160.0" prefWidth="320.0" text="Reps &amp; Records" textAlignment="CENTER">
@@ -38,7 +37,7 @@
             <Insets left="30.0" />
          </padding>
       </Label>
-      <PasswordField prefHeight="75.0" prefWidth="280.0" promptText="Skriv passordet ditt her">
+      <PasswordField fx:id="passwordField" prefHeight="75.0" prefWidth="280.0" promptText="Skriv passordet ditt her">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="5.0" />
          </VBox.margin>
