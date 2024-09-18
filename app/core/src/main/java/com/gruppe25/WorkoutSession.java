@@ -1,0 +1,50 @@
+package com.gruppe25;
+
+import java.util.*;
+
+public class WorkoutSession {
+    String name;
+    Type type;
+    Intens intensitet;
+
+    HashMap<Exercise, ArrayList<WorkoutSet>> workoutSession;
+    
+    public WorkoutSession(String n, Type t, Intens i){
+        this.name = n;
+        this.type = t;
+        this.intensitet = i;
+        this.workoutSession = new HashMap<Exercise, ArrayList<WorkoutSet>>();
+    }
+
+    public void addWorkoutSet(WorkoutSet wset){
+        if (workoutSession.isEmpty()||(!this.workoutSession.keySet().contains(wset.getExercise()))){
+            ArrayList<WorkoutSet> workoutsets = new ArrayList<>();
+            workoutsets.add(wset);
+            this.workoutSession.put(wset.getExercise(), workoutsets);
+        }else{
+            ArrayList<WorkoutSet> ex = this.workoutSession.get(wset.getExercise());
+            ex.add(wset);
+            workoutSession.put(wset.getExercise(),ex);
+        }
+    }
+    public void removeWorkoutSet(WorkoutSet wset){
+        try{
+            workoutSession.remove(wset.getExercise());
+        }catch (NullPointerException e){
+            
+        }
+    }
+    public String getName(){
+        return this.name;
+    }
+
+    //Hvis man ønsker å endre noen av øvelsene underveis
+
+    public List<WorkoutSet> getSets(Exercise ex){
+        try{
+            return  this.workoutSession.get(ex);
+        }catch (NullPointerException e){
+            throw new NullPointerException();
+        }
+    }
+}

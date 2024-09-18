@@ -1,4 +1,4 @@
-package com.gruppe25;
+package com.fxui;
 
 import java.io.IOException;
 

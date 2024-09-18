@@ -13,12 +13,15 @@ import javafx.util.Duration;
 import java.time.LocalTime;
 import java.time.format.*;
 
+<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/ExerciseSetsController.java
 import com.core.Exercise;
 import com.core.WorkoutSet;
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
 
+=======
+>>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/ExerciseSetsController.java
 public class ExerciseSetsController {
     
 
@@ -51,7 +54,11 @@ public class ExerciseSetsController {
             }
         });
 
+<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/ExerciseSetsController.java
         warmupListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 20, 10));
+=======
+        warmupListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", "Chest"), 20, 10));
+>>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/ExerciseSetsController.java
 
         worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
             @Override
@@ -60,7 +67,11 @@ public class ExerciseSetsController {
             }
         });
 
+<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/ExerciseSetsController.java
         worksetListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 0, 0));
+=======
+        worksetListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", "Chest"), 0, 0));
+>>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/ExerciseSetsController.java
 
         startClock();
     }

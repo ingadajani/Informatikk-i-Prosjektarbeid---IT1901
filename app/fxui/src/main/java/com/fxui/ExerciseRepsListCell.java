@@ -2,8 +2,11 @@ package com.gruppe25;
 
 import java.io.IOException;
 
+<<<<<<< HEAD:app/fxui/src/main/java/com/fxui/ExerciseRepsListCell.java
 import com.core.WorkoutSet;
 
+=======
+>>>>>>> 0fa5f9c0202c068e0679bc2a8d23d14700c66779:app/fxui/src/main/java/com/gruppe25/ExerciseRepsListCell.java
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;

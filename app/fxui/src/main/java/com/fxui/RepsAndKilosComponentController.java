@@ -1,4 +1,4 @@
-package com.gruppe25;
+package com.fxui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
