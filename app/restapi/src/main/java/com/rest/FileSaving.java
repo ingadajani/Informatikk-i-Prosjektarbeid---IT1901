@@ -65,9 +65,4 @@ public class FileSaving implements FileSavingAPI {
         loadAllUsers(fileName); // For simplicity, load all users
     }
 
-    @Override
-    public void saveUser(Bruker bruker, String fileName) throws IOException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'saveUser'");
-    }
 }
