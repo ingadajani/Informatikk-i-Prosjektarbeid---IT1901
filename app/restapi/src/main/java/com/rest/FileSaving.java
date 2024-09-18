@@ -11,75 +11,43 @@ import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
 
-public class FileSaving implements FileSavingAPI {
-    private static final String FILE_PATH = "workouts.csv";
+public class FileSaving {
+    private static final String USER_FILE_PATH = "Users.csv";
+    private static final String SESSION_FILE_PATH = "WorkoutSessions.csv";
+    private static final String EXERCISE_FILE_PATH = "WorkoutExercises.csv";
+    private static final String SET_FILE_PATH = "WorkoutSets.csv";
 
-    @Override
-    public void saveToFile(User bruker) throws IOException {
-        // Check if file exists
-        File file = new File(FILE_PATH);
-        if (!file.exists()) {
-            file.createNewFile();
-        }
-
-        // Load existing data and keep track of users
-        Map<String, List<String>> existingData = loadExistingData();
-
-        // Prepare data for the current user
-        List<String> sessionData = new ArrayList<>();
-        for (WorkoutSession session : bruker.getSessions().values()) {
-            StringBuilder sessionBuilder = new StringBuilder();
-            sessionBuilder.append(session.getName()).append(",");
-            sessionBuilder.append(session.getType()).append(",");
-            sessionBuilder.append(session.getIntensity()).append(",");
-            sessionBuilder.append(LocalDateTime.now()).append(","); // session ID
-            // Append details about each workout set
-            for (Entry<Exercise, ArrayList<WorkoutSet>> entry : session.getWorkoutSession().entrySet()) {
-                Exercise ex = entry.getKey();
-                for (WorkoutSet set : entry.getValue()) {
-                    sessionBuilder.append(ex.getName()).append(",")
-                                  .append(set.getKilos()).append(",")
-                                  .append(set.getReps()).append(",");
-                }
-            }
-            sessionData.add(sessionBuilder.toString());
-        }
-
-        // Add or update user data
-        existingData.put(bruker.getUsername(), sessionData);
-
-        // Write data back to the CSV file
-        try (BufferedWriter writer = Files.newBufferedWriter(Paths.get(FILE_PATH))) {
-            for (Map.Entry<String, List<String>> entry : existingData.entrySet()) {
-                for (String session : entry.getValue()) {
-                    writer.write(entry.getKey() + "," + session);
-                    writer.newLine();
-                }
-            }
+    // Save User
+    public void saveUser(User user) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(USER_FILE_PATH, true))) {
+            writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getEmail() + "," + user.getFullName());
+            writer.newLine();
         }
     }
 
-    public void loadFromFile() throws IOException {
-        // TODO (if needed) Method for loading data from the file
-        throw new UnsupportedOperationException("Unimplemented method 'loadFromFile'");
-    }
-
-    public Map<String, List<String>> loadExistingData() throws IOException {
-        Map<String, List<String>> data = new HashMap<>();
-        File file = new File(FILE_PATH);
-        if (file.exists()) {
-            try (BufferedReader reader = new BufferedReader(new FileReader(FILE_PATH))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    String[] parts = line.split(",");
-                    String username = parts[0];
-                    data.putIfAbsent(username, new ArrayList<>());
-                    data.get(username).add(String.join(",", Arrays.copyOfRange(parts, 1, parts.length)));
-                }
-            }
+    // Save WorkoutSession
+    public void saveWorkoutSession(WorkoutSession session) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
+            writer.write(session.getSessionId() + "," + session.getUserId() + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDateTime());
+            writer.newLine();
         }
-        return data;
     }
 
+    // Save Exercise
+    public void saveExercise(Exercise exercise, int sessionId) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(EXERCISE_FILE_PATH, true))) {
+            writer.write(exercise.getExerciseId() + "," + sessionId + "," + exercise.getName());
+            writer.newLine();
+        }
+    }
 
+    // Save WorkoutSet
+    public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
+            writer.write(set.getSetId() + "," + exerciseId + "," + set.getKilosLifted() + "," + set.getReps());
+            writer.newLine();
+        }
+    }
+
+    // Similarly, add methods to load users, sessions, exercises, and sets
 }
