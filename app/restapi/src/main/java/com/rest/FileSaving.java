@@ -3,10 +3,10 @@ package com.rest;
 import java.io.*;
 import java.util.*;
 
-import com.gruppe25.Bruker;
-import com.gruppe25.Exercise;
-import com.gruppe25.WorkoutSession;
-import com.gruppe25.WorkoutSet;
+import com.core.Bruker;
+import com.core.Exercise;
+import com.core.WorkoutSession;
+import com.core.WorkoutSet;
 
 import java.time.LocalDateTime;
 
@@ -37,7 +37,7 @@ public class FileSaving implements FileSavingAPI {
             while ((line = reader.readLine()) != null) {
                 if (line.endsWith(":")) {
                     String username = line.replace(":", "").trim();
-                    currentUser = new User(username, ""); // Password management could be added
+                    currentUser = new Bruker(username, ""); // Password management could be added
                     userMap.put(username, currentUser);
                 } else if (currentUser != null && line.contains(",")) {
                     String[] parts = line.split(",");
