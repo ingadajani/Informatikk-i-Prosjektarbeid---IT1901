@@ -18,7 +18,7 @@ public class FileSaving implements FileSavingAPI {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(fileName))) {
             for (Bruker user : userMap.values()) {
                 writer.write(user.getUsername() + ":\n");
-                for (WorkoutSession session : user.getSessions()) {
+                for (WorkoutSession session : user.getWorkoutSession()) {
                     writer.write(session.getId() + "," + session.getType() + "," + session.getIntensity() + "\n");
                     for (Exercise exercise : session.getExercises()) {
                         writer.write(exercise.toString() + "\n");
