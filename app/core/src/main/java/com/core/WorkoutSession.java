@@ -10,10 +10,10 @@ public class WorkoutSession {
 
     private HashMap<Exercise, ArrayList<WorkoutSet>> workoutSession;
     
-    public WorkoutSession(String n, Type t, Intensity i){
-        this.name = n;
-        this.type = t;
-        this.intensity = i;
+    public WorkoutSession(String name, Type type, Intensity intensity){
+        this.name = name;
+        this.type = type;
+        this.intensity = intensity;
         this.workoutSession = new HashMap<Exercise, ArrayList<WorkoutSet>>();
     }
 
