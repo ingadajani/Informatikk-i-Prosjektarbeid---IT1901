@@ -19,6 +19,10 @@ To run the tests for the project, you have to change the directory to app, and t
 
 `mvn test`
 
+**AI usage**
+
+This project is an opportunity to learn how to develop an application from scratch, and we think that it is better to have simple code made by our own, than heavy functionality made with AI. if we still have used artificial intelligence, mainly focused on language models as ChatGPT and Claude, this will be commented in the documentation for the current part of the project. 
+
 **This file is describing wished functionality for the completed product, and all of the features will not be completed in the first releases**
 
 As a [user](app/core/src/main/java/com/core/User.java) you can create an account with username and password. When using the application, you can create your own [workoutSessions](app/core/src/main/java/com/core/WorkoutSession.java) containing [sets](app/core/src/main/java/com/core/WorkoutSet.java) of [exersices](app/core/src/main/java/com/core/Exercise.java). Here you can track what kind of exercises you have completed, how many repetitions you have done, and how many sets you have in your workout session.
