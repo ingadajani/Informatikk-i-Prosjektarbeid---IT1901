@@ -20,3 +20,4 @@ public class Exercise {
         this.kraft = k;
     }
 }
+
