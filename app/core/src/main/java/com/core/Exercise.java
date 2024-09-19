@@ -29,4 +29,15 @@ public class Exercise {
     public String getMuscle() {
         return purpose.name();
     }
+    public Purpose getPurpose() {
+        return purpose;
+    }
+
+    public Mechanics getMechanics() {
+        return mechanics;
+    }
+
+    public Force getForce() {
+        return force;
+    }
 }

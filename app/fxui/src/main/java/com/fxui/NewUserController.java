@@ -75,6 +75,7 @@ public class NewUserController {
             "Invalid Password");
         }
 
+        int userId = User.generateUserId();
         String eMail = eMailField.getText();
         String userName = userNameField.getText();
         String fullName = fullNameField.getText();
@@ -86,7 +87,7 @@ public class NewUserController {
             "Empty Fields");
         } else {
 
-            User user = new User(userName, password, fullName, eMail);
+            User user = new User(userId, userName, password, fullName, eMail);
 
             userManager.addUser(user);
 

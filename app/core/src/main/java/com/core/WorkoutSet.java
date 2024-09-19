@@ -34,4 +34,8 @@ public class WorkoutSet {
     public int getReps() {
         return reps;
     }
+
+    public String getExerciseName(){
+        return this.exercise.getName();
+    }
 }
