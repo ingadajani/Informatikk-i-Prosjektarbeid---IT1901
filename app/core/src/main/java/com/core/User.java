@@ -23,12 +23,15 @@ public class User {
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
+        this.brukerworkouts = new HashMap<>();
+        this.exercises = new ArrayList<>();
     }
 
     public User(String userId, String username, String password){
         this.username = username;
         this.password = password;
         this.brukerworkouts = new HashMap<>();
+        this.exercises = new ArrayList<>();
     }
 
     public static int generateUserId() {

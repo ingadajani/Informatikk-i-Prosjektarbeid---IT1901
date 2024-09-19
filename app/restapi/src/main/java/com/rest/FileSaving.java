@@ -11,7 +11,6 @@ import com.core.User;
 import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
-import com.core.enums.Force;
 import com.core.enums.*;
 
 public class FileSaving {
@@ -23,13 +22,26 @@ public class FileSaving {
     private IdGenerator idGenerator = new IdGenerator();
 
     public void saveUser(User user) throws IOException {
+        File setUserFile = new File(USER_FILE_PATH);
+    
+        // Create the file if it doesn't exist
+        if (!setUserFile.exists()) {
+            setUserFile.createNewFile();
+        }
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(USER_FILE_PATH, true))) {
-            writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getFullName()+ "," + user.getPassword() + "," + user.getEmail());
+            writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getEmail()+ "," + user.getFullName() );
             writer.newLine();
         }
     }
 
     public void saveWorkoutSession(WorkoutSession session, int userId) throws IOException {
+        File setSessionFile = new File(SESSION_FILE_PATH);
+
+        if (!setSessionFile.exists()) {
+            setSessionFile.createNewFile();
+        }
+
         List<String> existingSessions = loadSessionsForUser(userId);
         int sessionId = idGenerator.generateSessionId(userId, existingSessions.size()); // Generate sessionId
 
@@ -43,6 +55,11 @@ public class FileSaving {
     }
 
     public void saveExercise(Exercise exercise, int sessionId) throws IOException {
+        File setExerciseFile = new File(EXERCISE_FILE_PATH);
+        if(!setExerciseFile.exists()) {
+            setExerciseFile.createNewFile();
+        }
+
         List<String> existingExercises = loadExercisesForSession(sessionId);
         int exerciseId = idGenerator.generateExerciseId(sessionId, existingExercises.size()); // Generate exerciseId
     
@@ -57,6 +74,12 @@ public class FileSaving {
     
 
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
+        File setSetFile = new File(SET_FILE_PATH);
+        if (!setSetFile.exists()) {
+            setSetFile.createNewFile();
+            
+        }
+        
         List<String> existingSets = loadWorkoutSetsForExercise(exerciseId);
         int setId = idGenerator.generateSetId(existingSets); // Generate setId
 
@@ -163,5 +186,21 @@ public List<String> loadExercisesForSession(int sessionId) throws IOException {
             }
         }
         return workoutSetsWithIds;
+    }
+
+    public String setUserFilePath(String path) {
+        return path;
+    }
+
+    public String setSessionFilePath(String path) {
+        return path;
+    }
+
+    public String setExerciseFilePath(String path) {
+        return path;
+    }
+
+    public String setSetFilePath(String path) {
+        return path;
     }
 }

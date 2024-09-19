@@ -1,4 +1,12 @@
 -------------------------------------------------------------------------------
 Test set: com.core.AppTest
 -------------------------------------------------------------------------------
+<<<<<<< HEAD
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s - in com.core.AppTest
+=======
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.021 s <<< FAILURE! - in com.core.AppTest
+Usertest(com.core.AppTest)  Time elapsed: 0.005 s  <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "java.util.HashMap.put(Object, Object)" because "this.brukerworkouts" is null
+	at com.core/com.core.AppTest.start(AppTest.java:42)
+
+>>>>>>> 7008d5f9cdc2b6f0bf67db356b34f5edf34f6f98
