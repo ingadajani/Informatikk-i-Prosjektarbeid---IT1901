@@ -15,7 +15,7 @@ public class UserTest {
     @Before
     public void start() {
         // Initialize a user
-        this.user = new User(1, "IngaDaj", "passord123", "Inga Dajani", "ingada@gmail.com");
+        this.user = new User("IngaDaj", "passord123", "Inga Dajani", "ingada@gmail.com");
 
         // Initialize exercises
         Exercise exercise1 = new Exercise("Pushups", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
