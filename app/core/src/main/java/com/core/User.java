@@ -31,7 +31,7 @@ public class User {
         this.brukerworkouts = new HashMap<>();
     }
 
-    private static int generateUserId() {
+    public static int generateUserId() {
         return nextUserId++;  // Øker userId med 1 for hver bruker
     }
 
