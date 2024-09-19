@@ -98,9 +98,9 @@ public class FileSavingTest {
     @AfterEach
     public void tearDown() throws IOException {
         // Clean up the temporary files after each test
-        Files.deleteIfExists(userFile);
-        Files.deleteIfExists(sessionFile);
-        Files.deleteIfExists(exerciseFile);
-        Files.deleteIfExists(setFile);
+        Files.deleteIfExists(Paths.get("Users.csv"));
+        Files.deleteIfExists(Paths.get("WorkoutSessions.csv"));
+        Files.deleteIfExists(Paths.get("WorkoutExercises.csv"));
+        Files.deleteIfExists(Paths.get("WorkoutSets.csv"));
     }
 }
