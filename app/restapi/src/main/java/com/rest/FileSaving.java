@@ -10,7 +10,10 @@ import com.core.User;
 import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
+import com.core.enums.Force;
 import com.core.enums.Intensity;
+import com.core.enums.Mechanics;
+import com.core.enums.Purpose;
 import com.core.enums.Type;
 
 public class FileSaving {
@@ -29,7 +32,7 @@ public class FileSaving {
     }
 
     public void saveWorkoutSession(WorkoutSession session, int userId) throws IOException {
-        List<WorkoutSession> existingSessions = loadSessionsForUser(userId);
+        List<String> existingSessions = loadSessionsForUser(userId);
         int sessionId = idGenerator.generateSessionId(userId, existingSessions.size()); // Generate sessionId
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
@@ -38,22 +41,26 @@ public class FileSaving {
         }
     }
 
-    public void saveExercise(Exercise exercise, int sessionId, int userId) throws IOException {
+    public void saveExercise(Exercise exercise, int sessionId) throws IOException {
         List<Exercise> existingExercises = loadExercisesForSession(sessionId);
-        int exerciseId = idGenerator.generateExerciseId(userId, existingExercises.size()); // Generate exerciseId
-
+        int exerciseId = idGenerator.generateExerciseId(sessionId, existingExercises.size()); // Generate exerciseId
+    
+        // Save the exercise in the format: exerciseId,sessionId,exerciseName,purpose,mechanics,force
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(EXERCISE_FILE_PATH, true))) {
-            writer.write(exerciseId + "," + sessionId + "," + exercise.getName());
+            writer.write(exerciseId + "," + sessionId + "," + exercise.getName() + "," 
+                         + exercise.getPurpose() + "," + exercise.getMechanics() + "," 
+                         + exercise.getForce());
             writer.newLine();
         }
     }
+    
 
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
         List<WorkoutSet> existingSets = loadWorkoutSetsForExercise(exerciseId);
         int setId = idGenerator.generateSetId(existingSets); // Generate setId
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
-            writer.write(setId + "," + exerciseId + "," + set.getKilos() + "," + set.getReps());
+            writer.write(setId + "," + exerciseId + "," + set.getExerciseName() + "," + set.getKilos() + "," + set.getReps());
             writer.newLine();
         }
     }
@@ -78,64 +85,82 @@ public class FileSaving {
     }
 
     // Load workout sessions for a user
-    public List<WorkoutSession> loadSessionsForUser(int userId) throws IOException {
-        List<WorkoutSession> sessions = new ArrayList<>();
+    public List<String> loadSessionsForUser(int userId) throws IOException {
+        List<String> loadedSessions = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(SESSION_FILE_PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
-                if (Integer.parseInt(parts[1]) == userId) {  // Filter by user_id
-                    WorkoutSession session = new WorkoutSession(
-                        Integer.parseInt(parts[0]),  // session_id
-                        Integer.parseInt(parts[1]),  // user_id
-                        parts[2],                    // name
-                        Type.valueOf(parts[3]),      // type
-                        Intensity.valueOf(parts[4]), // intensity
-                        LocalDateTime.parse(parts[5])// dateTime
-                    );
-                    sessions.add(session);
+                
+                // Only load sessions for the specific user
+                if (Integer.parseInt(parts[1]) == userId) {  // Filter by user_id (parts[1])
+                    int sessionId = Integer.parseInt(parts[0]);  // session_id (parts[0])
+                    String sessionName = parts[2];  // session name (parts[2])
+                    String sessionType = parts[3];  // session type (parts[3])
+                    String sessionIntensity = parts[4];  // session intensity (parts[4])
+                    String sessionDateTime = parts[5];  // session dateTime (parts[5])
+    
+                    // Format the loaded data like it was saved
+                    String formattedSession = sessionId + "," + userId + "," + sessionName + "," + sessionType + "," + sessionIntensity + "," + sessionDateTime;
+                    
+                    // Add the formatted session string to the list
+                    loadedSessions.add(formattedSession);
                 }
             }
         }
-        return sessions;
+        return loadedSessions;
     }
+    
 
     // Load exercises for a session
-    public List<Exercise> loadExercisesForSession(int sessionId) throws IOException {
-        List<Exercise> exercises = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(EXERCISE_FILE_PATH))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(",");
-                if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id
-                    Exercise exercise = new Exercise(
-                        Integer.parseInt(parts[0]),  // exercise_id
-                        parts[2]                     // exercise_name
-                    );
-                    exercises.add(exercise);
-                }
+public List<String> loadExercisesForSession(int sessionId) throws IOException {
+    List<String> exercisesWithIds = new ArrayList<>();
+    try (BufferedReader reader = new BufferedReader(new FileReader(EXERCISE_FILE_PATH))) {
+        String line;
+        while ((line = reader.readLine()) != null) {
+            String[] parts = line.split(",");
+            if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id (parts[1])
+                // Extract all fields including exerciseId and sessionId
+                int exerciseId = Integer.parseInt(parts[0]);  // exercise_id from CSV (parts[0])
+                String exerciseName = parts[2];  // exercise_name from CSV (parts[2])
+                Purpose purpose = Purpose.valueOf(parts[3]);  // purpose from CSV (parts[3])
+                Mechanics mechanics = Mechanics.valueOf(parts[4]);  // mechanics from CSV (parts[4])
+                Force force = Force.valueOf(parts[5]);  // force from CSV (parts[5])
+
+                // Create a formatted string to include all data (exerciseId, sessionId, and core data)
+                String formattedExercise = exerciseId + "," + sessionId + "," + exerciseName + "," 
+                                           + purpose + "," + mechanics + "," + force;
+
+                // Add the formatted string to the list
+                exercisesWithIds.add(formattedExercise);
             }
         }
-        return exercises;
     }
+    return exercisesWithIds;
+}
 
     // Load workout sets for an exercise
-    public List<WorkoutSet> loadWorkoutSetsForExercise(int exerciseId) throws IOException {
-        List<WorkoutSet> sets = new ArrayList<>();
+    public List<String> loadWorkoutSetsForExercise(int exerciseId) throws IOException {
+        List<String> workoutSetsWithIds = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(SET_FILE_PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
-                if (Integer.parseInt(parts[1]) == exerciseId) {  // Filter by exercise_id
-                    WorkoutSet set = new WorkoutSet(
-                        Integer.parseInt(parts[0]),  // set_id
-                        Integer.parseInt(parts[2]),  // kilosLifted
-                        Integer.parseInt(parts[3])   // reps
-                    );
-                    sets.add(set);
+                if (Integer.parseInt(parts[1]) == exerciseId) {  // Filter by exerciseId (parts[1])
+                    int setId = Integer.parseInt(parts[0]);  // setId from CSV (parts[0])
+                    String exerciseName = parts[2];          // exerciseName from CSV (parts[2])
+                    int kilos = Integer.parseInt(parts[3]);  // kilos from CSV (parts[3])
+                    int reps = Integer.parseInt(parts[4]);   // reps from CSV (parts[4])
+    
+                    // Create a formatted string to include all data (setId, exerciseId, and core data)
+                    String formattedWorkoutSet = setId + "," + exerciseId + "," + exerciseName + "," 
+                                                 + kilos + "," + reps;
+    
+                    // Add the formatted string to the list
+                    workoutSetsWithIds.add(formattedWorkoutSet);
                 }
             }
         }
-        return sets;
+        return workoutSetsWithIds;
     }
 }
