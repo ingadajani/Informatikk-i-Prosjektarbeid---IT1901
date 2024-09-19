@@ -2,152 +2,98 @@ package com.rest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.io.IOException;
-import java.util.List;
-import java.util.Map;
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Test;
-
+import org.junit.jupiter.api.*;
 
 import com.core.*;
 import com.core.enums.*;
-import com.rest.FileSaving;
-import com.rest.FileSavingAPI;
 
 public class FileSavingTest {
 
-    private static final String FILE_PATH = "workoutsTest.csv";
-    private FileSavingAPI fileSaving;
+    private static final String USER_FILE_PATH = "UsersTest.csv";
+    private static final String SESSION_FILE_PATH = "WorkoutSessionsTest.csv";
+    private static final String EXERCISE_FILE_PATH = "WorkoutExercisesTest.csv";
+    private static final String SET_FILE_PATH = "WorkoutSetsTest.csv";
+    private FileSaving fileSaving;
 
     @BeforeEach
-    public void setup() {
+    public void setup() throws IOException {
         fileSaving = new FileSaving();
-        // Clear the CSV file before each test to avoid test contamination
-        try {
-            Files.deleteIfExists(Paths.get(FILE_PATH));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // Clean up all CSV files before each test
+        Files.deleteIfExists(Paths.get(USER_FILE_PATH));
+        Files.deleteIfExists(Paths.get(SESSION_FILE_PATH));
+        Files.deleteIfExists(Paths.get(EXERCISE_FILE_PATH));
+        Files.deleteIfExists(Paths.get(SET_FILE_PATH));
     }
 
     @Test
-    public void testSaveWorkoutSession() throws IOException {
-        // Create a user and add a workout session
-        User user = new User("john_doe", "password123");
-        WorkoutSession session = new WorkoutSession("Morning Workout", Type.STRENGTH, Intensity.HIGH);
+    public void testSaveAndLoadUser() throws IOException {
+        // Save a user
+        User user = new User(1, "john_doe", "password123", "john@example.com", "John Doe");
+        fileSaving.saveUser(user);
+
+        // Load users
+        List<User> users = fileSaving.loadAllUsers();
+        assertEquals(1, users.size(), "There should be one user loaded.");
+        assertEquals("john_doe", users.get(0).getUsername(), "Username should be 'john_doe'.");
+        assertEquals("password123", users.get(0).getPassword(), "Password should match.");
+        assertEquals("john@example.com", users.get(0).getEmail(), "Email should match.");
+        assertEquals("John Doe", users.get(0).getFullName(), "Full name should match.");
+    }
+
+    @Test
+    public void testSaveAndLoadWorkoutSession() throws IOException {
+        // Save a workout session
+        WorkoutSession session = new WorkoutSession("Morning Session", Type.STRENGTH, Intensity.HIGH);
+        fileSaving.saveWorkoutSession(session, 1);
+
+        // Load workout sessions for user
+        List<String> sessions = fileSaving.loadSessionsForUser(1);
+        assertEquals(1, sessions.size(), "There should be one workout session for user 1.");
+        assertTrue(sessions.get(0).contains("Morning Session"), "Session name should be 'Morning Session'.");
+        assertTrue(sessions.get(0).contains("STRENGTH"), "Session type should be 'STRENGTH'.");
+        assertTrue(sessions.get(0).contains("HIGH"), "Session intensity should be 'HIGH'.");
+    }
+
+    @Test
+    public void testSaveAndLoadExercise() throws IOException {
+        // Save an exercise
         Exercise exercise = new Exercise("Push-up", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
-        WorkoutSet set = new WorkoutSet(exercise, 50, 10);
+        fileSaving.saveExercise(exercise, 101);
 
-        session.addWorkoutSet(set);
-        user.addSession(session);
-
-        // Save user data to file
-        fileSaving.saveToFile(user);
-
-        // Verify that the file is created
-        assertTrue( "CSV file should be created.", Files.exists(Paths.get(FILE_PATH)));
-
-        // Verify that the saved data is correct by loading it back
-        Map<String, List<String>> loadedData = fileSaving.loadExistingData();
-        assertTrue( "User 'john_doe' should exist in the file.",loadedData.containsKey("john_doe"));
-        
-        List<String> userData = loadedData.get("john_doe");
-        assertEquals("There should be one workout session for 'john_doe'.",1, userData.size());
-
-        // Verify the content of the saved session
-        String sessionData = userData.get(0);
-        assertTrue( "Session name should be 'Morning Workout'.",sessionData.contains("Morning Workout"));
-        assertTrue("Exercise 'Push-up' should be saved.",sessionData.contains("Push-up"));
-        assertTrue("Kilos lifted should be 50.",sessionData.contains("50"));
-        assertTrue( "Reps should be 10.",sessionData.contains("10"));
+        // Load exercises for a session
+        List<String> exercises = fileSaving.loadExercisesForSession(101);
+        assertEquals(1, exercises.size(), "There should be one exercise for session 101.");
+        assertTrue(exercises.get(0).contains("Push-up"), "Exercise name should be 'Push-up'.");
+        assertTrue(exercises.get(0).contains("ARMS"), "Purpose should be 'ARMS'.");
+        assertTrue(exercises.get(0).contains("COMPOUND"), "Mechanics should be 'COMPOUND'.");
+        assertTrue(exercises.get(0).contains("PUSH"), "Force should be 'PUSH'.");
     }
 
     @Test
-    public void testSaveMultipleSessionsForSameUser() throws IOException {
-        // Create a user with multiple workout sessions
-        User user = new User("jane_doe", "securePassword");
-        
-        // First session
-        WorkoutSession session1 = new WorkoutSession("Evening Workout", Type.CARDIO, Intensity.MEDIUM);
-        Exercise exercise1 = new Exercise("Running", Purpose.STAMINA, Mechanics.COMPOUND, Force.PUSH);
-        WorkoutSet set1 = new WorkoutSet(exercise1, 0, 30); // No weight, just 30 minutes of running
-        session1.addWorkoutSet(set1);
-        user.addSession(session1);
-        
-        // Second session
-        WorkoutSession session2 = new WorkoutSession("Strength Training", Type.STRENGTH, Intensity.HIGH);
-        Exercise exercise2 = new Exercise("Deadlift", Purpose.LEGS, Mechanics.COMPOUND, Force.PULL);
-        WorkoutSet set2 = new WorkoutSet(exercise2, 100, 5);
-        session2.addWorkoutSet(set2);
-        user.addSession(session2);
+    public void testSaveAndLoadWorkoutSet() throws IOException {
+        Exercise exercise = new Exercise("Push-up", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
+        // Save a workout set
+        WorkoutSet workoutSet = new WorkoutSet(exercise, 50, 10);
+        fileSaving.saveWorkoutSet(workoutSet, 1001);
 
-        // Save user data to file
-        fileSaving.saveToFile(user);
-
-        // Verify that the saved data is correct by loading it back
-        Map<String, List<String>> loadedData = fileSaving.loadExistingData();
-        assertTrue("User 'jane_doe' should exist in the file.",loadedData.containsKey("jane_doe") );
-        
-        List<String> userData = loadedData.get("jane_doe");
-        assertEquals("There should be two workout sessions for 'jane_doe'.",2, userData.size() );
-
-        // Verify the content of the saved sessions
-        String sessionData1 = userData.get(0);
-        String sessionData2 = userData.get(1);
-        assertTrue( "First session should be 'Evening Workout'." , sessionData1.contains("Evening Workout"));
-        assertTrue("Second session should be 'Strength Training'." , sessionData2.contains("Strength Training") );
-    }
-
-    @Test
-    public void testMultipleUsers() throws IOException {
-        // Create two users with workout sessions
-        User user1 = new User("john_doe", "password123");
-        User user2 = new User("jane_doe", "securePassword");
-
-        // John's session
-        WorkoutSession johnSession = new WorkoutSession("John's Morning Session", Type.STRENGTH, Intensity.HIGH);
-        Exercise johnExercise = new Exercise("Bench Press", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
-        WorkoutSet johnSet = new WorkoutSet(johnExercise, 60, 8);
-        johnSession.addWorkoutSet(johnSet);
-        user1.addSession(johnSession);
-
-        // Jane's session
-        WorkoutSession janeSession = new WorkoutSession("Jane's Evening Session", Type.CARDIO, Intensity.MEDIUM);
-        Exercise janeExercise = new Exercise("Cycling", Purpose.STAMINA, Mechanics.COMPOUND, Force.PULL);
-        WorkoutSet janeSet = new WorkoutSet(janeExercise, 0, 45); // No weight, just 45 minutes of cycling
-        janeSession.addWorkoutSet(janeSet);
-        user2.addSession(janeSession);
-
-        // Save both users' data
-        fileSaving.saveToFile(user1);
-        fileSaving.saveToFile(user2);
-
-        WorkoutSession johnSession2 = new WorkoutSession("John's Morning Session", Type.STRENGTH, Intensity.HIGH);
-        Exercise johnExercise2 = new Exercise("Bench Press", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
-        WorkoutSet johnSet2 = new WorkoutSet(johnExercise, 60, 8);
-        johnSession.addWorkoutSet(johnSet);
-        user1.addSession(johnSession);
-
-        fileSaving.saveToFile(user1);
-
-        // Verify both users are saved correctly
-        Map<String, List<String>> loadedData = fileSaving.loadExistingData();
-        assertTrue( "User 'john_doe' should exist in the file.",loadedData.containsKey("john_doe"));
-        assertTrue("User 'jane_doe' should exist in the file.",loadedData.containsKey("jane_doe") );
-
-        // Verify session content for each user
-        String johnSessionData = loadedData.get("john_doe").get(0);
-        assertTrue( "John's session should be saved.",johnSessionData.contains("John's Morning Session"));
-
-        String janeSessionData = loadedData.get("jane_doe").get(0);
-        assertTrue( "Jane's session should be saved.",janeSessionData.contains("Jane's Evening Session"));
+        // Load workout sets for an exercise
+        List<String> sets = fileSaving.loadWorkoutSetsForExercise(1001);
+        assertEquals(1, sets.size(), "There should be one workout set for exercise 1001.");
+        assertTrue(sets.get(0).contains("Push-up"), "Exercise name should be 'Push-up'.");
+        assertTrue(sets.get(0).contains("50"), "Kilos lifted should be 50.");
+        assertTrue(sets.get(0).contains("10"), "Reps should be 10.");
     }
 
     @AfterEach
     public void tearDown() throws IOException {
-        // Clean up after each test by deleting the file
-        Files.deleteIfExists(Paths.get(FILE_PATH));
+        // Clean up all CSV files after each test
+        Files.deleteIfExists(Paths.get(USER_FILE_PATH));
+        Files.deleteIfExists(Paths.get(SESSION_FILE_PATH));
+        Files.deleteIfExists(Paths.get(EXERCISE_FILE_PATH));
+        Files.deleteIfExists(Paths.get(SET_FILE_PATH));
     }
 }
