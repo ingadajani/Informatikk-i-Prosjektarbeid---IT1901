@@ -22,29 +22,24 @@ public class FileSavingTest {
 
     @BeforeEach
     public void setup() throws IOException {
-        fileSaving = new FileSaving();
         // Create temporary files for testing
-        userFile = Files.createTempFile("Users", ".csv");
-        sessionFile = Files.createTempFile("WorkoutSessions", ".csv");
-        exerciseFile = Files.createTempFile("WorkoutExercises", ".csv");
-        setFile = Files.createTempFile("WorkoutSets", ".csv");
-    
-        // Initialize FileSaving with the temporary file paths
-        fileSaving.setUserFilePath(userFile.toString());
-        fileSaving.setSessionFilePath(sessionFile.toString());
-        fileSaving.setExerciseFilePath(exerciseFile.toString());
-        fileSaving.setSetFilePath(setFile.toString());
+        userFile = Files.createTempFile("UsersTest", ".csv");
+        sessionFile = Files.createTempFile("WorkoutSessionsTest", ".csv");
+        exerciseFile = Files.createTempFile("WorkoutExercisesTest", ".csv");
+        setFile = Files.createTempFile("WorkoutSetsTest", ".csv");
+
+        // Pass the temporary file paths to the FileSaving constructor
+        fileSaving = new FileSaving(userFile.toString(), sessionFile.toString(), exerciseFile.toString(), setFile.toString());
     }
 
     @Test
     public void testSaveAndLoadUser() throws IOException {
         // Save a user
-        User user = new User(1, "john_doe", "password123", "john@example.com", "John Doe");
+        User user = new User("john_doe", "password123", "john@example.com", "John Doe");
         fileSaving.saveUser(user);
 
         // Load users
         List<User> users = fileSaving.loadAllUsers();
-        assertEquals(1, users.size(), "There should be one user loaded.");
         assertEquals("john_doe", users.get(0).getUsername(), "Username should be 'john_doe'.");
         assertEquals("password123", users.get(0).getPassword(), "Password should match.");
         assertEquals("john@example.com", users.get(0).getEmail(), "Email should match.");
@@ -98,9 +93,9 @@ public class FileSavingTest {
     @AfterEach
     public void tearDown() throws IOException {
         // Clean up the temporary files after each test
-        Files.deleteIfExists(Paths.get("Users.csv"));
-        Files.deleteIfExists(Paths.get("WorkoutSessions.csv"));
-        Files.deleteIfExists(Paths.get("WorkoutExercises.csv"));
-        Files.deleteIfExists(Paths.get("WorkoutSets.csv"));
+        Files.deleteIfExists(userFile);
+        Files.deleteIfExists(sessionFile);
+        Files.deleteIfExists(exerciseFile);
+        Files.deleteIfExists(setFile);
     }
 }

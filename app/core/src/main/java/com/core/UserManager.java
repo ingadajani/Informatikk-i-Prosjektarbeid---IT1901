@@ -35,6 +35,7 @@ public class UserManager {
     public void addUser(User user) {
         userList.add(user);
         notifyUserAdded(user);
+        user.generateUserId(userList.size());
     }
 
     public void removeUser(User user) {

@@ -21,6 +21,10 @@ public class FileSaving {
 
     private IdGenerator idGenerator = new IdGenerator();
 
+    public FileSaving(String string, String string2, String string3, String string4) {
+        //TODO Auto-generated constructor stub
+    }
+
     public void saveUser(User user) throws IOException {
         File setUserFile = new File(USER_FILE_PATH);
     
@@ -96,7 +100,6 @@ public class FileSaving {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
                 User user = new User(
-                    Integer.parseInt(parts[0]),  // user_id
                     parts[1],                    // username
                     parts[2],                    // password
                     parts[3],                    // email
@@ -188,19 +191,4 @@ public List<String> loadExercisesForSession(int sessionId) throws IOException {
         return workoutSetsWithIds;
     }
 
-    public String setUserFilePath(String path) {
-        return path;
-    }
-
-    public String setSessionFilePath(String path) {
-        return path;
-    }
-
-    public String setExerciseFilePath(String path) {
-        return path;
-    }
-
-    public String setSetFilePath(String path) {
-        return path;
-    }
 }
