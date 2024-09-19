@@ -57,6 +57,13 @@ public class User {
     public String getPassword() {
         return password;
     }
+
+    public String getEmail() {
+        return eMail;
+    }
+    public String getFullName() {
+        return fullName;
+    }
     
     public ArrayList<Exercise> getExercises(){
         for (WorkoutSession w : brukerworkouts.values()){
