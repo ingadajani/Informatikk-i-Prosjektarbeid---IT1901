@@ -19,7 +19,8 @@ public class FileSaving {
     private static final String EXERCISE_FILE_PATH = "WorkoutExercises.csv";
     private static final String SET_FILE_PATH = "WorkoutSets.csv";
 
-    // Save User
+    private IdGenerator idGenerator = new IdGenerator();
+
     public void saveUser(User user) throws IOException {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(USER_FILE_PATH, true))) {
             writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getFullName()+ "," + user.getPassword() + "," + user.getEmail());
@@ -27,26 +28,32 @@ public class FileSaving {
         }
     }
 
-    // Save WorkoutSession
-    public void saveWorkoutSession(WorkoutSession session) throws IOException {
+    public void saveWorkoutSession(WorkoutSession session, int userId) throws IOException {
+        List<WorkoutSession> existingSessions = loadSessionsForUser(userId);
+        int sessionId = idGenerator.generateSessionId(userId, existingSessions.size()); // Generate sessionId
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
-            writer.write(session.getSessionId() + "," + session.getUserId() + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDate());
+            writer.write(sessionId + "," + userId + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDateTime());
             writer.newLine();
         }
     }
 
-    // Save Exercise
-    public void saveExercise(Exercise exercise, int sessionId) throws IOException {
+    public void saveExercise(Exercise exercise, int sessionId, int userId) throws IOException {
+        List<Exercise> existingExercises = loadExercisesForSession(sessionId);
+        int exerciseId = idGenerator.generateExerciseId(userId, existingExercises.size()); // Generate exerciseId
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(EXERCISE_FILE_PATH, true))) {
-            writer.write(exercise.getExerciseId() + "," + sessionId + "," + exercise.getName());
+            writer.write(exerciseId + "," + sessionId + "," + exercise.getName());
             writer.newLine();
         }
     }
 
-    // Save WorkoutSet
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
+        List<WorkoutSet> existingSets = loadWorkoutSetsForExercise(exerciseId);
+        int setId = idGenerator.generateSetId(existingSets); // Generate setId
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
-            writer.write(set.getSetId() + "," + exerciseId + "," + set.getKilos() + "," + set.getReps());
+            writer.write(setId + "," + exerciseId + "," + set.getKilos() + "," + set.getReps());
             writer.newLine();
         }
     }
