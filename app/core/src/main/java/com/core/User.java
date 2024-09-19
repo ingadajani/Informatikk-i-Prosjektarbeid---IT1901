@@ -8,6 +8,8 @@ package com.core;
  import java.util.*;
 
 public class User {
+    private static int nextUserId = 1;  // Find a better way to generate unique IDs
+    private int userId;
     private String username;
     private String password;
     private String eMail;
@@ -15,18 +17,24 @@ public class User {
     private HashMap<String, WorkoutSession> brukerworkouts;
     private ArrayList<Exercise> exercises;
 
-    public User(String username, String password, String fullName, String eMail) {
+    public User(Integer userId,String username, String password, String fullName, String eMail) {
+        this.userId = generateUserId();
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
     }
 
-    public User(String username, String password){
+    public User(String userId, String username, String password){
         this.username = username;
         this.password = password;
         this.brukerworkouts = new HashMap<>();
     }
+
+    private static int generateUserId() {
+        return nextUserId++;  // Øker userId med 1 for hver bruker
+    }
+
     public void addSession(WorkoutSession wsession){
         this.brukerworkouts.put(wsession.getName(), wsession);
     }
@@ -48,6 +56,10 @@ public class User {
     }
     public HashMap<String, WorkoutSession> getSessions(){
         return this.brukerworkouts;
+    }
+
+    public int getUserId() {
+        return userId;
     }
     
     public String getUsername(){
