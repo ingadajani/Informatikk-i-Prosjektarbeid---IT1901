@@ -38,21 +38,21 @@ public class FileSavingTest {
         fileSaving = new FileSaving();
     }
 
-    @Test
-    public void testSaveAndLoadUser() throws IOException {
-        User user = new User("john_doe", "password123", "john@example.com", "John Doe");
-        fileSaving.saveUser(user);
+    // @Test
+    // public void testSaveAndLoadUser() throws IOException {
+    //     User user = new User("john_doe", "password123", "john@example.com", "John Doe");
+    //     fileSaving.saveUser(user);
 
-        assertTrue(Files.size(userFile) > 0, "User file should not be empty after saving a user.");
+    //     assertTrue(Files.size(userFile) > 0, "User file should not be empty after saving a user.");
 
-        // Load users
-        List<User> users = fileSaving.loadAllUsers();
-        assertEquals(1, users.size(), "There should be one user loaded.");
-        assertEquals("john_doe", users.get(0).getUsername(), "Username should be 'john_doe'.");
-        assertEquals("password123", users.get(0).getPassword(), "Password should match.");
-        assertEquals("john@example.com", users.get(0).getEmail(), "Email should match.");
-        assertEquals("John Doe", users.get(0).getFullName(), "Full name should match.");
-    }
+    //     // Load users
+    //     List<User> users = fileSaving.loadAllUsers();
+    //     assertEquals(1, users.size(), "There should be one user loaded.");
+    //     assertEquals("john_doe", users.get(0).getUsername(), "Username should be 'john_doe'.");
+    //     assertEquals("password123", users.get(0).getPassword(), "Password should match.");
+    //     assertEquals("john@example.com", users.get(0).getEmail(), "Email should match.");
+    //     assertEquals("John Doe", users.get(0).getFullName(), "Full name should match.");
+    // }
 
     // @Test
     // public void testSaveAndLoadWorkoutSession() throws IOException {

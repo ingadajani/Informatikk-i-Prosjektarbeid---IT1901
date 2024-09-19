@@ -1,7 +1,5 @@
 package com.fxui;
 
-import java.io.IOException;
-
 import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
@@ -53,7 +51,6 @@ public class LoginController {
              "Field Validation Error",
             "Invalid username or Password");
         } else {
-            System.out.println(userManager.getUsers());
             LoadPage.loadPage("mainPage");
         }
     }

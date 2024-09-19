@@ -21,13 +21,13 @@ public class FileSaving implements UserSaver {
 
     @Override
     public void saveUser(User user) throws IOException {
-        File setUserFile = new File(userFilePath);
+        File setUserFile = new File(USER_FILE_PATH);
 
         if (!setUserFile.exists()) {
             setUserFile.createNewFile();
         }
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(userFilePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(USER_FILE_PATH, true))) {
             writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getEmail() + "," + user.getFullName());
             writer.newLine();
         }
@@ -37,7 +37,7 @@ public class FileSaving implements UserSaver {
 
     @Override
     public void saveWorkoutSession(WorkoutSession session, int userId) throws IOException {
-        File setSessionFile = new File(sessionFilePath);
+        File setSessionFile = new File(SESSION_FILE_PATH);
 
         if (!setSessionFile.exists()) {
             setSessionFile.createNewFile();
@@ -49,7 +49,7 @@ public class FileSaving implements UserSaver {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         String currentDate = LocalDate.now().format(formatter);
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(sessionFilePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
             writer.write(sessionId + "," + userId + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + currentDate);
             writer.newLine();
         }
@@ -57,7 +57,7 @@ public class FileSaving implements UserSaver {
 
     @Override
     public void saveExercise(Exercise exercise, int sessionId) throws IOException {
-        File setExerciseFile = new File(exerciseFilePath);
+        File setExerciseFile = new File(EXERCISE_FILE_PATH);
         if(!setExerciseFile.exists()) {
             setExerciseFile.createNewFile();
         }
@@ -65,7 +65,7 @@ public class FileSaving implements UserSaver {
         List<String> existingExercises = loadExercisesForSession(sessionId);
         String exerciseId = idGenerator.generateExerciseId(sessionId, existingExercises.size()); // Generate exerciseId
     
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(exerciseFilePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(EXERCISE_FILE_PATH, true))) {
             writer.write(exerciseId + "," + sessionId + "," + exercise.getName() + "," 
                          + exercise.getPurpose() + "," + exercise.getMechanics() + "," 
                          + exercise.getForce());
@@ -75,7 +75,7 @@ public class FileSaving implements UserSaver {
     
     @Override
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
-        File setSetFile = new File(setFilePath);
+        File setSetFile = new File(SET_FILE_PATH);
         if (!setSetFile.exists()) {
             setSetFile.createNewFile();
         }
@@ -83,7 +83,7 @@ public class FileSaving implements UserSaver {
         List<String> existingSets = loadWorkoutSetsForExercise(exerciseId);
         int setId = idGenerator.generateSetId(existingSets); // Generate setId
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(setFilePath, true))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
             writer.write(setId + "," + exerciseId + "," + set.getExerciseName() + "," + set.getKilos() + "," + set.getReps());
             writer.newLine();
         }
@@ -92,7 +92,7 @@ public class FileSaving implements UserSaver {
     @Override
     public List<User> loadAllUsers() throws IOException {
         List<User> users = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(userFilePath))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(USER_FILE_PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
@@ -112,7 +112,7 @@ public class FileSaving implements UserSaver {
     @Override
     public List<String> loadSessionsForUser(int userId) throws IOException {
         List<String> loadedSessions = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(sessionFilePath))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(SESSION_FILE_PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
@@ -167,7 +167,7 @@ public class FileSaving implements UserSaver {
     @Override
     public List<String> loadWorkoutSetsForExercise(int exerciseId) throws IOException {
         List<String> workoutSetsWithIds = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(setFilePath))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(SET_FILE_PATH))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
