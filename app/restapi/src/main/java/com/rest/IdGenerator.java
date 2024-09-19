@@ -4,18 +4,15 @@ import java.util.List;
 
 public class IdGenerator {
 
-    // Generate sessionId dynamically based on userId and session count
-    public int generateSessionId(int userId, int sessionCount) {
-        return Integer.parseInt(userId + String.format("%02d", sessionCount + 1)); // 101, 102, etc.
+    public String generateSessionId(int userId, int sessionCount) {
+        return String.format("%d-%03d", userId, sessionCount + 1);  // sessionCount starts from 1 (101, 102, etc.)
     }
 
-    // Generate exerciseId dynamically based on userId and exercise count
-    public int generateExerciseId(int userId, int exerciseCount) {
-        return Integer.parseInt(userId + String.format("%03d", exerciseCount + 1)); // 1001, 1002, etc.
+    public String generateExerciseId(int userId, int exerciseCount) {
+        return String.format("%d-%04d", userId, exerciseCount + 1);  // exerciseCount starts from 1 (1001, 1002, etc.)
     }
 
-    // Generate setId dynamically based on the number of sets in the exercise
     public int generateSetId(List<String> existingSets) {
-        return existingSets.size() + 1; // 1, 2, 3, etc.
+        return existingSets.size() + 1;  // setId starts from 1, 2, 3, etc.
     }
 }

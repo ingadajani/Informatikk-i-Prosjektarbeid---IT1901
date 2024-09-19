@@ -22,11 +22,17 @@ public class FileSavingTest {
 
     @BeforeEach
     public void setup() throws IOException {
-        // Create temporary files for testing
+        // Create temporary files for testing and log their paths
         userFile = Files.createTempFile("UsersTest", ".csv");
         sessionFile = Files.createTempFile("WorkoutSessionsTest", ".csv");
         exerciseFile = Files.createTempFile("WorkoutExercisesTest", ".csv");
         setFile = Files.createTempFile("WorkoutSetsTest", ".csv");
+
+        System.out.println("Created temporary files: ");
+        System.out.println("User file path: " + userFile.toString());
+        System.out.println("Session file path: " + sessionFile.toString());
+        System.out.println("Exercise file path: " + exerciseFile.toString());
+        System.out.println("Set file path: " + setFile.toString());
 
         // Pass the temporary file paths to the FileSaving constructor
         fileSaving = new FileSaving();
@@ -34,12 +40,14 @@ public class FileSavingTest {
 
     @Test
     public void testSaveAndLoadUser() throws IOException {
-        // Save a user
         User user = new User("john_doe", "password123", "john@example.com", "John Doe");
         fileSaving.saveUser(user);
 
+        assertTrue(Files.size(userFile) > 0, "User file should not be empty after saving a user.");
+
         // Load users
         List<User> users = fileSaving.loadAllUsers();
+        assertEquals(1, users.size(), "There should be one user loaded.");
         assertEquals("john_doe", users.get(0).getUsername(), "Username should be 'john_doe'.");
         assertEquals("password123", users.get(0).getPassword(), "Password should match.");
         assertEquals("john@example.com", users.get(0).getEmail(), "Email should match.");
@@ -90,12 +98,12 @@ public class FileSavingTest {
     //     assertTrue(sets.get(0).contains("10"), "Reps should be 10.");
     // }
 
-    // @AfterEach
-    // public void tearDown() throws IOException {
-    //     // Clean up the temporary files after each test
-    //     Files.deleteIfExists(userFile);
-    //     Files.deleteIfExists(sessionFile);
-    //     Files.deleteIfExists(exerciseFile);
-    //     Files.deleteIfExists(setFile);
-    // }
+    @AfterEach
+    public void tearDown() throws IOException {
+        // Clean up the temporary files after each test
+        Files.deleteIfExists(userFile);
+        Files.deleteIfExists(sessionFile);
+        Files.deleteIfExists(exerciseFile);
+        Files.deleteIfExists(setFile);
+    }
 }
