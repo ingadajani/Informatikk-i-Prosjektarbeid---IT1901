@@ -144,14 +144,13 @@ public class FileSaving implements UserSaver {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
                 if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id (parts[1])
-                    // Extract all fields including exerciseId and sessionId
+
                     int exerciseId = Integer.parseInt(parts[0]);  // exercise_id from CSV (parts[0])
                     String exerciseName = parts[2];  // exercise_name from CSV (parts[2])
                     Purpose purpose = Purpose.valueOf(parts[3]);  // purpose from CSV (parts[3])
                     Mechanics mechanics = Mechanics.valueOf(parts[4]);  // mechanics from CSV (parts[4])
                     Force force = Force.valueOf(parts[5]);  // force from CSV (parts[5])
 
-                    // Create a formatted string to include all data (exerciseId, sessionId, and core data)
                     String formattedExercise = exerciseId + "," + sessionId + "," + exerciseName + "," 
                                             + purpose + "," + mechanics + "," + force;
 
