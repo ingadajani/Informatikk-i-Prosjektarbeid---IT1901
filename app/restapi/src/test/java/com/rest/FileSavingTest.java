@@ -13,20 +13,27 @@ import com.core.enums.*;
 
 public class FileSavingTest {
 
-    private static final String USER_FILE_PATH = "UsersTest.csv";
-    private static final String SESSION_FILE_PATH = "WorkoutSessionsTest.csv";
-    private static final String EXERCISE_FILE_PATH = "WorkoutExercisesTest.csv";
-    private static final String SET_FILE_PATH = "WorkoutSetsTest.csv";
     private FileSaving fileSaving;
+
+    private Path userFile;
+    private Path sessionFile;
+    private Path exerciseFile;
+    private Path setFile;
 
     @BeforeEach
     public void setup() throws IOException {
         fileSaving = new FileSaving();
-        // Clean up all CSV files before each test
-        Files.deleteIfExists(Paths.get(USER_FILE_PATH));
-        Files.deleteIfExists(Paths.get(SESSION_FILE_PATH));
-        Files.deleteIfExists(Paths.get(EXERCISE_FILE_PATH));
-        Files.deleteIfExists(Paths.get(SET_FILE_PATH));
+        // Create temporary files for testing
+        userFile = Files.createTempFile("Users", ".csv");
+        sessionFile = Files.createTempFile("WorkoutSessions", ".csv");
+        exerciseFile = Files.createTempFile("WorkoutExercises", ".csv");
+        setFile = Files.createTempFile("WorkoutSets", ".csv");
+    
+        // Initialize FileSaving with the temporary file paths
+        fileSaving.setUserFilePath(userFile.toString());
+        fileSaving.setSessionFilePath(sessionFile.toString());
+        fileSaving.setExerciseFilePath(exerciseFile.toString());
+        fileSaving.setSetFilePath(setFile.toString());
     }
 
     @Test
@@ -90,10 +97,10 @@ public class FileSavingTest {
 
     @AfterEach
     public void tearDown() throws IOException {
-        // Clean up all CSV files after each test
-        Files.deleteIfExists(Paths.get(USER_FILE_PATH));
-        Files.deleteIfExists(Paths.get(SESSION_FILE_PATH));
-        Files.deleteIfExists(Paths.get(EXERCISE_FILE_PATH));
-        Files.deleteIfExists(Paths.get(SET_FILE_PATH));
+        // Clean up the temporary files after each test
+        Files.deleteIfExists(userFile);
+        Files.deleteIfExists(sessionFile);
+        Files.deleteIfExists(exerciseFile);
+        Files.deleteIfExists(setFile);
     }
 }
