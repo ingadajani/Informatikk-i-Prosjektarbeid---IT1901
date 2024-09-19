@@ -21,13 +21,8 @@ public class AppTest {
     WorkoutSession wsession;
 
     @Before
-<<<<<<< HEAD
-    public void start(){
-        this.bruker = new User("1", "Inga Dajani", "passord123");
-=======
     public void start() {
         this.user = new User(1, "IngaDaj", "passord123", "Inga Dajani", "ingada@gmail.com");
->>>>>>> 7008d5f9cdc2b6f0bf67db356b34f5edf34f6f98
 
         Exercise exercise1 = new Exercise("Pushups", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
         Exercise exercise2 = new Exercise("Situps", Purpose.ABDOMINALS, Mechanics.COMPOUND, Force.PULL);
