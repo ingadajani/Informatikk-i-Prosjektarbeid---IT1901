@@ -14,6 +14,7 @@ public class UserManager {
         userList = new ArrayList<>();
         listeners.add(new UserManagerListenerImpl());
         // Metode her som loader alle brukere fra databasen inn i userList TODO //
+        
     }
 
     public static UserManager getUserManager() {
