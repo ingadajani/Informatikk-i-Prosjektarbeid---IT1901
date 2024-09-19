@@ -26,7 +26,7 @@ public class AppTest {
 
     @Before
     public void start(){
-        this.bruker = new User("Inga Dajani", "passord123");
+        this.bruker = new User(1,"IngaDaj", "passord123","Inga Dajani","ingada@gmail.com");
 
         Exercise exercise1 = new Exercise("Pushups", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
         Exercise exercise2 = new Exercise("Situps", Purpose.ABDOMINALS, Mechanics.COMPOUND, Force.PULL);
