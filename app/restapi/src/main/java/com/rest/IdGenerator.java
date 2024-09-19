@@ -17,7 +17,7 @@ public class IdGenerator {
     }
 
     // Generate setId dynamically based on the number of sets in the exercise
-    public int generateSetId(List<WorkoutSet> existingSets) {
+    public int generateSetId(List<String> existingSets) {
         return existingSets.size() + 1; // 1, 2, 3, etc.
     }
 }

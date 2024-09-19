@@ -2,7 +2,8 @@ package com.rest;
 
 import java.io.*;
 import java.nio.file.*;
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.Map.Entry;
 
@@ -11,10 +12,7 @@ import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
 import com.core.enums.Force;
-import com.core.enums.Intensity;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
-import com.core.enums.Type;
+import com.core.enums.*;
 
 public class FileSaving {
     private static final String USER_FILE_PATH = "Users.csv";
@@ -35,14 +33,17 @@ public class FileSaving {
         List<String> existingSessions = loadSessionsForUser(userId);
         int sessionId = idGenerator.generateSessionId(userId, existingSessions.size()); // Generate sessionId
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String currentDate = LocalDate.now().format(formatter);
+
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE_PATH, true))) {
-            writer.write(sessionId + "," + userId + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + session.getDateTime());
+            writer.write(sessionId + "," + userId + "," + session.getName() + "," + session.getType() + "," + session.getIntensity() + "," + currentDate);
             writer.newLine();
         }
     }
 
     public void saveExercise(Exercise exercise, int sessionId) throws IOException {
-        List<Exercise> existingExercises = loadExercisesForSession(sessionId);
+        List<String> existingExercises = loadExercisesForSession(sessionId);
         int exerciseId = idGenerator.generateExerciseId(sessionId, existingExercises.size()); // Generate exerciseId
     
         // Save the exercise in the format: exerciseId,sessionId,exerciseName,purpose,mechanics,force
@@ -56,7 +57,7 @@ public class FileSaving {
     
 
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
-        List<WorkoutSet> existingSets = loadWorkoutSetsForExercise(exerciseId);
+        List<String> existingSets = loadWorkoutSetsForExercise(exerciseId);
         int setId = idGenerator.generateSetId(existingSets); // Generate setId
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(SET_FILE_PATH, true))) {
