@@ -6,5 +6,3 @@ Idea Generation: We used AI tools mainly ChatGPT to brainstorm and discuss vario
 
 Sparring Partner for Problem Solving: Throughout the development process, AI served as a sparring partner to help clarify and validate ideas, especially when facing technical challenges, like with git problems. This provided additional perspectives on how to approach coding tasks, error debugging, and optimizing workflows.
 
-AI tools were not used for generating production code, but rather as a source of inspiration and as a support tool for discussion and brainstorming.
-
