@@ -60,7 +60,6 @@ public class FileSavingTest {
         WorkoutSession session = new WorkoutSession("Morning Session", Type.STRENGTH, Intensity.HIGH);
         fileSaving.saveWorkoutSession(session, 1);
 
-        // Check if the session file has been written to
         assertTrue(Files.size(sessionFile) > 0, "Session file should not be empty after saving a session.");
 
         // Load workout sessions for user
@@ -77,7 +76,6 @@ public class FileSavingTest {
         Exercise exercise = new Exercise("Push-up", Purpose.ARMS, Mechanics.COMPOUND, Force.PUSH);
         fileSaving.saveExercise(exercise, 101);
 
-        // Check if the exercise file has been written to
         assertTrue(Files.size(exerciseFile) > 0, "Exercise file should not be empty after saving an exercise.");
 
         // Load exercises for a session
@@ -96,7 +94,6 @@ public class FileSavingTest {
         WorkoutSet workoutSet = new WorkoutSet(exercise, 50, 10);
         fileSaving.saveWorkoutSet(workoutSet, 1001);
 
-        // Check if the set file has been written to
         assertTrue(Files.size(setFile) > 0, "Set file should not be empty after saving a workout set.");
 
         // Load workout sets for an exercise
