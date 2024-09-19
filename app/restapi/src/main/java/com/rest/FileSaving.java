@@ -1,7 +1,6 @@
 package com.rest;
 
 import java.io.*;
-import java.nio.file.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -36,9 +35,8 @@ public class FileSaving {
     }
 
     public void saveUser(User user) throws IOException {
-        File setUserFile = new File(userFilePath);  // Use the instance variable, not the hardcoded path
+        File setUserFile = new File(userFilePath);
 
-        // Create the file if it doesn't exist
         if (!setUserFile.exists()) {
             setUserFile.createNewFile();
         }
@@ -77,7 +75,6 @@ public class FileSaving {
         List<String> existingExercises = loadExercisesForSession(sessionId);
         String exerciseId = idGenerator.generateExerciseId(sessionId, existingExercises.size()); // Generate exerciseId
     
-        // Save the exercise in the format: exerciseId,sessionId,exerciseName,purpose,mechanics,force
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(exerciseFilePath, true))) {
             writer.write(exerciseId + "," + sessionId + "," + exercise.getName() + "," 
                          + exercise.getPurpose() + "," + exercise.getMechanics() + "," 
@@ -135,10 +132,8 @@ public class FileSaving {
                     String sessionIntensity = parts[4];  // session intensity (parts[4])
                     String sessionDateTime = parts[5];  // session dateTime (parts[5])
     
-                    // Format the loaded data like it was saved
                     String formattedSession = sessionId + "," + userId + "," + sessionName + "," + sessionType + "," + sessionIntensity + "," + sessionDateTime;
                     
-                    // Add the formatted session string to the list
                     loadedSessions.add(formattedSession);
                 }
             }
@@ -147,7 +142,6 @@ public class FileSaving {
     }
     
 
-    // Load exercises for a session
     public List<String> loadExercisesForSession(int sessionId) throws IOException {
         List<String> exercisesWithIds = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(exerciseFilePath))) {
@@ -155,18 +149,15 @@ public class FileSaving {
             while ((line = reader.readLine()) != null) {
                 String[] parts = line.split(",");
                 if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id (parts[1])
-                    // Extract all fields including exerciseId and sessionId
                     String exerciseId = parts[0];  // exercise_id from CSV (parts[0])
                     String exerciseName = parts[2];  // exercise_name from CSV (parts[2])
                     Purpose purpose = Purpose.valueOf(parts[3]);  // purpose from CSV (parts[3])
                     Mechanics mechanics = Mechanics.valueOf(parts[4]);  // mechanics from CSV (parts[4])
                     Force force = Force.valueOf(parts[5]);  // force from CSV (parts[5])
 
-                    // Create a formatted string to include all data (exerciseId, sessionId, and core data)
                     String formattedExercise = exerciseId + "," + sessionId + "," + exerciseName + "," 
                                                + purpose + "," + mechanics + "," + force;
 
-                    // Add the formatted string to the list
                     exercisesWithIds.add(formattedExercise);
                 }
             }
@@ -174,7 +165,6 @@ public class FileSaving {
         return exercisesWithIds;
     }
 
-    // Load workout sets for an exercise
     public List<String> loadWorkoutSetsForExercise(int exerciseId) throws IOException {
         List<String> workoutSetsWithIds = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(setFilePath))) {
@@ -187,11 +177,9 @@ public class FileSaving {
                     int kilos = Integer.parseInt(parts[3]);  // kilos from CSV (parts[3])
                     int reps = Integer.parseInt(parts[4]);   // reps from CSV (parts[4])
     
-                    // Create a formatted string to include all data (setId, exerciseId, and core data)
                     String formattedWorkoutSet = setId + "," + exerciseId + "," + exerciseName + "," 
                                                  + kilos + "," + reps;
     
-                    // Add the formatted string to the list
                     workoutSetsWithIds.add(formattedWorkoutSet);
                 }
             }
