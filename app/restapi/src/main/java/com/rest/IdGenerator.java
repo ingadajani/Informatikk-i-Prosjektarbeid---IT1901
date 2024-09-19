@@ -2,8 +2,6 @@ package com.rest;
 
 import java.util.List;
 
-import com.core.WorkoutSet;
-
 public class IdGenerator {
 
     // Generate sessionId dynamically based on userId and session count

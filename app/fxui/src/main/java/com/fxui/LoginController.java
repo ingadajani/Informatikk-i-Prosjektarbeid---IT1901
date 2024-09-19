@@ -5,6 +5,7 @@ import java.io.IOException;
 import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
+import com.rest.FileSaving;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
@@ -22,7 +23,8 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        this.userManager = UserManager.getUserManager();
+        FileSaving fileSaver = new FileSaving();
+        this.userManager = UserManager.getUserManager(fileSaver);
     }
     /*
      * TODO:
@@ -51,6 +53,7 @@ public class LoginController {
              "Field Validation Error",
             "Invalid username or Password");
         } else {
+            System.out.println(userManager.getUsers());
             LoadPage.loadPage("mainPage");
         }
     }

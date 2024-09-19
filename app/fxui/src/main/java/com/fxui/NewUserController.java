@@ -7,6 +7,7 @@ import com.core.User;
 import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
+import com.rest.FileSaving;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -39,7 +40,9 @@ public class NewUserController {
 
     @FXML
     void initialize() {
-        this.userManager = UserManager.getUserManager();
+        FileSaving fileSaver = new FileSaving();
+
+        this.userManager = UserManager.getUserManager(fileSaver);
     }
 
     /*
@@ -89,7 +92,12 @@ public class NewUserController {
 
             User user = new User(userName, password, fullName, eMail);
 
-            userManager.addUser(user);
+            try {
+                userManager.addUser(user);
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
 
             System.out.println("User successfully created");
 

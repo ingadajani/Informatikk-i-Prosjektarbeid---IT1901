@@ -1,19 +1,17 @@
 package com.rest;
 
 import java.io.*;
-import java.nio.file.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
-import java.util.Map.Entry;
-
 import com.core.User;
+import com.core.UserSaver;
 import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.core.WorkoutSet;
 import com.core.enums.*;
 
-public class FileSaving {
+public class FileSaving implements UserSaver {
     private static final String USER_FILE_PATH = "Users.csv";
     private static final String SESSION_FILE_PATH = "WorkoutSessions.csv";
     private static final String EXERCISE_FILE_PATH = "WorkoutExercises.csv";
@@ -21,10 +19,7 @@ public class FileSaving {
 
     private IdGenerator idGenerator = new IdGenerator();
 
-    public FileSaving(String string, String string2, String string3, String string4) {
-        //TODO Auto-generated constructor stub
-    }
-
+    @Override
     public void saveUser(User user) throws IOException {
         File setUserFile = new File(USER_FILE_PATH);
     
@@ -37,8 +32,11 @@ public class FileSaving {
             writer.write(user.getUserId() + "," + user.getUsername() + "," + user.getPassword() + "," + user.getEmail()+ "," + user.getFullName() );
             writer.newLine();
         }
+
+        System.out.println("User was saved to file");
     }
 
+    @Override
     public void saveWorkoutSession(WorkoutSession session, int userId) throws IOException {
         File setSessionFile = new File(SESSION_FILE_PATH);
 
@@ -58,6 +56,7 @@ public class FileSaving {
         }
     }
 
+    @Override
     public void saveExercise(Exercise exercise, int sessionId) throws IOException {
         File setExerciseFile = new File(EXERCISE_FILE_PATH);
         if(!setExerciseFile.exists()) {
@@ -76,7 +75,7 @@ public class FileSaving {
         }
     }
     
-
+    @Override
     public void saveWorkoutSet(WorkoutSet set, int exerciseId) throws IOException {
         File setSetFile = new File(SET_FILE_PATH);
         if (!setSetFile.exists()) {
@@ -93,6 +92,7 @@ public class FileSaving {
         }
     }
 
+    @Override
     public List<User> loadAllUsers() throws IOException {
         List<User> users = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(USER_FILE_PATH))) {
@@ -112,6 +112,7 @@ public class FileSaving {
     }
 
     // Load workout sessions for a user
+    @Override
     public List<String> loadSessionsForUser(int userId) throws IOException {
         List<String> loadedSessions = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(SESSION_FILE_PATH))) {
@@ -140,33 +141,35 @@ public class FileSaving {
     
 
     // Load exercises for a session
-public List<String> loadExercisesForSession(int sessionId) throws IOException {
-    List<String> exercisesWithIds = new ArrayList<>();
-    try (BufferedReader reader = new BufferedReader(new FileReader(EXERCISE_FILE_PATH))) {
-        String line;
-        while ((line = reader.readLine()) != null) {
-            String[] parts = line.split(",");
-            if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id (parts[1])
-                // Extract all fields including exerciseId and sessionId
-                int exerciseId = Integer.parseInt(parts[0]);  // exercise_id from CSV (parts[0])
-                String exerciseName = parts[2];  // exercise_name from CSV (parts[2])
-                Purpose purpose = Purpose.valueOf(parts[3]);  // purpose from CSV (parts[3])
-                Mechanics mechanics = Mechanics.valueOf(parts[4]);  // mechanics from CSV (parts[4])
-                Force force = Force.valueOf(parts[5]);  // force from CSV (parts[5])
+    @Override
+    public List<String> loadExercisesForSession(int sessionId) throws IOException {
+        List<String> exercisesWithIds = new ArrayList<>();
+        try (BufferedReader reader = new BufferedReader(new FileReader(EXERCISE_FILE_PATH))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (Integer.parseInt(parts[1]) == sessionId) {  // Filter by session_id (parts[1])
+                    // Extract all fields including exerciseId and sessionId
+                    int exerciseId = Integer.parseInt(parts[0]);  // exercise_id from CSV (parts[0])
+                    String exerciseName = parts[2];  // exercise_name from CSV (parts[2])
+                    Purpose purpose = Purpose.valueOf(parts[3]);  // purpose from CSV (parts[3])
+                    Mechanics mechanics = Mechanics.valueOf(parts[4]);  // mechanics from CSV (parts[4])
+                    Force force = Force.valueOf(parts[5]);  // force from CSV (parts[5])
 
-                // Create a formatted string to include all data (exerciseId, sessionId, and core data)
-                String formattedExercise = exerciseId + "," + sessionId + "," + exerciseName + "," 
-                                           + purpose + "," + mechanics + "," + force;
+                    // Create a formatted string to include all data (exerciseId, sessionId, and core data)
+                    String formattedExercise = exerciseId + "," + sessionId + "," + exerciseName + "," 
+                                            + purpose + "," + mechanics + "," + force;
 
-                // Add the formatted string to the list
-                exercisesWithIds.add(formattedExercise);
+                    // Add the formatted string to the list
+                    exercisesWithIds.add(formattedExercise);
+                }
             }
         }
-    }
-    return exercisesWithIds;
+        return exercisesWithIds;
 }
 
     // Load workout sets for an exercise
+    @Override
     public List<String> loadWorkoutSetsForExercise(int exerciseId) throws IOException {
         List<String> workoutSetsWithIds = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(SET_FILE_PATH))) {

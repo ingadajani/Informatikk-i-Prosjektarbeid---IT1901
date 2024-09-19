@@ -1,5 +1,6 @@
 package com.core;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -8,34 +9,32 @@ public class UserManager {
     
     private static UserManager instance;
     private List<User> userList;
-    private List<UserManagerListener> listeners = new ArrayList<>();
+    private UserSaver userSaver;
 
-    private UserManager() {
+    private UserManager(UserSaver userSaver) {
         userList = new ArrayList<>();
-        listeners.add(new UserManagerListenerImpl());
-        // Metode her som loader alle brukere fra databasen inn i userList TODO //
+        this.userSaver = userSaver;
         
+        try {
+            userList.addAll(userSaver.loadAllUsers());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public static UserManager getUserManager() {
+    public static UserManager getUserManager(UserSaver userSaver) {
 
         if (instance == null) {
-            instance = new UserManager();
+            instance = new UserManager(userSaver);
         }
 
         return instance;
     }
 
-    private void notifyUserAdded(User user) {
-        for (UserManagerListener listener : listeners) {
-            listener.onUserAdded(user);
-        }
-    }
-
-    public void addUser(User user) {
+    public void addUser(User user) throws IOException {
         userList.add(user);
-        notifyUserAdded(user);
         user.generateUserId(userList.size());
+        userSaver.saveUser(user);
     }
 
     public void removeUser(User user) {

@@ -1,13 +1,12 @@
 com\core\enums\Purpose.class
+com\core\UserSaver.class
 com\core\PasswordValidation.class
 com\core\enums\Intensity.class
 com\core\enums\Type.class
-com\core\UserManagerListenerImpl.class
 com\core\UserManager.class
 com\core\WorkoutSet.class
 module-info.class
 com\core\enums\Mechanics.class
-com\core\UserManagerListener.class
 com\core\enums\Force.class
 com\core\Exercise.class
 com\core\WorkoutListener.class
