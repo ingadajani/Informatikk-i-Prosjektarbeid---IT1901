@@ -26,8 +26,10 @@ components:
         - name: https-maven
           targetPort: 8080
           protocol: https
+          exposure: public
         - name: debug
           targetPort: 5858
+          exposure: public
       volumeMounts:
         - name: m2
           path: /home/user/.m2
