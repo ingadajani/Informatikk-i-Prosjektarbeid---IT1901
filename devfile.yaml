@@ -9,7 +9,7 @@ components:
       memoryLimit: 3Gi
       endpoints:
         - exposure: public
-          name: 6080-tcp-desktop-ui
+          name: 6080-tcp
           protocol: https
           targetPort: 6080
         - exposure: public
