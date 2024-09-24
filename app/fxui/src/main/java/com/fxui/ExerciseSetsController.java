@@ -44,6 +44,8 @@ public class ExerciseSetsController {
 
     public void initialize() {
 
+        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+
         warmupListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
             @Override
             public ListCell<WorkoutSet> call(ListView<WorkoutSet> listView) {
@@ -51,7 +53,11 @@ public class ExerciseSetsController {
             }
         });
 
+        // SLUTT PÅ GENERERT KODEBLOKK
+
         warmupListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 20, 10));
+
+        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
         worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
             @Override
@@ -59,6 +65,8 @@ public class ExerciseSetsController {
                 return new ExerciseRepsListCell();
             }
         });
+
+        // SLUTT PÅ GENERERT KODEBLOKK
 
         worksetListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 0, 0));
 

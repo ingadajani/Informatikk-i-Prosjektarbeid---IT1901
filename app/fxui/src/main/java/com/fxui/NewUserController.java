@@ -95,7 +95,6 @@ public class NewUserController {
             try {
                 userManager.addUser(user);
             } catch (IOException e) {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
 

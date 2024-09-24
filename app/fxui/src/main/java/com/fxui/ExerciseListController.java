@@ -36,12 +36,17 @@ public class ExerciseListController {
 
     public void initialize() {
 
+        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+
          exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
                 return new ExerciseListCell(true);
             }
         });
+
+        // SLUTT PÅ GENERERT KODEBLOKK
+
         // Må lage en metode for å laste inn alle øvelser i databasen
 
         // exerciseListView.setItems(ExerciseRepository.getAllExercises());

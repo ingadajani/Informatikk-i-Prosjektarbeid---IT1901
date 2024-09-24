@@ -48,12 +48,17 @@ public class NewWorkoutController {
 
     @FXML
     private void initialize() {
-        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() { // Linje 40-45 generert ved hjelp av ChatGPT for å kunne lage egendefinerte ListView Celler
+
+        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+
+        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
                 return new ExerciseListCell(false);
             }
         });
+
+        // SLUTT PÅ GENERERT KODEBLOKK
 
         startClock();
 
