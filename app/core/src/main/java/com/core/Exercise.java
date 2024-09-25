@@ -8,17 +8,35 @@ import com.core.enums.*;
  */
 
 public class Exercise {
-   
+
     private String name;
     private Purpose purpose;
     private Mechanics mechanics;
     private Force force;
 
-
-    public Exercise(String name, Purpose purpose, Mechanics mechanics, Force force){
+    public Exercise(String name, Purpose purpose, Mechanics mechanics, Force force) {
         this.name = name;
         this.purpose = purpose;
         this.mechanics = mechanics;
+        this.force = force;
+    }
+
+    public Exercise() {
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPurpose(Purpose purpose) {
+        this.purpose = purpose;
+    }
+
+    public void setMechanics(Mechanics mechanics) {
+        this.mechanics = mechanics;
+    }
+
+    public void setForce(Force force) {
         this.force = force;
     }
 
@@ -29,6 +47,7 @@ public class Exercise {
     public String getMuscle() {
         return purpose.name();
     }
+
     public Purpose getPurpose() {
         return purpose;
     }

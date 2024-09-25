@@ -1,8 +1,10 @@
 package com.json;
 
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Reader;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -38,6 +40,15 @@ public class AppPersistence {
         return filePath;
     }
 
+    public UserManager loadUserManager() throws IOException, IllegalStateException {
+        if (filePath == null) {
+            throw new IllegalStateException("No file path has been set yet");
+        }
+        try (Reader reader = new FileReader(filePath.toFile(), StandardCharsets.UTF_8)) {
+            return mapper.readValue(reader, UserManager.class);
+        }
+    }
+
     public void saveUserManager(UserManager userManager) throws IOException, IllegalStateException {
         if (filePath == null) {
             throw new IllegalStateException("No file path has been set yet");
@@ -49,7 +60,7 @@ public class AppPersistence {
 
     public static void main(String[] args) {
         AppPersistence appPersistence = new AppPersistence();
-        UserManager userManager = UserManager.getUserManager();
+        UserManager userManager = new UserManager();
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
         ExerciseList list = new ExerciseList(1);
         user1.setExercises(list);
@@ -101,6 +112,15 @@ public class AppPersistence {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        try {
+            UserManager manager2 = appPersistence.loadUserManager();
+            System.out.println(manager2.getUsers().get(0).getUsername());
+        } catch (IllegalStateException | IOException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+
     }
 
 }

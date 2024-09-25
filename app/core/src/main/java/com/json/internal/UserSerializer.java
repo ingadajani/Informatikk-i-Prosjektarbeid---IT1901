@@ -12,25 +12,25 @@ public class UserSerializer extends JsonSerializer<User> {
 
   /*
    * Exercise Object Format:
-    
-    {
-    "userID": 10492
-    "username": "username"
-    "password": "Voff123!"
-    "eMail": "username@gmail.com"
-    "fullName": "firstname lastname"
-    "workoutList": [{
-         "name": "workoutName"
-         "type": Type.STRENGTH
-         "intensity": Intensity.HIGH
-         "exercises": [{
-             "name": "Benchpress"
-             "workoutSets": [.....]
-              }]
-         }]
-    "exerciseDatabase": [.....]
-    }
-    
+   * 
+   * {
+   * "userID": 10492
+   * "username": "username"
+   * "password": "Voff123!"
+   * "eMail": "username@gmail.com"
+   * "fullName": "firstname lastname"
+   * "workoutList": [{
+   * "name": "workoutName"
+   * "type": Type.STRENGTH
+   * "intensity": Intensity.HIGH
+   * "exercises": [{
+   * "name": "Benchpress"
+   * "workoutSets": [.....]
+   * }]
+   * }]
+   * "exerciseDatabase": [.....]
+   * }
+   * 
    */
 
   @Override
@@ -42,16 +42,16 @@ public class UserSerializer extends JsonSerializer<User> {
     jGen.writeNumberField("userID", user.getUserId());
     jGen.writeStringField("username", user.getUsername());
     jGen.writeStringField("password", user.getPassword());
-    jGen.writeStringField("eMail", user.getEmail());
+    jGen.writeStringField("email", user.getEmail());
     jGen.writeStringField("fullName", user.getFullName());
 
-    jGen.writeArrayFieldStart("workoutList");
+    jGen.writeArrayFieldStart("sessions");
     for (WorkoutSession session : user.getSessions()) {
       jGen.writeObject(session);
     }
     jGen.writeEndArray();
 
-    jGen.writeObjectField("exerciseDatabase", user.getExercises());
+    jGen.writeObjectField("exercises", user.getExercises());
 
     jGen.writeEndObject();
   }

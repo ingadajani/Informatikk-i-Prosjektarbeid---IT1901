@@ -9,11 +9,30 @@ public class WorkoutSession {
     private Intensity intensity;
 
     private WorkoutExerciseList exerciseList = new WorkoutExerciseList();
-    
-    public WorkoutSession(String name, Type type, Intensity intensity){
+
+    public WorkoutSession(String name, Type type, Intensity intensity) {
         this.name = name;
         this.type = type;
         this.intensity = intensity;
+    }
+
+    public WorkoutSession() {
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setType(Type type) {
+        this.type = type;
+    }
+
+    public void setIntensity(Intensity intensity) {
+        this.intensity = intensity;
+    }
+
+    public void setExerciseList(WorkoutExerciseList exerciseList) {
+        this.exerciseList = exerciseList;
     }
 
     public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
@@ -28,14 +47,15 @@ public class WorkoutSession {
         return exerciseList;
     }
 
-    public String getName(){
+    public String getName() {
         return this.name;
     }
 
-    public Type getType(){
+    public Type getType() {
         return this.type;
     }
-    public Intensity getIntensity(){
+
+    public Intensity getIntensity() {
         return this.intensity;
     }
 }
