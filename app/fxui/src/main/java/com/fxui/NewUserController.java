@@ -40,9 +40,7 @@ public class NewUserController {
 
     @FXML
     void initialize() {
-        FileSaving fileSaver = new FileSaving();
 
-        this.userManager = UserManager.getUserManager(fileSaver);
     }
 
     /*

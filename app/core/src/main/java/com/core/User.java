@@ -7,61 +7,119 @@ package com.core;
 
  import java.util.*;
 
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.json.internal.ExerciseListSerializer;
+import com.json.internal.WorkoutListSerializer;
+
 public class User {
     private int userId;
     private String username;
     private String password;
     private String eMail;
     private String fullName;
-    private HashMap<String, WorkoutSession> brukerworkouts;
-    private ArrayList<Exercise> exercises;
+
+    // private HashMap<String, WorkoutSession> brukerworkouts;
+
+    @JsonSerialize(using = WorkoutListSerializer.class)
+    private WorkoutList workoutList = new WorkoutList(userId);
+
+    @JsonSerialize(using = ExerciseListSerializer.class)
+    private ExerciseList exercises = new ExerciseList(userId);
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
-        this.brukerworkouts = new HashMap<>();
-        this.exercises = new ArrayList<>();
+        // this.brukerworkouts = new HashMap<>();
     }
 
     public User(String username, String password){
         this.username = username;
         this.password = password;
-        this.brukerworkouts = new HashMap<>();
-        this.exercises = new ArrayList<>();
+        // this.brukerworkouts = new HashMap<>();
     }
+
+    public void setExercises(ExerciseList exercises) {
+        this.exercises = exercises;
+    }
+
+    /**
+     *  void addExercise is a method that adds Exercise objects to
+     *  a list.
+     * 
+     *  @param exercise is an exercise object
+     *  
+     */
+
+    public void addExercise(Exercise exercise) throws IllegalArgumentException {
+
+        if (exercises.contains(exercise)) {
+            throw new IllegalArgumentException("This exercise already exists in the User database");
+        }
+
+        exercises.addExercise(exercise);
+    }
+
+    /**
+     * 
+     * @param user_id
+     * @return
+     */
 
     public int generateUserId(int user_id){ 
         return this.userId = user_id;  // Øker userId med 1 for hver bruker
     }
 
-    public void addSession(WorkoutSession wsession){
-        this.brukerworkouts.put(wsession.getName(), wsession);
-    }
-    public void removeSession(String wsession){
-        try{
-            brukerworkouts.remove(wsession);
-        }catch (NullPointerException e){
+    /**
+     * 
+     * @param wsession
+     */
 
-        }
+    public void addSession(WorkoutSession wsession){
+        workoutList.addWorkout(wsession);
+    }
+
+    /**
+     * 
+     * @param wsession
+     */
+
+    public void removeWorkout(WorkoutSession wsession){
+        workoutList.removeWorkout(wsession);
     }
     
     //hvis man ønsker å endre på noen av øktene
-    public WorkoutSession getSession(String wsessionName){
-        try{
-            return this.brukerworkouts.get(wsessionName);
-        }catch (NullPointerException e){
-            throw new NullPointerException();
-        }
+    // public WorkoutSession getSession(String wsessionName){
+    //     try{
+    //         return this.brukerworkouts.get(wsessionName);
+    //     }catch (NullPointerException e){
+    //         throw new NullPointerException();
+    //     }
+    // }
+
+    /**
+     * 
+     * @return
+     */
+
+    public List<WorkoutSession> getSessions(){
+        return workoutList.getSessions();
     }
-    public HashMap<String, WorkoutSession> getSessions(){
-        return this.brukerworkouts;
-    }
+
+    /**
+     * 
+     * @return int userID
+     */
 
     public int getUserId() {
         return userId;
     }
+
+    /**
+     * 
+     * @return String username
+     */
     
     public String getUsername(){
         return this.username;
@@ -78,16 +136,8 @@ public class User {
         return fullName;
     }
     
-    public ArrayList<Exercise> getExercises(){
-        for (WorkoutSession w : brukerworkouts.values()){
-            for (Exercise e : w.getWorkoutSession().keySet()){
-                if (!this.exercises.contains(e)){
-                    this.exercises.add(e);
-                }
-            }
-        }
-        return this.exercises;
-
+    public ExerciseList getExercises(){
+        return exercises;
     }
 }
 

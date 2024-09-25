@@ -40,4 +40,5 @@ public class Exercise {
     public Force getForce() {
         return force;
     }
+
 }

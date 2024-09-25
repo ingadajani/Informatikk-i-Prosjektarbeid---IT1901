@@ -14,6 +14,7 @@ import java.time.LocalTime;
 import java.time.format.*;
 
 import com.core.Exercise;
+import com.core.WorkoutSessionExercise;
 import com.core.WorkoutSet;
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
@@ -55,7 +56,7 @@ public class ExerciseSetsController {
 
         // SLUTT PÅ GENERERT KODEBLOKK
 
-        warmupListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 20, 10));
+        warmupListView.getItems().add(new WorkoutSet(20, 10));
 
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -68,7 +69,7 @@ public class ExerciseSetsController {
 
         // SLUTT PÅ GENERERT KODEBLOKK
 
-        worksetListView.getItems().add(new WorkoutSet(new Exercise("Benkpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH), 0, 0));
+        worksetListView.getItems().add(new WorkoutSet( 0, 0));
 
         startClock();
     }

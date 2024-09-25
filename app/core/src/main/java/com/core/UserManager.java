@@ -15,11 +15,11 @@ public class UserManager {
         userList = new ArrayList<>();
         this.userSaver = userSaver;
         
-        try {
-            userList.addAll(userSaver.loadAllUsers());
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // try {
+        //     userList.addAll(userSaver.loadAllUsers());
+        // } catch (IOException e) {
+        //     e.printStackTrace();
+        // }
     }
 
     public static UserManager getUserManager(UserSaver userSaver) {
@@ -31,11 +31,22 @@ public class UserManager {
         return instance;
     }
 
+    /**
+     * 
+     * @param user
+     * @throws IOException
+     */
+
     public void addUser(User user) throws IOException {
         userList.add(user);
         user.generateUserId(userList.size());
-        userSaver.saveUser(user);
+        // userSaver.saveUser(user);
     }
+
+    /**
+     * 
+     * @param user
+     */
 
     public void removeUser(User user) {
         if (!userList.contains(user)) {
@@ -45,9 +56,21 @@ public class UserManager {
         userList.remove(user);
     }
 
+    /**
+     * 
+     * @return
+     */
+
     public List<User> getUsers() {
         return userList;
     }
+
+    /**
+     * 
+     * @param username
+     * @param password
+     * @return
+     */
 
     public boolean validateUser(String username, String password) {
         boolean userValidated = false;

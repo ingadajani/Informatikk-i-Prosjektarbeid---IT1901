@@ -1,0 +1,35 @@
+package com.json.internal;
+
+import java.io.IOException;
+
+import com.core.WorkoutSessionExercise;
+import com.core.WorkoutSet;
+import com.fasterxml.jackson.core.JsonGenerator;
+import com.fasterxml.jackson.databind.JsonSerializer;
+import com.fasterxml.jackson.databind.SerializerProvider;
+
+public class WorkoutSessionExerciseSerializer extends JsonSerializer<WorkoutSessionExercise> {
+
+    /*
+     * WorkoutSessionExercise Object Format:
+     * 
+     *  {
+     *    "name": "exerciseName"
+     *    "sets": [......]
+     * }
+     */
+  
+    @Override
+    public void serialize(WorkoutSessionExercise sessionExercise,
+                          JsonGenerator jGen,
+                          SerializerProvider serializerProvider) throws IOException {
+      jGen.writeStartObject();
+      jGen.writeStringField("name", sessionExercise.getExerciseName());
+      jGen.writeArrayFieldStart("sets");
+      for (WorkoutSet set : sessionExercise.getWorkoutSets()) {
+        jGen.writeObject(set);
+      }
+      jGen.writeEndArray();
+      jGen.writeEndObject();
+    }
+  }

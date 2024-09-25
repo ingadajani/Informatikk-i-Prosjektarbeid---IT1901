@@ -21,8 +21,7 @@ public class LoginController {
 
     @FXML
     public void initialize() {
-        FileSaving fileSaver = new FileSaving();
-        this.userManager = UserManager.getUserManager(fileSaver);
+        
     }
     /*
      * TODO:
