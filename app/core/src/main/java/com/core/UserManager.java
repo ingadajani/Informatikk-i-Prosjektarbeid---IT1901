@@ -9,11 +9,9 @@ public class UserManager {
     
     private static UserManager instance;
     private List<User> userList;
-    private UserSaver userSaver;
 
-    private UserManager(UserSaver userSaver) {
+    private UserManager() {
         userList = new ArrayList<>();
-        this.userSaver = userSaver;
         
         // try {
         //     userList.addAll(userSaver.loadAllUsers());
@@ -22,10 +20,10 @@ public class UserManager {
         // }
     }
 
-    public static UserManager getUserManager(UserSaver userSaver) {
+    public static UserManager getUserManager() {
 
         if (instance == null) {
-            instance = new UserManager(userSaver);
+            instance = new UserManager();
         }
 
         return instance;

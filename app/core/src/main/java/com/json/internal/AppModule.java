@@ -36,7 +36,7 @@ public class AppModule extends SimpleModule {
       addSerializer(WorkoutList.class, new WorkoutListSerializer());
 
       addSerializer(WorkoutSet.class, new WorkoutSetSerializer());
-      
+
       addSerializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseSerializer());
     }
 
@@ -44,7 +44,7 @@ public class AppModule extends SimpleModule {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        UserManager userManager = UserManager.getUserManager(null);
+        UserManager userManager = UserManager.getUserManager();
         ExerciseList list = new ExerciseList(1);
         user1.setExercises(list);
 
