@@ -12,7 +12,7 @@ import com.json.internal.ExerciseListSerializer;
 import com.json.internal.WorkoutListSerializer;
 
 public class User {
-    private int userId;
+    private int userID;
     private String username;
     private String password;
     private String eMail;
@@ -21,10 +21,10 @@ public class User {
     // private HashMap<String, WorkoutSession> brukerworkouts;
 
     @JsonSerialize(using = WorkoutListSerializer.class)
-    private WorkoutList workoutList = new WorkoutList(userId);
+    private WorkoutList workoutList = new WorkoutList(userID);
 
     @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exercises = new ExerciseList(userId);
+    private ExerciseList exercises = new ExerciseList(userID);
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
@@ -34,14 +34,40 @@ public class User {
         // this.brukerworkouts = new HashMap<>();
     }
 
-    public User(String username, String password){
-        this.username = username;
-        this.password = password;
-        // this.brukerworkouts = new HashMap<>();
+    public User(){
+        userID = 0;
+        username = "";
+        password = "";
+        eMail = "";
+        fullName = "";
     }
 
     public void setExercises(ExerciseList exercises) {
         this.exercises = exercises;
+    }
+
+    public void setUserID(int userID) {
+        this.userID = userID;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setPassword(String password) {
+        if (!PasswordValidation.validatePassword(password)) {
+            throw new IllegalArgumentException("Invalid password");
+        }
+
+        this.password = password;
+    }
+
+    public void setEMail(String eMail) {
+        this.eMail = eMail;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     /**
@@ -68,7 +94,7 @@ public class User {
      */
 
     public int generateUserId(int user_id){ 
-        return this.userId = user_id;  // Øker userId med 1 for hver bruker
+        return this.userID = user_id;  // Øker userId med 1 for hver bruker
     }
 
     /**
@@ -88,15 +114,6 @@ public class User {
     public void removeWorkout(WorkoutSession wsession){
         workoutList.removeWorkout(wsession);
     }
-    
-    //hvis man ønsker å endre på noen av øktene
-    // public WorkoutSession getSession(String wsessionName){
-    //     try{
-    //         return this.brukerworkouts.get(wsessionName);
-    //     }catch (NullPointerException e){
-    //         throw new NullPointerException();
-    //     }
-    // }
 
     /**
      * 
@@ -113,7 +130,7 @@ public class User {
      */
 
     public int getUserId() {
-        return userId;
+        return userID;
     }
 
     /**
@@ -140,10 +157,3 @@ public class User {
         return exercises;
     }
 }
-
-//username,                     x
-//hente sessions,               x
-//session-id: date-time, 
-//session type,                 x
-//get intensity,                x
-//get exercises                 x
