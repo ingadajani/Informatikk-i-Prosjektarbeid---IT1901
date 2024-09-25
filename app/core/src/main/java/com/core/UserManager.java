@@ -38,7 +38,6 @@ public class UserManager {
     public void addUser(User user) throws IOException {
         userList.add(user);
         user.generateUserId(userList.size());
-        // userSaver.saveUser(user);
     }
 
     /**

@@ -18,20 +18,17 @@ public class User {
     private String eMail;
     private String fullName;
 
-    // private HashMap<String, WorkoutSession> brukerworkouts;
-
     @JsonSerialize(using = WorkoutListSerializer.class)
     private WorkoutList workoutList = new WorkoutList(userID);
 
     @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exercises = new ExerciseList(userID);
+    private ExerciseList exerciseDatabase = new ExerciseList(userID);
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
-        // this.brukerworkouts = new HashMap<>();
     }
 
     public User(){
@@ -42,8 +39,8 @@ public class User {
         fullName = "";
     }
 
-    public void setExercises(ExerciseList exercises) {
-        this.exercises = exercises;
+    public void setExercises(ExerciseList exerciseDatabase) {
+        this.exerciseDatabase = exerciseDatabase;
     }
 
     public void setUserID(int userID) {
@@ -80,11 +77,11 @@ public class User {
 
     public void addExercise(Exercise exercise) throws IllegalArgumentException {
 
-        if (exercises.contains(exercise)) {
+        if (exerciseDatabase.contains(exercise)) {
             throw new IllegalArgumentException("This exercise already exists in the User database");
         }
 
-        exercises.addExercise(exercise);
+        exerciseDatabase.addExercise(exercise);
     }
 
     /**
@@ -154,6 +151,6 @@ public class User {
     }
     
     public ExerciseList getExercises(){
-        return exercises;
+        return exerciseDatabase;
     }
 }

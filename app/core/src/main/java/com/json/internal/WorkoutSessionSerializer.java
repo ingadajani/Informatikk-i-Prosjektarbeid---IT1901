@@ -38,7 +38,7 @@ public class WorkoutSessionSerializer extends JsonSerializer<WorkoutSession> {
       jGen.writeObjectField("type", workoutSession.getType());
       jGen.writeObjectField("intensity", workoutSession.getIntensity());
 
-      jGen.writeArrayFieldStart("exercises");
+      jGen.writeArrayFieldStart("exerciseList");
       for (WorkoutSessionExercise exercise : workoutSession.getExerciseList()) {
         jGen.writeObject(exercise);
       }

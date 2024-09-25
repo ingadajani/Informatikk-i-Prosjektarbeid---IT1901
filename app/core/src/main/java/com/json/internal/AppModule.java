@@ -43,8 +43,8 @@ public class AppModule extends SimpleModule {
     public static void main(String[] args) {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
-        User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
         UserManager userManager = UserManager.getUserManager();
+        User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
         ExerciseList list = new ExerciseList(1);
         user1.setExercises(list);
 
