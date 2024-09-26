@@ -5,7 +5,7 @@ package com.core;
  *
  */
 
- import java.util.*;
+import java.util.*;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.json.internal.ExerciseListSerializer;
@@ -15,35 +15,27 @@ public class User {
     private int userID;
     private String username;
     private String password;
-    private String eMail;
+    private String email;
     private String fullName;
-
-    // private HashMap<String, WorkoutSession> brukerworkouts;
 
     @JsonSerialize(using = WorkoutListSerializer.class)
     private WorkoutList workoutList = new WorkoutList(userID);
 
     @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exercises = new ExerciseList(userID);
+    private ExerciseList exerciseDatabase = new ExerciseList(userID);
 
-    public User(String username, String password, String fullName, String eMail) {
+    public User(String username, String password, String fullName, String email) {
         this.username = username;
         this.password = password;
-        this.eMail = eMail;
+        this.email = email;
         this.fullName = fullName;
-        // this.brukerworkouts = new HashMap<>();
     }
 
-    public User(){
-        userID = 0;
-        username = "";
-        password = "";
-        eMail = "";
-        fullName = "";
+    public User() {
     }
 
-    public void setExercises(ExerciseList exercises) {
-        this.exercises = exercises;
+    public void setExercises(ExerciseList exerciseDatabase) {
+        this.exerciseDatabase = exerciseDatabase;
     }
 
     public void setUserID(int userID) {
@@ -62,8 +54,8 @@ public class User {
         this.password = password;
     }
 
-    public void setEMail(String eMail) {
-        this.eMail = eMail;
+    public void setEMail(String email) {
+        this.email = email;
     }
 
     public void setFullName(String fullName) {
@@ -71,20 +63,20 @@ public class User {
     }
 
     /**
-     *  void addExercise is a method that adds Exercise objects to
-     *  a list.
+     * void addExercise is a method that adds Exercise objects to
+     * a list.
      * 
-     *  @param exercise is an exercise object
-     *  
+     * @param exercise is an exercise object
+     * 
      */
 
     public void addExercise(Exercise exercise) throws IllegalArgumentException {
 
-        if (exercises.contains(exercise)) {
+        if (exerciseDatabase.contains(exercise)) {
             throw new IllegalArgumentException("This exercise already exists in the User database");
         }
 
-        exercises.addExercise(exercise);
+        exerciseDatabase.addExercise(exercise);
     }
 
     /**
@@ -93,8 +85,8 @@ public class User {
      * @return
      */
 
-    public int generateUserId(int user_id){ 
-        return this.userID = user_id;  // Øker userId med 1 for hver bruker
+    public int generateUserId(int user_id) {
+        return this.userID = user_id; // Øker userId med 1 for hver bruker
     }
 
     /**
@@ -102,7 +94,7 @@ public class User {
      * @param wsession
      */
 
-    public void addSession(WorkoutSession wsession){
+    public void addSession(WorkoutSession wsession) {
         workoutList.addWorkout(wsession);
     }
 
@@ -111,7 +103,7 @@ public class User {
      * @param wsession
      */
 
-    public void removeWorkout(WorkoutSession wsession){
+    public void removeWorkout(WorkoutSession wsession) {
         workoutList.removeWorkout(wsession);
     }
 
@@ -120,7 +112,7 @@ public class User {
      * @return
      */
 
-    public List<WorkoutSession> getSessions(){
+    public List<WorkoutSession> getSessions() {
         return workoutList.getSessions();
     }
 
@@ -137,8 +129,8 @@ public class User {
      * 
      * @return String username
      */
-    
-    public String getUsername(){
+
+    public String getUsername() {
         return this.username;
     }
 
@@ -147,13 +139,14 @@ public class User {
     }
 
     public String getEmail() {
-        return eMail;
+        return email;
     }
+
     public String getFullName() {
         return fullName;
     }
-    
-    public ExerciseList getExercises(){
-        return exercises;
+
+    public ExerciseList getExercises() {
+        return exerciseDatabase;
     }
 }

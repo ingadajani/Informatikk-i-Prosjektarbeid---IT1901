@@ -10,23 +10,8 @@ public class UserManager {
     private static UserManager instance;
     private List<User> userList;
 
-    private UserManager() {
+    public UserManager() {
         userList = new ArrayList<>();
-        
-        // try {
-        //     userList.addAll(userSaver.loadAllUsers());
-        // } catch (IOException e) {
-        //     e.printStackTrace();
-        // }
-    }
-
-    public static UserManager getUserManager() {
-
-        if (instance == null) {
-            instance = new UserManager();
-        }
-
-        return instance;
     }
 
     /**
@@ -38,7 +23,6 @@ public class UserManager {
     public void addUser(User user) throws IOException {
         userList.add(user);
         user.generateUserId(userList.size());
-        // userSaver.saveUser(user);
     }
 
     /**

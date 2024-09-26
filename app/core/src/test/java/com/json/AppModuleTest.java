@@ -26,7 +26,7 @@ public class AppModuleTest {
 
     @Test
     void testSerializers() {
-        UserManager userManager = UserManager.getUserManager();
+        UserManager userManager = new UserManager();
         User user1 = new User();
         user1.setUserID(0);
         user1.setUsername("chripaul");

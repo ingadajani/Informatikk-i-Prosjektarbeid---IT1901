@@ -18,33 +18,34 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 
 public class AppModule extends SimpleModule {
     private static final String NAME = "AppModule";
-    private static final VersionUtil VERSION_UTIL = new VersionUtil() {};
-  
+    private static final VersionUtil VERSION_UTIL = new VersionUtil() {
+    };
+
     public AppModule() {
-      super(NAME, VERSION_UTIL.version());
+        super(NAME, VERSION_UTIL.version());
 
-      addSerializer(UserManager.class, new UserManagerSerializer());
+        addSerializer(UserManager.class, new UserManagerSerializer());
 
-      addSerializer(User.class, new UserSerializer());
+        addSerializer(User.class, new UserSerializer());
 
-      addSerializer(Exercise.class, new ExerciseSerializer());
+        addSerializer(Exercise.class, new ExerciseSerializer());
 
-      addSerializer(ExerciseList.class, new ExerciseListSerializer());
+        addSerializer(ExerciseList.class, new ExerciseListSerializer());
 
-      addSerializer(WorkoutSession.class, new WorkoutSessionSerializer());
+        addSerializer(WorkoutSession.class, new WorkoutSessionSerializer());
 
-      addSerializer(WorkoutList.class, new WorkoutListSerializer());
+        addSerializer(WorkoutList.class, new WorkoutListSerializer());
 
-      addSerializer(WorkoutSet.class, new WorkoutSetSerializer());
+        addSerializer(WorkoutSet.class, new WorkoutSetSerializer());
 
-      addSerializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseSerializer());
+        addSerializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseSerializer());
     }
 
     public static void main(String[] args) {
         ObjectMapper mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
+        UserManager userManager = new UserManager();
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        UserManager userManager = UserManager.getUserManager();
         ExerciseList list = new ExerciseList(1);
         user1.setExercises(list);
 
@@ -75,7 +76,7 @@ public class AppModule extends SimpleModule {
         try {
             System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(userManager));
         } catch (JsonProcessingException e) {
-           e.printStackTrace();
+            e.printStackTrace();
         }
     }
-  }
+}

@@ -18,6 +18,16 @@ public class WorkoutSessionExercise {
         this.exerciseName = exerciseName;
     }
 
+    public WorkoutSessionExercise() {}
+
+    public void setWorkoutSets(List<WorkoutSet> workoutSets) {
+        this.workoutSets = workoutSets;
+    }
+
+    public void setExerciseName(String exerciseName) {
+        this.exerciseName = exerciseName;
+    }
+
     public String getExerciseName() {
         return exerciseName;
     }
