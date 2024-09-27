@@ -12,17 +12,16 @@ import com.json.internal.ExerciseListSerializer;
 import com.json.internal.WorkoutListSerializer;
 
 public class User {
-    private int userID;
     private String username;
     private String password;
     private String eMail;
     private String fullName;
 
     @JsonSerialize(using = WorkoutListSerializer.class)
-    private WorkoutList workoutList = new WorkoutList(userID);
+    private WorkoutList workoutList = new WorkoutList();
 
     @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exerciseDatabase = new ExerciseList(userID);
+    private ExerciseList exerciseDatabase = new ExerciseList();
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
@@ -36,10 +35,6 @@ public class User {
 
     public void setExercises(ExerciseList exerciseDatabase) {
         this.exerciseDatabase = exerciseDatabase;
-    }
-
-    public void setUserID(int userID) {
-        this.userID = userID;
     }
 
     public void setUsername(String username) {
@@ -81,16 +76,6 @@ public class User {
 
     /**
      * 
-     * @param user_id
-     * @return
-     */
-
-    public int generateUserId(int user_id) {
-        return this.userID = user_id; // Øker userId med 1 for hver bruker
-    }
-
-    /**
-     * 
      * @param wsession
      */
 
@@ -99,6 +84,7 @@ public class User {
     }
 
     /**
+     * Removes a workoutsession from the user's workout list
      * 
      * @param wsession
      */
@@ -107,28 +93,9 @@ public class User {
         workoutList.removeWorkout(wsession);
     }
 
-    /**
-     * 
-     * @return
-     */
-
     public List<WorkoutSession> getSessions() {
         return workoutList.getSessions();
     }
-
-    /**
-     * 
-     * @return int userID
-     */
-
-    public int getUserId() {
-        return userID;
-    }
-
-    /**
-     * 
-     * @return String username
-     */
 
     public String getUsername() {
         return this.username;

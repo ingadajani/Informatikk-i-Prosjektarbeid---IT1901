@@ -36,7 +36,6 @@ public class AppModuleTest {
     public void testSerializers() {
         UserManager userManager = new UserManager();
         User user1 = new User();
-        user1.setUserID(0);
         user1.setUsername("chripaul");
         user1.setPassword("Mjau123!");
         user1.setEMail("ch@gmail.com");

@@ -9,8 +9,8 @@ public class WorkoutList implements Iterable<WorkoutSession> {
     
     private List<WorkoutSession> workoutList = new ArrayList<>();
 
-    public WorkoutList(int userID) {
-        workoutList = fetchWorkoutsFromDatabase(userID);
+    public WorkoutList() {
+        
     }
 
     @Override
@@ -47,12 +47,5 @@ public class WorkoutList implements Iterable<WorkoutSession> {
 
     public boolean contains(WorkoutSession session) {
         return workoutList.contains(session);
-    }
-
-    private List<WorkoutSession> fetchWorkoutsFromDatabase(int userId) {
-
-        List<WorkoutSession> sessions = new ArrayList<>();
-        
-        return sessions;
     }
 }

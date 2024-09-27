@@ -64,7 +64,7 @@ public class AppPersistence {
         AppPersistence appPersistence = new AppPersistence();
         UserManager userManager = new UserManager();
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        ExerciseList list = new ExerciseList(1);
+        ExerciseList list = new ExerciseList();
         user1.setExercises(list);
 
         WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);

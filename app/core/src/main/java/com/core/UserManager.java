@@ -6,8 +6,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 public class UserManager {
-    
-    private static UserManager instance;
+
     private List<User> userList;
 
     public UserManager() {
@@ -18,11 +17,16 @@ public class UserManager {
      * 
      * @param user
      * @throws IOException
+     * @throws IllegalArgumentException
      */
 
-    public void addUser(User user) throws IOException {
+    public void addUser(User user) throws IOException, IllegalArgumentException {
+        for (User userInList: userList) {
+            if (userInList.getUsername().equals(user.getUsername())) {
+                throw new IllegalArgumentException("A user with that name already exists!");
+            }
+        }
         userList.add(user);
-        user.generateUserId(userList.size());
     }
 
     /**

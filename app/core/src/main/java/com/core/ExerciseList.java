@@ -13,10 +13,6 @@ public class ExerciseList implements Iterable<Exercise> {
     
     private List<Exercise> exerciseList;
 
-    public ExerciseList(int userID) {
-        exerciseList = fetchExercisesFromDatabase(userID);
-    }
-
     public ExerciseList() {
         exerciseList = new ArrayList<>();
     }
@@ -59,20 +55,5 @@ public class ExerciseList implements Iterable<Exercise> {
 
     public boolean contains(Exercise exercise) {
         return exerciseList.contains(exercise);
-    }
-
-    private List<Exercise> fetchExercisesFromDatabase(int userId) {
-
-        List<Exercise> exercises = new ArrayList<>();
-        
-        Exercise exercise1 = new Exercise("Bench Press", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
-        Exercise exercise2 = new Exercise("Incline Bench Press", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
-        Exercise exercise3 = new Exercise("Sqaut", Purpose.LEGS, Mechanics.COMPOUND, Force.PUSH);
-
-        exercises.add(exercise1);
-        exercises.add(exercise2);
-        exercises.add(exercise3);
-        
-        return exercises;
     }
 }
