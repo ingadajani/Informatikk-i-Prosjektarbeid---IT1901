@@ -15,7 +15,7 @@ public class User {
     private int userID;
     private String username;
     private String password;
-    private String email;
+    private String eMail;
     private String fullName;
 
     @JsonSerialize(using = WorkoutListSerializer.class)
@@ -24,10 +24,10 @@ public class User {
     @JsonSerialize(using = ExerciseListSerializer.class)
     private ExerciseList exerciseDatabase = new ExerciseList(userID);
 
-    public User(String username, String password, String fullName, String email) {
+    public User(String username, String password, String fullName, String eMail) {
         this.username = username;
         this.password = password;
-        this.email = email;
+        this.eMail = eMail;
         this.fullName = fullName;
     }
 
@@ -54,8 +54,8 @@ public class User {
         this.password = password;
     }
 
-    public void setEMail(String email) {
-        this.email = email;
+    public void setEMail(String eMail) {
+        this.eMail = eMail;
     }
 
     public void setFullName(String fullName) {
@@ -139,7 +139,7 @@ public class User {
     }
 
     public String getEmail() {
-        return email;
+        return eMail;
     }
 
     public String getFullName() {

@@ -40,43 +40,4 @@ public class AppModule extends SimpleModule {
 
         addSerializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseSerializer());
     }
-
-    public static void main(String[] args) {
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.registerModule(new AppModule());
-        UserManager userManager = new UserManager();
-        User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        ExerciseList list = new ExerciseList(1);
-        user1.setExercises(list);
-
-        WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
-        WorkoutSet workoutSet = new WorkoutSet(100, 10);
-        WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
-        WorkoutSessionExercise exercise1 = new WorkoutSessionExercise(list.getExercises().get(1).getName());
-        exercise1.addWorkoutSet(workoutSet);
-        exercise1.addWorkoutSet(workoutSet2);
-
-        WorkoutSession session2 = new WorkoutSession("Late Workout", Type.STRENGTH, Intensity.HIGH);
-        WorkoutSet workoutSet3 = new WorkoutSet(100, 5);
-        WorkoutSessionExercise exercise2 = new WorkoutSessionExercise(list.getExercises().get(0).getName());
-        exercise2.addWorkoutSet(workoutSet3);
-
-        session2.addExerciseToWorkout(exercise2);
-        session1.addExerciseToWorkout(exercise1);
-
-        user1.addSession(session1);
-        user1.addSession(session2);
-
-        try {
-            userManager.addUser(user1);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            System.out.println(mapper.writerWithDefaultPrettyPrinter().writeValueAsString(userManager));
-        } catch (JsonProcessingException e) {
-            e.printStackTrace();
-        }
-    }
 }

@@ -14,7 +14,6 @@ public class UserSerializer extends JsonSerializer<User> {
    * Exercise Object Format:
    * 
    * {
-   * "userID": 10492
    * "username": "username"
    * "password": "Voff123!"
    * "eMail": "username@gmail.com"
@@ -39,19 +38,18 @@ public class UserSerializer extends JsonSerializer<User> {
       SerializerProvider serializerProvider) throws IOException {
     jGen.writeStartObject();
 
-    jGen.writeNumberField("userID", user.getUserId());
     jGen.writeStringField("username", user.getUsername());
     jGen.writeStringField("password", user.getPassword());
-    jGen.writeStringField("email", user.getEmail());
+    jGen.writeStringField("eMail", user.getEmail());
     jGen.writeStringField("fullName", user.getFullName());
 
-    jGen.writeArrayFieldStart("sessions");
+    jGen.writeArrayFieldStart("workoutList");
     for (WorkoutSession session : user.getSessions()) {
       jGen.writeObject(session);
     }
     jGen.writeEndArray();
 
-    jGen.writeObjectField("exercises", user.getExercises());
+    jGen.writeObjectField("exerciseDatabase", user.getExercises());
 
     jGen.writeEndObject();
   }

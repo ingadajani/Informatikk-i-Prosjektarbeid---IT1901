@@ -19,6 +19,7 @@ import com.core.WorkoutSet;
 import com.core.enums.Intensity;
 import com.core.enums.Type;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import com.json.internal.AppModule;
 
 public class AppPersistence {
@@ -28,6 +29,7 @@ public class AppPersistence {
     public AppPersistence() {
         mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
+        mapper.enable(SerializationFeature.INDENT_OUTPUT);
     }
 
     private Path filePath = null;
@@ -54,7 +56,7 @@ public class AppPersistence {
             throw new IllegalStateException("No file path has been set yet");
         }
         try (Writer writer = new FileWriter(filePath.toFile(), StandardCharsets.UTF_8)) {
-            mapper.writerWithDefaultPrettyPrinter().writeValue(writer, userManager);
+            mapper.writeValue(writer, userManager);
         }
     }
 
@@ -83,26 +85,12 @@ public class AppPersistence {
         user1.addSession(session1);
         user1.addSession(session2);
 
+        User user2 = new User("chri", "Voff3!", "chrifer p", "chris@gmail.com");
+
         try {
             userManager.addUser(user1);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            appPersistence.setSaveFile("userManager.json");
-            appPersistence.saveUserManager(userManager);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        User user2 = new User("muuu", "katt123!R", "kua ku", "ku@gmail.com");
-        user2.setExercises(list);
-
-        try {
             userManager.addUser(user2);
         } catch (IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
@@ -110,14 +98,6 @@ public class AppPersistence {
             appPersistence.setSaveFile("userManager.json");
             appPersistence.saveUserManager(userManager);
         } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            UserManager manager2 = appPersistence.loadUserManager();
-            System.out.println(manager2.getUsers().get(0).getUsername());
-        } catch (IllegalStateException | IOException e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
 
