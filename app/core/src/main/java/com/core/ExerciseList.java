@@ -5,10 +5,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
-
 public class ExerciseList implements Iterable<Exercise> {
     
     private List<Exercise> exerciseList;

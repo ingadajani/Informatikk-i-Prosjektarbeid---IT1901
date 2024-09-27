@@ -1,6 +1,5 @@
 package com.core;
 
-import java.util.*;
 import com.core.enums.*;
 
 public class WorkoutSession {

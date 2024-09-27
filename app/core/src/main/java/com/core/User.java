@@ -7,6 +7,8 @@ package com.core;
 
 import java.util.*;
 
+import com.core.comparators.ExerciseComparator;
+import com.core.comparators.WorkoutSessionComparator;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.json.internal.ExerciseListSerializer;
 import com.json.internal.WorkoutListSerializer;
@@ -58,28 +60,41 @@ public class User {
     }
 
     /**
-     * void addExercise is a method that adds Exercise objects to
-     * a list.
+     * Method that adds exercises to a users exercise database.
      * 
      * @param exercise is an exercise object
+     * @throws IllegalArgumentException if the exercise already exists in the database
      * 
      */
 
     public void addExercise(Exercise exercise) throws IllegalArgumentException {
+        ExerciseComparator comparator = new ExerciseComparator();
 
-        if (exerciseDatabase.contains(exercise)) {
-            throw new IllegalArgumentException("This exercise already exists in the User database");
+        for (Exercise existingExercise : exerciseDatabase) {
+            if (comparator.compare(existingExercise, exercise) == 0) {
+                throw new IllegalArgumentException("Exercise already exists in the database");
+            }
         }
 
         exerciseDatabase.addExercise(exercise);
     }
 
     /**
+     * Method that adds Workout Sessions to the users database
      * 
      * @param wsession
+     * @throws IllegalArgumentException if an existing workout session has the same name
      */
 
-    public void addSession(WorkoutSession wsession) {
+    public void addSession(WorkoutSession wsession) throws IllegalArgumentException {
+        WorkoutSessionComparator comparator = new WorkoutSessionComparator();
+
+        for (WorkoutSession session : workoutList) {
+            if (comparator.compare(session, wsession) == 0) {
+                throw new IllegalArgumentException("Workout Sessions can not have the same name");
+            }
+        }
+
         workoutList.addWorkout(wsession);
     }
 
