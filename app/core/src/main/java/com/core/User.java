@@ -5,60 +5,78 @@ package com.core;
  *
  */
 
- import java.util.*;
+import java.util.*;
 
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.json.internal.ExerciseListSerializer;
 import com.json.internal.WorkoutListSerializer;
 
 public class User {
-    private int userId;
+    private int userID;
     private String username;
     private String password;
     private String eMail;
     private String fullName;
 
-    // private HashMap<String, WorkoutSession> brukerworkouts;
-
     @JsonSerialize(using = WorkoutListSerializer.class)
-    private WorkoutList workoutList = new WorkoutList(userId);
+    private WorkoutList workoutList = new WorkoutList(userID);
 
     @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exercises = new ExerciseList(userId);
+    private ExerciseList exerciseDatabase = new ExerciseList(userID);
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
-        // this.brukerworkouts = new HashMap<>();
     }
 
-    public User(String username, String password){
+    public User() {
+    }
+
+    public void setExercises(ExerciseList exerciseDatabase) {
+        this.exerciseDatabase = exerciseDatabase;
+    }
+
+    public void setUserID(int userID) {
+        this.userID = userID;
+    }
+
+    public void setUsername(String username) {
         this.username = username;
-        this.password = password;
-        // this.brukerworkouts = new HashMap<>();
     }
 
-    public void setExercises(ExerciseList exercises) {
-        this.exercises = exercises;
+    public void setPassword(String password) {
+        if (!PasswordValidation.validatePassword(password)) {
+            throw new IllegalArgumentException("Invalid password");
+        }
+
+        this.password = password;
+    }
+
+    public void setEMail(String eMail) {
+        this.eMail = eMail;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
     }
 
     /**
-     *  void addExercise is a method that adds Exercise objects to
-     *  a list.
+     * void addExercise is a method that adds Exercise objects to
+     * a list.
      * 
-     *  @param exercise is an exercise object
-     *  
+     * @param exercise is an exercise object
+     * 
      */
 
     public void addExercise(Exercise exercise) throws IllegalArgumentException {
 
-        if (exercises.contains(exercise)) {
+        if (exerciseDatabase.contains(exercise)) {
             throw new IllegalArgumentException("This exercise already exists in the User database");
         }
 
-        exercises.addExercise(exercise);
+        exerciseDatabase.addExercise(exercise);
     }
 
     /**
@@ -67,8 +85,8 @@ public class User {
      * @return
      */
 
-    public int generateUserId(int user_id){ 
-        return this.userId = user_id;  // Øker userId med 1 for hver bruker
+    public int generateUserId(int user_id) {
+        return this.userID = user_id; // Øker userId med 1 for hver bruker
     }
 
     /**
@@ -76,7 +94,7 @@ public class User {
      * @param wsession
      */
 
-    public void addSession(WorkoutSession wsession){
+    public void addSession(WorkoutSession wsession) {
         workoutList.addWorkout(wsession);
     }
 
@@ -85,25 +103,16 @@ public class User {
      * @param wsession
      */
 
-    public void removeWorkout(WorkoutSession wsession){
+    public void removeWorkout(WorkoutSession wsession) {
         workoutList.removeWorkout(wsession);
     }
-    
-    //hvis man ønsker å endre på noen av øktene
-    // public WorkoutSession getSession(String wsessionName){
-    //     try{
-    //         return this.brukerworkouts.get(wsessionName);
-    //     }catch (NullPointerException e){
-    //         throw new NullPointerException();
-    //     }
-    // }
 
     /**
      * 
      * @return
      */
 
-    public List<WorkoutSession> getSessions(){
+    public List<WorkoutSession> getSessions() {
         return workoutList.getSessions();
     }
 
@@ -113,15 +122,15 @@ public class User {
      */
 
     public int getUserId() {
-        return userId;
+        return userID;
     }
 
     /**
      * 
      * @return String username
      */
-    
-    public String getUsername(){
+
+    public String getUsername() {
         return this.username;
     }
 
@@ -132,18 +141,12 @@ public class User {
     public String getEmail() {
         return eMail;
     }
+
     public String getFullName() {
         return fullName;
     }
-    
-    public ExerciseList getExercises(){
-        return exercises;
+
+    public ExerciseList getExercises() {
+        return exerciseDatabase;
     }
 }
-
-//username,                     x
-//hente sessions,               x
-//session-id: date-time, 
-//session type,                 x
-//get intensity,                x
-//get exercises                 x

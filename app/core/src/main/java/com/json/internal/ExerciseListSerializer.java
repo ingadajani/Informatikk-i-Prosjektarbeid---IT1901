@@ -13,9 +13,7 @@ public class ExerciseListSerializer extends JsonSerializer<ExerciseList> {
     /*
      * Exercise Object Format:
      * 
-     *  {
-     *    "exercises": [....]
-     * }
+     *  [.....]
      */
   
     @Override

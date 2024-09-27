@@ -1,0 +1,76 @@
+package com.json;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import com.core.Exercise;
+import com.core.ExerciseList;
+import com.core.User;
+import com.core.UserManager;
+import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
+import com.core.WorkoutSet;
+import com.core.enums.Force;
+import com.core.enums.Intensity;
+import com.core.enums.Mechanics;
+import com.core.enums.Purpose;
+import com.core.enums.Type;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.json.internal.AppModule;
+
+public class AppModuleTest {
+    
+    private static ObjectMapper mapper;
+
+    @BeforeAll
+    public static void setUp() {
+        mapper = new ObjectMapper();
+        mapper.registerModule(new AppModule());
+    }
+
+    @Test
+    public void testSerializers() {
+        UserManager userManager = new UserManager();
+        User user1 = new User();
+        user1.setUserID(0);
+        user1.setUsername("chripaul");
+        user1.setPassword("Mjau123!");
+        user1.setEMail("ch@gmail.com");
+        user1.setFullName("chri paul");
+
+        // Creating a user exercise database
+        ExerciseList exerciseDatabase = new ExerciseList();
+        Exercise exercise1 = new Exercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+        exerciseDatabase.addExercise(exercise1);
+
+        // adding database to user
+
+        user1.setExercises(exerciseDatabase);
+
+        // Adding a workoutsession for user
+
+        WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
+        WorkoutSet workoutSet = new WorkoutSet(100, 10);
+        WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
+        WorkoutSessionExercise exercise = new WorkoutSessionExercise("Benchpress");
+        exercise.addWorkoutSet(workoutSet);
+        exercise.addWorkoutSet(workoutSet2);
+
+        user1.addSession(session1);
+
+        //Testing to see if saved data is correct:
+
+        try {
+            assertEquals("{\"setNumber\":1,\"kilosLifted\":100,\"reps\":10}", mapper.writeValueAsString(workoutSet)); //Testing workoutSerializer
+            assertEquals("{\"setNumber\":1,\"kilosLifted\":90,\"reps\":8}", mapper.writeValueAsString(workoutSet2)); //Testing workoutSerializer
+        } catch (JsonProcessingException e) {
+            fail();
+        }
+
+
+    }
+}
