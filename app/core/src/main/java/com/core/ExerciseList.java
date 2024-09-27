@@ -56,4 +56,8 @@ public class ExerciseList implements Iterable<Exercise> {
     public boolean contains(Exercise exercise) {
         return exerciseList.contains(exercise);
     }
+
+    public int size() {
+        return exerciseList.size();
+    }
 }

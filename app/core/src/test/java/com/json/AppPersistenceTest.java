@@ -1,10 +1,13 @@
 package com.json;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.lang.reflect.Executable;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -22,6 +25,7 @@ import com.core.enums.Type;
 public class AppPersistenceTest {
     
     private static AppPersistence persistence;
+    private static UserManager userManager;
 
     @BeforeAll
     public static void setUp() {
@@ -29,7 +33,7 @@ public class AppPersistenceTest {
 
         // SETTING UP TEST DATA FOR FILE:
 
-        UserManager userManager = new UserManager();
+        userManager = new UserManager();
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
         ExerciseList list = new ExerciseList();
         user1.setExercises(list);
@@ -74,15 +78,36 @@ public class AppPersistenceTest {
 
         assertEquals("usermanager.json", file.getName());
 
-        // Path to file should be "user.home"
+        // Path to file should be "C:/yourUser/usermanager.json"
 
-        assertEquals("user.home", filePath);
+        assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 
     }
 
     @Test
     public void testSave() {
 
+        // savemethod should fail without setting a filePath
+
+        assertThrows(IllegalStateException.class, () -> persistence.saveUserManager(userManager));
+
+        persistence.setSaveFile("usermanager.json");
+
+        // should now not throw any exceptions
+
+        assertDoesNotThrow(()-> persistence.saveUserManager(userManager));
+
+        try {
+            persistence.saveUserManager(userManager);
+        } catch (IllegalStateException | IOException e) {
+            e.printStackTrace();
+        }
+
+        File file = persistence.getFilePath().toFile();
+
+        // File should be identical on the same filePath
+
+        assertEquals(new File(System.getProperty("user.home"), "usermanager.json"), file);
     }
 
     @Test
