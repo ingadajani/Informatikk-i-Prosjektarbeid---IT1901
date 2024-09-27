@@ -58,16 +58,45 @@ public class AppModuleTest {
         WorkoutSessionExercise exercise = new WorkoutSessionExercise("Benchpress");
         exercise.addWorkoutSet(workoutSet);
         exercise.addWorkoutSet(workoutSet2);
-
+        
         user1.addSession(session1);
-
+        
         //Testing to see if saved data is correct:
-
+        
         try {
             assertEquals("{\"setNumber\":1,\"kilosLifted\":100,\"reps\":10}", mapper.writeValueAsString(workoutSet)); //Testing workoutSerializer
             assertEquals("{\"setNumber\":1,\"kilosLifted\":90,\"reps\":8}", mapper.writeValueAsString(workoutSet2)); //Testing workoutSerializer
         } catch (JsonProcessingException e) {
             fail();
+        }
+
+        // Testing workoutSession formatting:
+        // Remove workoutSets to make string shorter
+        
+        session1.addExerciseToWorkout(exercise);
+        exercise.removeWorkoutSet(workoutSet);
+        exercise.removeWorkoutSet(workoutSet2);
+
+        /*
+         * Pretty Print Format of Workout Session:
+         * 
+         * {
+         *   "name": "workoutName"
+         *   "type": Type.STRENGTH
+         *   "intensity": Intensity.HIGH
+         *   "exerciseList": [
+         *          {
+         *             "name": "Benchpress"
+         *             "workoutSets": [.....]
+         *          }
+         *      ]
+         * }
+         */
+
+        try {
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"name\":\"Benchpress\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
         }
 
 

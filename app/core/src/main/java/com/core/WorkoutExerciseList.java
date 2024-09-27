@@ -9,10 +9,6 @@ public class WorkoutExerciseList implements Iterable<WorkoutSessionExercise> {
     
     private List<WorkoutSessionExercise> exerciseList;
 
-    public WorkoutExerciseList(int userID) {
-        exerciseList = fetchExercisesFromDatabase(userID);
-    }
-
     public WorkoutExerciseList() {
         exerciseList = new ArrayList<>();
     }
@@ -57,18 +53,7 @@ public class WorkoutExerciseList implements Iterable<WorkoutSessionExercise> {
         return exerciseList.contains(exercise);
     }
 
-    private List<WorkoutSessionExercise> fetchExercisesFromDatabase(int userId) {
-
-        List<WorkoutSessionExercise> exercises = new ArrayList<>();
-        
-        WorkoutSessionExercise exercise1 = new WorkoutSessionExercise("Bench Press");
-        WorkoutSessionExercise exercise2 = new WorkoutSessionExercise("Incline Bench Press");
-        WorkoutSessionExercise exercise3 = new WorkoutSessionExercise("Sqaut");
-
-        exercises.add(exercise1);
-        exercises.add(exercise2);
-        exercises.add(exercise3);
-        
-        return exercises;
+    public void setWorkoutExerciseList(List<WorkoutSessionExercise> exerciseList) {
+        this.exerciseList = exerciseList;
     }
 }

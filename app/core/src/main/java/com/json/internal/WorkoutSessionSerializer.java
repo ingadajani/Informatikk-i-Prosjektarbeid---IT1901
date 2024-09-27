@@ -12,11 +12,10 @@ public class WorkoutSessionSerializer extends JsonSerializer<WorkoutSession> {
   /*
    * Workout Session Format:
    * 
-   * "sessionID": "1-01"
    * "name": "workoutName"
    * "type": Type.STRENGTH
    * "intensity": Intensity.HIGH
-   * "exercises": [
+   * "exerciseList": [
    * {
    * "name": "Benchpress"
    * "workoutSets": [.....]

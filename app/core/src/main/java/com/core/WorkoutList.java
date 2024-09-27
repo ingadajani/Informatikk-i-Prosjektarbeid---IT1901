@@ -9,10 +9,6 @@ public class WorkoutList implements Iterable<WorkoutSession> {
     
     private List<WorkoutSession> workoutList = new ArrayList<>();
 
-    public WorkoutList() {
-        
-    }
-
     @Override
     public Iterator<WorkoutSession> iterator() {
         return new Iterator<WorkoutSession>() {
@@ -47,5 +43,9 @@ public class WorkoutList implements Iterable<WorkoutSession> {
 
     public boolean contains(WorkoutSession session) {
         return workoutList.contains(session);
+    }
+
+    public void setWorkoutList(List<WorkoutSession> workoutList) {
+        this.workoutList = workoutList;
     }
 }
