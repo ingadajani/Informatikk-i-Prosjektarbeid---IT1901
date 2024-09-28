@@ -6,6 +6,7 @@ C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\c
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\UserManagerSerializer.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\User.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\WorkoutSessionExerciseSerializer.java
+C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\comparators\WorkoutExerciseComparator.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\WorkoutListSerializer.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\enums\Purpose.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\ExerciseSerializer.java
@@ -15,8 +16,11 @@ C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\j
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\WorkoutSessionSerializer.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\UserManager.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\module-info.java
+C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\comparators\WorkoutSessionComparator.java
+C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\comparators\UserComparator.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\WorkoutExerciseList.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\json\internal\AppModule.java
+C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\comparators\ExerciseComparator.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\enums\Force.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\Exercise.java
 C:\Users\chris\OneDrive\Skrivebord\ITPGruppe\gr2425\app\core\src\main\java\com\core\PasswordValidation.java
