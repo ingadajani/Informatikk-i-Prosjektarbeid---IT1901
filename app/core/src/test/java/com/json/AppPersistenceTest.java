@@ -2,6 +2,7 @@ package com.json;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.File;
@@ -9,11 +10,13 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Executable;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
-import com.core.ExerciseList;
+import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
@@ -38,7 +41,7 @@ public class AppPersistenceTest {
 
         userManager = new UserManager();
         User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        ExerciseList list = new ExerciseList();
+        List<Exercise> list = new ArrayList<>();
         user1.setExercises(list);
 
         WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
@@ -55,18 +58,16 @@ public class AppPersistenceTest {
 
         session2.addExerciseToWorkout(exercise2);
         session1.addExerciseToWorkout(exercise1);
+        session1.addExerciseToWorkout(exercise2);
 
         user1.addSession(session1);
         user1.addSession(session2);
 
-        User user2 = new User("tester", "test123!", "Test mcTest", "test@gmail.com");
+        User user2 = new User("tester", "Test123!", "Test mcTest", "test@gmail.com");
 
-        try {
-            userManager.addUser(user1);
-            userManager.addUser(user2);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        userManager.addUser(user1);
+        userManager.addUser(user2);
+        
     }
 
     @Test
@@ -116,5 +117,15 @@ public class AppPersistenceTest {
     @Test
     public void testLoad() {
 
+        try {
+            UserManager userManager = persistence.loadUserManager();
+
+            // UserManager object should not be null if loading works properly.
+
+            assertNotNull(userManager);
+
+        } catch (IllegalStateException | IOException e) {
+            e.printStackTrace();
+        }
     }
 }

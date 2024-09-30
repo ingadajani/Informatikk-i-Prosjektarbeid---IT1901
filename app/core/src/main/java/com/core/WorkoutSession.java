@@ -1,5 +1,9 @@
 package com.core;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
+
 import com.core.enums.*;
 
 public class WorkoutSession {
@@ -7,7 +11,7 @@ public class WorkoutSession {
     private Type type;
     private Intensity intensity;
 
-    private WorkoutExerciseList exerciseList = new WorkoutExerciseList();
+    private List<WorkoutSessionExercise> exerciseList = new ArrayList<>();
 
     public WorkoutSession(String name, Type type, Intensity intensity) {
         this.name = name;
@@ -30,20 +34,24 @@ public class WorkoutSession {
         this.intensity = intensity;
     }
 
-    public void setExerciseList(WorkoutExerciseList exerciseList) {
+    public void setExerciseList(List<WorkoutSessionExercise> exerciseList) {
         this.exerciseList = exerciseList;
     }
 
     public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
-        exerciseList.addExercise(exercise);
+        exerciseList.add(exercise);
     }
 
     public void removeExerciseFromWorkout(WorkoutSessionExercise exercise) {
-        exerciseList.removeExercise(exercise);
+        if (!exerciseList.contains(exercise)) {
+            throw new NoSuchElementException("No such element");
+        }
+        
+        exerciseList.remove(exercise);
     }
 
-    public WorkoutExerciseList getExerciseList() {
-        return exerciseList;
+    public List<WorkoutSessionExercise> getExerciseList() {
+        return new ArrayList<>(exerciseList);
     }
 
     public String getName() {

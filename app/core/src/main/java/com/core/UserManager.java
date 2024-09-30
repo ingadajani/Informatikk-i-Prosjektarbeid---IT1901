@@ -5,13 +5,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import com.core.comparators.UserComparator;
+
 public class UserManager {
 
-    private List<User> userList;
-
-    public UserManager() {
-        userList = new ArrayList<>();
-    }
+    private List<User> userList = new ArrayList<>();
 
     /**
      * 
@@ -20,9 +18,11 @@ public class UserManager {
      * @throws IllegalArgumentException
      */
 
-    public void addUser(User user) throws IOException, IllegalArgumentException {
+    public void addUser(User user) throws IllegalArgumentException {
+        UserComparator userComparator = new UserComparator();
+
         for (User userInList: userList) {
-            if (userInList.getUsername().equals(user.getUsername())) {
+            if (userComparator.compare(userInList, user) == 0) {
                 throw new IllegalArgumentException("A user with that name already exists!");
             }
         }
@@ -67,6 +67,18 @@ public class UserManager {
         }
 
         return userValidated;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder string = new StringBuilder();
+        string.append("users: [");
+        for (User user : userList) {
+            string.append(user + ", ");
+        }
+        string.deleteCharAt(string.lastIndexOf(","));
+        string.append("]");
+        return string.toString();
     }
 
 }
