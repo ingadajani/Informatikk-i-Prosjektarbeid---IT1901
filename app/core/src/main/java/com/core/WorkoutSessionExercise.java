@@ -4,32 +4,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
+import com.core.enums.Force;
+import com.core.enums.Mechanics;
+import com.core.enums.Purpose;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.json.internal.WorkoutSetSerializer;
 
-public class WorkoutSessionExercise {
-    
-    private String exerciseName;
+public class WorkoutSessionExercise extends Exercise {
 
     @JsonSerialize(using = WorkoutSetSerializer.class)
     private List<WorkoutSet> workoutSets = new ArrayList<>();
 
-    public WorkoutSessionExercise(String exerciseName) {
-        this.exerciseName = exerciseName;
+    public WorkoutSessionExercise(String name, Purpose purpose, Mechanics mechanics, Force force) {
+        super(name, purpose, mechanics, force);
     }
 
     public WorkoutSessionExercise() {}
 
     public void setWorkoutSets(List<WorkoutSet> workoutSets) {
         this.workoutSets = workoutSets;
-    }
-
-    public void setExerciseName(String exerciseName) {
-        this.exerciseName = exerciseName;
-    }
-
-    public String getExerciseName() {
-        return exerciseName;
     }
 
     public List<WorkoutSet> getWorkoutSets() {

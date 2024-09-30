@@ -55,7 +55,7 @@ public class AppModuleTest {
         WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
         WorkoutSet workoutSet = new WorkoutSet(100, 10);
         WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
-        WorkoutSessionExercise exercise = new WorkoutSessionExercise("Benchpress");
+        WorkoutSessionExercise exercise = new WorkoutSessionExercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
         exercise.addWorkoutSet(workoutSet);
         exercise.addWorkoutSet(workoutSet2);
         

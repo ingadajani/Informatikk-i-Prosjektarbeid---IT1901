@@ -24,7 +24,7 @@ public class Exercise {
     public Exercise() {
     }
 
-    public void setName(String name) {
+    public void setExerciseName(String name) {
         this.name = name;
     }
 
@@ -40,7 +40,7 @@ public class Exercise {
         this.force = force;
     }
 
-    public String getName() {
+    public String getExerciseName() {
         return name;
     }
 

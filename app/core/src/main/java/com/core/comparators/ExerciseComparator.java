@@ -8,7 +8,7 @@ public class ExerciseComparator implements Comparator<Exercise> {
 
     @Override
     public int compare(Exercise o1, Exercise o2) {
-        return o1.getName().compareTo(o2.getName());
+        return o1.getExerciseName().compareTo(o2.getExerciseName());
     }
     
 }

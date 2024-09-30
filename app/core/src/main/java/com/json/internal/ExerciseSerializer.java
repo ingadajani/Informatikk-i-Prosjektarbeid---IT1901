@@ -26,7 +26,7 @@ public class ExerciseSerializer extends JsonSerializer<Exercise> {
                           JsonGenerator jGen,
                           SerializerProvider serializerProvider) throws IOException {
       jGen.writeStartObject();
-      jGen.writeStringField("name", exercise.getName());
+      jGen.writeStringField("name", exercise.getExerciseName());
       jGen.writeObjectField("purpose", exercise.getPurpose());
       jGen.writeObjectField("mechanics", exercise.getMechanics());
       jGen.writeObjectField("force", exercise.getForce());
