@@ -52,7 +52,7 @@ public class UserManager {
             }
         }
 
-        userList.add(newUser);
+        addUser(newUser);
 
         return newUser;
     }
@@ -64,12 +64,13 @@ public class UserManager {
      * @throws IllegalArgumentException
      */
 
-    public void addUser(User user) throws IllegalArgumentException {
-        UserComparator userComparator = new UserComparator();
+    public void addUser(User user) {
+
+        UserComparator comparator = new UserComparator();
 
         for (User userInList: userList) {
-            if (userComparator.compare(userInList, user) == 0) {
-                throw new IllegalArgumentException("A user with that name already exists!");
+            if(comparator.compare(userInList, user) == 0) {
+                throw new IllegalArgumentException("Such a user already exists!");
             }
         }
         userList.add(user);
@@ -125,10 +126,5 @@ public class UserManager {
         string.deleteCharAt(string.lastIndexOf(","));
         string.append("]");
         return string.toString();
-    }
-
-
-    public static void main(String[] args) {
-        UserManager userManager = new UserManager();
     }
 }

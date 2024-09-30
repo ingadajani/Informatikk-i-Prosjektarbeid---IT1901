@@ -35,8 +35,6 @@ public class NewUserController {
     @FXML
     private Label errorLabel;
 
-    private UserManager userManager;
-
     @FXML
     void initialize() {
 
@@ -86,7 +84,9 @@ public class NewUserController {
             "Empty Fields");
         } else {
 
-            User user = userManager.createNewUser(userName, password, fullName, eMail);
+            DirectUserManagerAccess.getUserManager().createNewUser(userName, password, fullName, eMail);
+
+            DirectUserManagerAccess.autoSaveUserManager();
 
             System.out.println("User successfully created");
 

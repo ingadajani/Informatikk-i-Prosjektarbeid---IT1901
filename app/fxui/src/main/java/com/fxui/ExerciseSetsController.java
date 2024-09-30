@@ -13,12 +13,7 @@ import javafx.util.Duration;
 import java.time.LocalTime;
 import java.time.format.*;
 
-import com.core.Exercise;
-import com.core.WorkoutSessionExercise;
 import com.core.WorkoutSet;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
 
 public class ExerciseSetsController {
     

@@ -16,21 +16,22 @@ public class UserManagerTest {
     @BeforeAll
     public static void setUp() {
         userManager = new UserManager();
-        testingUser = new User("test", "Test123!", null, null, null);
+        testingUser = userManager.createNewUser("tester", "Test123!", null, null);
     }
 
     @Test
     public void testUser() {
         User user = new User();
+
         try {
             userManager.addUser(user);
         } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
 
-        // After adding a user, the userList of userManager should have a size of 1.
+        // After adding a user, the userList of userManager should have a size of 1. Since testingUser is already added.
 
-        assertEquals(1, userManager.getUsers().size());
+        assertEquals(2, userManager.getUsers().size());
 
         user.setUsername("test");
 
@@ -38,11 +39,11 @@ public class UserManagerTest {
 
         assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
 
-        // Now testing to remove a user:
+        // Now testing to remove the extra user:
 
         userManager.removeUser(user);
 
-        assertEquals(0, userManager.getUsers().size());
+        assertEquals(1, userManager.getUsers().size());
 
         // Testing user verification:
 
@@ -71,15 +72,15 @@ public class UserManagerTest {
     @Test
     public void ExerciseDatabase() {
 
-        // Each user automatically gets a database that is empty
+        // Each user automatically gets a database that consist of an existing database
 
-        assertEquals(0, testingUser.getExerciseDatabase().size());
+        assertEquals(17, testingUser.getExerciseDatabase().size());
 
         // When adding an exercise to the database it should grow
 
         testingUser.addExercise(new Exercise("test", null, null, null));
 
-        assertEquals(1, testingUser.getExerciseDatabase().size());
+        assertEquals(18, testingUser.getExerciseDatabase().size());
 
         // Attempting to add an existing exercise throws an error, they are compared by name
 

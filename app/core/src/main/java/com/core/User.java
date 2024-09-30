@@ -25,7 +25,7 @@ public class User {
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
-        this.exerciseDatabase = exerciseDatabase != null ? new ArrayList<>(exerciseDatabase) : new ArrayList<>();
+        this.exerciseDatabase = exerciseDatabase;
     }
 
     public User() {
