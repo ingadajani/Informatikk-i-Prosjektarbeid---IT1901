@@ -103,4 +103,85 @@ public class AppModuleTest {
 
 
     }
+
+    @Test
+    public void testDeserializers() {
+        // JSON string representing a User object
+        String userJson = "{"
+            + "\"username\": \"milospi\","
+            + "\"password\": \"Voff123!\","
+            + "\"eMail\": \"mp@gmail.com\","
+            + "\"fullName\": \"mp mp\","
+            + "\"workoutList\": [{"
+            + "    \"name\": \"Mid day Workout\","
+            + "    \"type\": \"STRENGTH\","
+            + "    \"intensity\": \"HIGH\","
+            + "    \"exerciseList\": [{"
+            + "        \"name\": \"Benchpress\","
+            + "        \"purpose\": \"CHEST\","
+            + "        \"mechanics\": \"COMPOUND\","
+            + "        \"force\": \"PUSH\","
+            + "        \"workoutSets\": [{"
+            + "            \"setNumber\": 1,"
+            + "            \"kilosLifted\": 50,"
+            + "            \"reps\": 10"
+            + "        }, {"
+            + "            \"setNumber\": 2,"
+            + "            \"kilosLifted\": 80,"
+            + "            \"reps\": 8"
+            + "        }]"
+            + "    }]"
+            + "}]"
+            + "}";
+
+        try {
+            // Deserialize JSON into User object
+            User user = mapper.readValue(userJson, User.class);
+
+            // Assert User properties
+            assertEquals("milospi", user.getUsername());
+            assertEquals("Voff123!", user.getPassword());
+            assertEquals("mp@gmail.com", user.getEmail());
+            assertEquals("mp mp", user.getFullName());
+
+            // Assert WorkoutSession properties
+            List<WorkoutSession> sessions = user.getSessions();
+            assertEquals(1, sessions.size());
+            WorkoutSession session = sessions.get(0);
+            assertEquals("Mid day Workout", session.getName());
+            assertEquals("STRENGTH", session.getType().toString());
+            assertEquals("HIGH", session.getIntensity().toString());
+
+            // Assert WorkoutSessionExercise properties
+            List<WorkoutSessionExercise> exercises = session.getExerciseList();
+            assertEquals(1, exercises.size());
+            WorkoutSessionExercise exercise = exercises.get(0);
+            assertEquals("Benchpress", exercise.getExerciseName());
+            assertEquals("CHEST", exercise.getPurpose().toString());
+            assertEquals("COMPOUND", exercise.getMechanics().toString());
+            assertEquals("PUSH", exercise.getForce().toString());
+
+            // Assert WorkoutSet properties
+            List<WorkoutSet> workoutSets = exercise.getWorkoutSets();
+            assertEquals(2, workoutSets.size());
+            WorkoutSet set1 = workoutSets.get(0);
+            WorkoutSet set2 = workoutSets.get(1);
+
+            assertEquals(1, set1.getSetNumber());
+            assertEquals(50, set1.getKilos());
+            assertEquals(10, set1.getReps());
+
+            assertEquals(2, set2.getSetNumber());
+            assertEquals(80, set2.getKilos());
+            assertEquals(8, set2.getReps());
+
+            System.out.println("\nFerdig");
+
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+            fail("Deserialization failed");
+        }
+    }
+
+
 }
