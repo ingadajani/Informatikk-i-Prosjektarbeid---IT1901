@@ -1,6 +1,8 @@
 package com.json.internal;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.core.Exercise;
 import com.core.User;
@@ -63,13 +65,15 @@ public class UserDeserializer extends JsonDeserializer<User> {
             }
 
             JsonNode exerciseDatabaseNode = objectNode.get("exerciseDatabase");
+            List<Exercise> exerciseDatabase = new ArrayList<>();
             if (exerciseDatabaseNode instanceof ArrayNode) {
                 for (JsonNode elementNode : (ArrayNode) exerciseDatabaseNode) {
                     Exercise exercise = exerciseDeserializer.deserialize(elementNode);
                     if (exercise != null) {
-                        user.addExercise(exercise);
+                        exerciseDatabase.add(exercise);
                     }
                 }
+                user.setExercises(exerciseDatabase);
             }
             return user;
         }

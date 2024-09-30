@@ -9,13 +9,13 @@ import com.core.enums.*;
 
 public class Exercise {
 
-    private String name;
+    private String exerciseName;
     private Purpose purpose;
     private Mechanics mechanics;
     private Force force;
 
-    public Exercise(String name, Purpose purpose, Mechanics mechanics, Force force) {
-        this.name = name;
+    public Exercise(String exerciseName, Purpose purpose, Mechanics mechanics, Force force) {
+        this.exerciseName = exerciseName;
         this.purpose = purpose;
         this.mechanics = mechanics;
         this.force = force;
@@ -24,8 +24,8 @@ public class Exercise {
     public Exercise() {
     }
 
-    public void setExerciseName(String name) {
-        this.name = name;
+    public void setExerciseName(String exerciseName) {
+        this.exerciseName = exerciseName;
     }
 
     public void setPurpose(Purpose purpose) {
@@ -41,7 +41,7 @@ public class Exercise {
     }
 
     public String getExerciseName() {
-        return name;
+        return exerciseName;
     }
 
     public String getMuscle() {

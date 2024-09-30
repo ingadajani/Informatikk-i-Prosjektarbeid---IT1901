@@ -1,5 +1,5 @@
 package com.core.enums;
 
 public enum Mechanics {
-    COMPOUND, ISOLATING
+    COMPOUND, ISOLATING, STATIC
 }

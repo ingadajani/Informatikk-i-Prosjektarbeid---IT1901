@@ -31,7 +31,6 @@ public class UserManagerDeserializer extends JsonDeserializer<UserManager> {
                     if (user != null) {
                         userManager.addUser(user);
                     }
-                    System.out.println("Added user to userManager");
                 }
             }
             return userManager;
