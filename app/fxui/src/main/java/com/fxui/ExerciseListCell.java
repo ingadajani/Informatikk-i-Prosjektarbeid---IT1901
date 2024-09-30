@@ -46,7 +46,7 @@ public class ExerciseListCell extends ListCell<Exercise> {
             setText(null);
             setGraphic(null);
         } else {
-            controller.setExerciseNameLabel(exercise.getName());
+            controller.setExerciseNameLabel(exercise.getExerciseName());
             controller.setTargetMuscleLabel(exercise.getMuscle());
             setGraphic(root);
         }

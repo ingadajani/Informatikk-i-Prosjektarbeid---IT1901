@@ -9,9 +9,6 @@ import java.util.*;
 
 import com.core.comparators.ExerciseComparator;
 import com.core.comparators.WorkoutSessionComparator;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.json.internal.ExerciseListSerializer;
-import com.json.internal.WorkoutListSerializer;
 
 public class User {
     private String username;
@@ -19,11 +16,9 @@ public class User {
     private String eMail;
     private String fullName;
 
-    @JsonSerialize(using = WorkoutListSerializer.class)
-    private WorkoutList workoutList = new WorkoutList();
+    private List<WorkoutSession> workoutList = new ArrayList<>();
 
-    @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exerciseDatabase = new ExerciseList();
+    private List<Exercise> exerciseDatabase = new ArrayList<>();
 
     public User(String username, String password, String fullName, String eMail) {
         this.username = username;
@@ -35,7 +30,7 @@ public class User {
     public User() {
     }
 
-    public void setExercises(ExerciseList exerciseDatabase) {
+    public void setExercises(List<Exercise> exerciseDatabase) {
         this.exerciseDatabase = exerciseDatabase;
     }
 
@@ -76,7 +71,7 @@ public class User {
             }
         }
 
-        exerciseDatabase.addExercise(exercise);
+        exerciseDatabase.add(exercise);
     }
 
     /**
@@ -95,7 +90,11 @@ public class User {
             }
         }
 
-        workoutList.addWorkout(wsession);
+        workoutList.add(wsession);
+    }
+
+    public void setWorkoutList(List<WorkoutSession> workoutList) {
+        this.workoutList = workoutList;
     }
 
     /**
@@ -105,11 +104,11 @@ public class User {
      */
 
     public void removeWorkout(WorkoutSession wsession) {
-        workoutList.removeWorkout(wsession);
+        workoutList.remove(wsession);
     }
 
     public List<WorkoutSession> getSessions() {
-        return workoutList.getSessions();
+        return new ArrayList<>(workoutList);
     }
 
     public String getUsername() {
@@ -128,7 +127,12 @@ public class User {
         return fullName;
     }
 
-    public ExerciseList getExercises() {
-        return exerciseDatabase;
+    public List<Exercise> getExerciseDatabase() {
+        return new ArrayList<>(exerciseDatabase);
+    }
+
+    @Override
+    public String toString() {
+        return username;
     }
 }

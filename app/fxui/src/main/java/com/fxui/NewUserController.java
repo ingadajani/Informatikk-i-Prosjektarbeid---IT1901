@@ -89,11 +89,7 @@ public class NewUserController {
 
             User user = new User(userName, password, fullName, eMail);
 
-            try {
-                userManager.addUser(user);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+           userManager.addUser(user);
 
             System.out.println("User successfully created");
 

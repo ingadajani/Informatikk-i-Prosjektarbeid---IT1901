@@ -3,11 +3,13 @@ package com.json;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import com.core.Exercise;
-import com.core.ExerciseList;
 import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
@@ -42,9 +44,9 @@ public class AppModuleTest {
         user1.setFullName("chri paul");
 
         // Creating a user exercise database
-        ExerciseList exerciseDatabase = new ExerciseList();
+        List<Exercise> exerciseDatabase = new ArrayList<>();
         Exercise exercise1 = new Exercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
-        exerciseDatabase.addExercise(exercise1);
+        exerciseDatabase.add(exercise1);
 
         // adding database to user
 
@@ -94,7 +96,7 @@ public class AppModuleTest {
          */
 
         try {
-            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"name\":\"Benchpress\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"name\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }

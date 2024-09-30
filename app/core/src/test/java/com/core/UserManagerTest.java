@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -26,7 +24,7 @@ public class UserManagerTest {
         User user = new User();
         try {
             userManager.addUser(user);
-        } catch (IllegalArgumentException | IOException e) {
+        } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
 
@@ -52,7 +50,7 @@ public class UserManagerTest {
 
         try {
             userManager.addUser(testUser);
-        } catch (IllegalArgumentException | IOException e) {
+        } catch (IllegalArgumentException e) {
             e.printStackTrace();
         }
 
@@ -75,13 +73,13 @@ public class UserManagerTest {
 
         // Each user automatically gets a database that is empty
 
-        assertEquals(0, testingUser.getExercises().size());
+        assertEquals(0, testingUser.getExerciseDatabase().size());
 
         // When adding an exercise to the database it should grow
 
         testingUser.addExercise(new Exercise("test", null, null, null));
 
-        assertEquals(1, testingUser.getExercises().size());
+        assertEquals(1, testingUser.getExerciseDatabase().size());
 
         // Attempting to add an existing exercise throws an error, they are compared by name
 

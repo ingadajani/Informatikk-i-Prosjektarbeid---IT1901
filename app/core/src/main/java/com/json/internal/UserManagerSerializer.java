@@ -24,7 +24,7 @@ public class UserManagerSerializer extends JsonSerializer<UserManager> {
                           SerializerProvider serializerProvider) throws IOException {
       jGen.writeStartObject();
 
-      jGen.writeArrayFieldStart("users");
+      jGen.writeArrayFieldStart("userList");
       for (User user : userManager.getUsers()) {
         jGen.writeObject(user);
       }
