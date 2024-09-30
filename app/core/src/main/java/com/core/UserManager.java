@@ -1,15 +1,61 @@
 package com.core;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
 import com.core.comparators.UserComparator;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.json.internal.AppModule;
 
 public class UserManager {
 
     private List<User> userList = new ArrayList<>();
+    private List<Exercise> exerciseDatabase;
+
+    public UserManager() {
+        loadExercises();
+    }
+
+    private void loadExercises() {
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.registerModule(new AppModule());
+        
+        try (InputStream inputStream = getClass().getResourceAsStream("/com/json/defaultExercises.json")) {
+            if (inputStream == null) {
+                throw new FileNotFoundException("Resource not found: com/json/defaultExercises.json");
+            }
+        exerciseDatabase = objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
+        } catch (IOException e) {
+            e.printStackTrace();
+            exerciseDatabase = new ArrayList<>(); // Initialize to an empty list on failure
+        }
+    }
+
+    public List<Exercise> getExerciseDatabase() {
+        return exerciseDatabase;
+    }
+
+    public User createNewUser(String username, String password, String fullName, String eMail) {
+        User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
+        
+        UserComparator userComparator = new UserComparator();
+
+        for (User userInList: userList) {
+            if (userComparator.compare(userInList, newUser) == 0) {
+                throw new IllegalArgumentException("A user with that name already exists!");
+            }
+        }
+
+        userList.add(newUser);
+
+        return newUser;
+    }
 
     /**
      * 
@@ -81,4 +127,8 @@ public class UserManager {
         return string.toString();
     }
 
+
+    public static void main(String[] args) {
+        UserManager userManager = new UserManager();
+    }
 }

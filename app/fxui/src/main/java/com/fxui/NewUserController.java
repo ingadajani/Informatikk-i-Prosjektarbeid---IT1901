@@ -74,8 +74,7 @@ public class NewUserController {
             "Password Validation Error", 
             "Invalid Password");
         }
-
-        int userId = userManager.getUsers().size() + 1;
+        
         String eMail = eMailField.getText();
         String userName = userNameField.getText();
         String fullName = fullNameField.getText();
@@ -87,9 +86,7 @@ public class NewUserController {
             "Empty Fields");
         } else {
 
-            User user = new User(userName, password, fullName, eMail);
-
-           userManager.addUser(user);
+            User user = userManager.createNewUser(userName, password, fullName, eMail);
 
             System.out.println("User successfully created");
 

@@ -20,11 +20,12 @@ public class User {
 
     private List<Exercise> exerciseDatabase = new ArrayList<>();
 
-    public User(String username, String password, String fullName, String eMail) {
+    public User(String username, String password, String fullName, String eMail, List<Exercise> exerciseDatabase) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
+        this.exerciseDatabase = exerciseDatabase != null ? new ArrayList<>(exerciseDatabase) : new ArrayList<>();
     }
 
     public User() {

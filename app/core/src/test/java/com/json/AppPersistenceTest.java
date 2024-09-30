@@ -40,9 +40,7 @@ public class AppPersistenceTest {
         // SETTING UP TEST DATA FOR FILE:
 
         userManager = new UserManager();
-        User user1 = new User("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-        List<Exercise> list = new ArrayList<>();
-        user1.setExercises(list);
+        User user1 = userManager.createNewUser("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
 
         WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
         WorkoutSet workoutSet = new WorkoutSet(100, 10);
@@ -63,10 +61,9 @@ public class AppPersistenceTest {
         user1.addSession(session1);
         user1.addSession(session2);
 
-        User user2 = new User("tester", "Test123!", "Test mcTest", "test@gmail.com");
+        User user2 = userManager.createNewUser("tester", "Test123!", "Test mcTest", "test@gmail.com");
 
-        userManager.addUser(user1);
-        userManager.addUser(user2);
+        user2.addExercise(new Exercise("test", null, null, null));
         
     }
 

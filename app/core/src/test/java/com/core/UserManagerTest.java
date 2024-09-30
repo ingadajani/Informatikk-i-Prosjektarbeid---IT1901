@@ -16,7 +16,7 @@ public class UserManagerTest {
     @BeforeAll
     public static void setUp() {
         userManager = new UserManager();
-        testingUser = new User("test", "Test123!", null, null);
+        testingUser = new User("test", "Test123!", null, null, null);
     }
 
     @Test
@@ -36,7 +36,7 @@ public class UserManagerTest {
 
         // Adding another user with the same username should throw an error, because usernames should be unique
 
-        assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null)));
+        assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
 
         // Now testing to remove a user:
 
@@ -46,7 +46,7 @@ public class UserManagerTest {
 
         // Testing user verification:
 
-        User testUser = new User("test1", "Test123!", null, null);
+        User testUser = userManager.createNewUser("test1", "Test123!", null, null);
 
         try {
             userManager.addUser(testUser);

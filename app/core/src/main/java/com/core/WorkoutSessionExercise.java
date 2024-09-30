@@ -15,8 +15,8 @@ public class WorkoutSessionExercise extends Exercise {
     @JsonSerialize(using = WorkoutSetSerializer.class)
     private List<WorkoutSet> workoutSets = new ArrayList<>();
 
-    public WorkoutSessionExercise(String name, Purpose purpose, Mechanics mechanics, Force force) {
-        super(name, purpose, mechanics, force);
+    public WorkoutSessionExercise(String exerciseName, Purpose purpose, Mechanics mechanics, Force force) {
+        super(exerciseName, purpose, mechanics, force);
     }
 
     public WorkoutSessionExercise() {}

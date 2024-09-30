@@ -29,7 +29,7 @@ public class ExerciseDeserializer extends JsonDeserializer<Exercise> {
             ObjectNode objectNode = (ObjectNode) jsonNode;
             Exercise exercise = new Exercise();
 
-            JsonNode nameNode = objectNode.get("name");
+            JsonNode nameNode = objectNode.get("exerciseName");
             if (nameNode instanceof TextNode) {
                 exercise.setExerciseName(((TextNode) nameNode).asText());
             }
