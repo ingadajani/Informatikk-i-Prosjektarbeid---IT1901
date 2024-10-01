@@ -24,7 +24,7 @@ public class WorkoutSessionExerciseSerializer extends JsonSerializer<WorkoutSess
                           JsonGenerator jGen,
                           SerializerProvider serializerProvider) throws IOException {
       jGen.writeStartObject();
-      jGen.writeStringField("name", sessionExercise.getExerciseName());
+      jGen.writeStringField("exerciseName", sessionExercise.getExerciseName());
       jGen.writeObjectField("purpose", sessionExercise.getPurpose());
       jGen.writeObjectField("mechanics", sessionExercise.getMechanics());
       jGen.writeObjectField("force", sessionExercise.getForce());

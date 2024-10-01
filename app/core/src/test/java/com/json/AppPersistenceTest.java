@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.core.Exercise;
@@ -35,7 +36,6 @@ public class AppPersistenceTest {
 
     @BeforeAll
     public static void setUp() {
-        persistence = new AppPersistence();
 
         // SETTING UP TEST DATA FOR FILE:
 
@@ -67,10 +67,17 @@ public class AppPersistenceTest {
         
     }
 
+    @BeforeEach
+    public void initialize() {
+        persistence = new AppPersistence();
+    }
+
+
     @Test
     public void testFilePath() {
         //Has to set the file to a json file
         persistence.setSaveFile("usermanager.json");
+
         Path filePath = persistence.getFilePath();
 
         // name of file should be "usermanager.json"
@@ -81,7 +88,7 @@ public class AppPersistenceTest {
 
         // Path to file should be "C:/yourUser/usermanager.json"
 
-        assertEquals(System.getProperty("user.home")+"/usermanager.json", filePath.toString());
+        assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 
     }
 
@@ -115,6 +122,8 @@ public class AppPersistenceTest {
     public void testLoad() {
 
         try {
+
+            persistence.setSaveFile("usermanager.json");
             UserManager userManager = persistence.loadUserManager();
 
             // UserManager object should not be null if loading works properly.

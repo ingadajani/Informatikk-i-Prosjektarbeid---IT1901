@@ -124,6 +124,7 @@ public class UserManager {
             string.append(user + ", ");
         }
         string.deleteCharAt(string.lastIndexOf(","));
+        string.deleteCharAt(string.lastIndexOf(" "));
         string.append("]");
         return string.toString();
     }

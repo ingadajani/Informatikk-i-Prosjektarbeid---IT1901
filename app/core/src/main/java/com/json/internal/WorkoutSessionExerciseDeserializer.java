@@ -32,7 +32,7 @@ public class WorkoutSessionExerciseDeserializer extends JsonDeserializer<Workout
             ObjectNode objectNode = (ObjectNode) jsonNode;
             WorkoutSessionExercise workoutSessionExercise = new WorkoutSessionExercise();
 
-            JsonNode nameNode = objectNode.get("name");
+            JsonNode nameNode = objectNode.get("exerciseName");
             if (nameNode instanceof TextNode) {
                 workoutSessionExercise.setExerciseName(((TextNode) nameNode).asText());
             }

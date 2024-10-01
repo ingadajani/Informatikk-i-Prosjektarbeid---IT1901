@@ -49,12 +49,6 @@ public class UserManagerTest {
 
         User testUser = userManager.createNewUser("test1", "Test123!", null, null);
 
-        try {
-            userManager.addUser(testUser);
-        } catch (IllegalArgumentException e) {
-            e.printStackTrace();
-        }
-
         // Attempting to login with wrong password gives false
 
         assertFalse(userManager.validateUser("test1", "Test"));
@@ -66,6 +60,8 @@ public class UserManagerTest {
         // Correctly entering both username and password gives true:
 
         assertTrue(userManager.validateUser("test1", "Test123!"));
+
+        assertEquals("users: [tester, "+ testUser.getUsername() +"]", userManager.toString());
 
     }
 
@@ -85,21 +81,6 @@ public class UserManagerTest {
         // Attempting to add an existing exercise throws an error, they are compared by name
 
         assertThrows(IllegalArgumentException.class, () -> testingUser.addExercise(new Exercise("test", null, null, null)));
-    }
-
-    @Test
-    public void WorkoutSessionForUser() {
-
-    }
-
-    @Test
-    public void addWorkoutExerciseToSession() {
-
-    }
-
-    @Test
-    public void addWorkoutSetToExercise() {
-
     }
 
 }

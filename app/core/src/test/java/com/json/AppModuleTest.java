@@ -1,6 +1,7 @@
 package com.json;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
@@ -88,7 +89,7 @@ public class AppModuleTest {
          *   "intensity": Intensity.HIGH
          *   "exerciseList": [
          *          {
-         *             "name": "Benchpress"
+         *             "exerciseName": "Benchpress"
          *             "workoutSets": [.....]
          *          }
          *      ]
@@ -96,7 +97,7 @@ public class AppModuleTest {
          */
 
         try {
-            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"name\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -117,7 +118,7 @@ public class AppModuleTest {
             + "    \"type\": \"STRENGTH\","
             + "    \"intensity\": \"HIGH\","
             + "    \"exerciseList\": [{"
-            + "        \"name\": \"Benchpress\","
+            + "        \"exerciseName\": \"Benchpress\","
             + "        \"purpose\": \"CHEST\","
             + "        \"mechanics\": \"COMPOUND\","
             + "        \"force\": \"PUSH\","
@@ -131,7 +132,13 @@ public class AppModuleTest {
             + "            \"reps\": 8"
             + "        }]"
             + "    }]"
-            + "}]"
+            + "}],"
+            + "\"exerciseDatabase\": [{"
+            + "      \"exerciseName\": \"Benchpress\","
+            + "      \"purpose\": \"CHEST\","
+            + "      \"mechanics\": \"COMPOUND\","
+            + "      \"force\": \"PUSH\""
+            + "    }]"
             + "}";
 
         try {
@@ -175,7 +182,17 @@ public class AppModuleTest {
             assertEquals(80, set2.getKilos());
             assertEquals(8, set2.getReps());
 
-            System.out.println("\nFerdig");
+            // Testing if exerciseDatabase is deserialized:
+
+            List<Exercise> exerciseDatabase = user.getExerciseDatabase();
+
+            // Database should be loaded as an object and != null;
+
+            assertNotNull(exerciseDatabase);
+
+            Exercise exerciseFromDatabase = exerciseDatabase.getFirst();
+
+            assertEquals("Benchpress", exerciseFromDatabase.getExerciseName());
 
         } catch (JsonProcessingException e) {
             e.printStackTrace();
@@ -197,7 +214,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"HIGH\","
             + "        \"exerciseList\": [{"
-            + "            \"name\": \"Benchpress\","
+            + "            \"exerciseName\": \"Benchpress\","
             + "            \"purpose\": \"CHEST\","
             + "            \"mechanics\": \"COMPOUND\","
             + "            \"force\": \"PUSH\","
@@ -217,7 +234,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"MEDIUM\","
             + "        \"exerciseList\": [{"
-            + "            \"name\": \"Squat\","
+            + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","
             + "            \"mechanics\": \"COMPOUND\","
             + "            \"force\": \"PUSH\","
@@ -243,7 +260,7 @@ public class AppModuleTest {
             + "        \"type\": \"CARDIO\","
             + "        \"intensity\": \"MEDIUM\","
             + "        \"exerciseList\": [{"
-            + "            \"name\": \"Run\","
+            + "            \"exerciseName\": \"Run\","
             + "            \"purpose\": \"STAMINA\","
             + "            \"mechanics\": \"COMPOUND\","
             + "            \"force\": \"PUSH\","
@@ -253,7 +270,7 @@ public class AppModuleTest {
             + "                \"reps\": 15"
             + "            }]"
             + "        }, {"
-            + "            \"name\": \"Pushups\","
+            + "            \"exerciseName\": \"Pushups\","
             + "            \"purpose\": \"CHEST\","
             + "            \"mechanics\": \"COMPOUND\","
             + "            \"force\": \"PUSH\","
@@ -273,7 +290,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"LOW\","
             + "        \"exerciseList\": [{"
-            + "            \"name\": \"Squat\","
+            + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","
             + "            \"mechanics\": \"COMPOUND\","
             + "            \"force\": \"PUSH\","
