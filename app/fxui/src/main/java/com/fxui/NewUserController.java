@@ -8,6 +8,7 @@ import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
@@ -88,9 +89,11 @@ public class NewUserController {
 
             DirectUserManagerAccess.autoSaveUserManager();
 
+            DirectUserManagerAccess.setUsername(userName);
+
             System.out.println("User successfully created");
 
-            LoadPage.loadPage("mainPage");
+            Platform.runLater(() -> LoadPage.loadPage("mainPage"));
         }
     }
 }
