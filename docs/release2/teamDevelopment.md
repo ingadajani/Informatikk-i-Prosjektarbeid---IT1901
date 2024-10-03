@@ -1,0 +1,29 @@
+# Scrum #
+
+Through the first release, the team figured out that the development happened a bit too quickly, and that it was difficult to have control over other tasks, and what kind of issues and problems we were supposed to solve. Therefore, after the first release, we decided to make and manage new issues toghether to have a more specified and well formulated issues to work with and introduced agile development to our working method.
+
+We wanted to organize our development tasks to improve code quality and prevent technical debt, and decided to practice the scrum methodology and introduce frequent use of git conventions.
+
+# Scrum
+
+We all agreed on that it is easier to stay creative, motivated and ask eachothers for help if we enjoy each other's company, so we completed a retrospective - taco evening where we reflected about the first release. We divided a table into four quadrants and used the four L´s: Liked, learned, lacked, longed for to visualize progression. 
+
+After reflecting over the last period, we created a common vision/goal for the application Reps&Records. The product goal is set to be: 
+
+**We want to make an application that record workout sessions, so a user can see progression, plan and keep track of exercises and workouts.**
+
+Based on the goal, all of the team members had 5 minutes to write down individually the most important functionality that is nessecary for the application to be helpful. Here we wrote on post it notes in [MIRO](https://miro.com/app/board/uXjVLakmumg=/).
+
+After writing individually, we discussed all of the ideas written down, and formulated them into user stories on the format:
+
+**“As [a user persona], I want [to perform this action] so that [I can accomplish this goal].”** 
+
+With all of the user stories in front of us, we all got 3 dods each to color the stories that we thought were the most important ones for our application to have value in with our product goal. The user stories that got dots, were categorized as "need to haves" and prioritized from the most dots to less dots. A lot of this functionality were implemented in release 1, and constituted out minimal viable product. 
+
+ After this first iteration, we did the same process once again. We chose new user stories with important functionality - but not as crucial as the first ones. The user stories got prioritized in a decreasing order of dots, and most of these user stories got categorized as "nice to haves".
+
+# Git conventions
+
+We agreed on creating issues connected to GitLab to have a visual vision board with tasks. Here we assign tasks to the person who is responsible for it, but we will cooperate on all of the tasks if it is hard to implement the functionality on our own. We agreed on creating one dedicated branch for one user story, and not merge to main before someone else on the team has approved a merge request. This will hopefully make the developer more accountable for the code he/she has written, make all of the team members involved in others development parts and secure code assurance. 
+
+We also agreed in using common code convensions and descriptive names to make it easier to work and navigate together when the application is growing. This also includes descriptive git commit messages. We stribe to use [these](https://gist.github.com/qoomon/5dfcdf8eec66a051ecd85625518cfd13?fbclid=IwZXh0bgNhZW0CMTEAAR2981w5AdyYMNffAT6yZHko91bYX8XAk2SlYapBRHNq-wzM-pK_aRkhxbM_aem_s4WhvfScl4FQvhnhYX-wlA) conventional commit message formats.
