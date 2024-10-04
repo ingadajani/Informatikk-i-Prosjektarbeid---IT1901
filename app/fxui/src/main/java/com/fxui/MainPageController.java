@@ -36,7 +36,7 @@ public class MainPageController {
         exerciseDatabaseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(false);
+                return new ExerciseListCell<Exercise>(false);
             }
         });
 

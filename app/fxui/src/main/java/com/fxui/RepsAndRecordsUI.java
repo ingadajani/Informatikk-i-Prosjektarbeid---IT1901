@@ -28,9 +28,11 @@ public class RepsAndRecordsUI extends Application {
         DirectUserManagerAccess directUserManagerAccess = DirectUserManagerAccess.getInstance(getInitialUserManager());
         directUserManagerAccess.setAppPersistence(appPersistence);
 
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            DirectUserManagerAccess.autoSaveUserManager();
-        }));
+        // Can uncomment this if we want to add a shutdown hook save functionality
+
+        // Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        //     DirectUserManagerAccess.autoSaveUserManager();
+        // }));
 
 
         scene = new Scene(loadFXML("login"), 320, 568);
