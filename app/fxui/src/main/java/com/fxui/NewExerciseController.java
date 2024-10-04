@@ -3,6 +3,8 @@ package com.fxui;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.core.enums.Purpose;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -36,9 +38,13 @@ public class NewExerciseController {
 
     @FXML
     void handleSaveButton() {
-        getExerciseInformation();
+        List<String> exerciseInfo = getExerciseInformation();
+        Exercise exercise = new Exercise(exerciseInfo.get(0), Purpose.valueOf(exerciseInfo.get(1)),Mechanics.valueOf(exerciseInfo.get(2)), Force.valueOf(exerciseInfo.get(3)));
         closeWindow();
     }
+    //kalle på bruker, legge til exercise i exercise databasen og så lagre: directuser....autosave()
+    //trykke på knappen = ny exerciseobjekt med informasjon fra fxml viewet
+    //gjøre om til enum av den typen når man får streng og skal lage
 
     // METHODS
 
