@@ -12,6 +12,7 @@ import javafx.util.Duration;
 
 import java.time.LocalTime;
 import java.time.format.*;
+import java.util.List;
 
 import com.core.WorkoutSet;
 
@@ -31,6 +32,8 @@ public class ExerciseSetsController {
     private Label clockLabel;
 
     private NewWorkoutController newWorkoutController;
+
+    private List<WorkoutSet> workoutSets;
 
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 

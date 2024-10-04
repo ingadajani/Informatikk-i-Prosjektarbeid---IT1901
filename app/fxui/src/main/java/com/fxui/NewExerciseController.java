@@ -25,7 +25,7 @@ public class NewExerciseController {
     private ToggleGroup group2;
 
     @FXML
-    ToggleGroup group3;
+    private ToggleGroup group3;
 
     // FXML METHODS
 

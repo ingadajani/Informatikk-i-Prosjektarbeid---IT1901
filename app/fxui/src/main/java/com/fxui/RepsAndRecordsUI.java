@@ -25,7 +25,7 @@ public class RepsAndRecordsUI extends Application {
 
         this.appPersistence = new AppPersistence();
         appPersistence.setSaveFile("users.json");
-        DirectUserManagerAccess directUserManagerAccess = new DirectUserManagerAccess(getInitialUserManager());
+        DirectUserManagerAccess directUserManagerAccess = DirectUserManagerAccess.getInstance(getInitialUserManager());
         directUserManagerAccess.setAppPersistence(appPersistence);
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -44,7 +44,7 @@ public class RepsAndRecordsUI extends Application {
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
+    public static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(RepsAndRecordsUI.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }

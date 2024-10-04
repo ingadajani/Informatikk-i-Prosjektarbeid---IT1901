@@ -1,12 +1,7 @@
 package com.fxui;
 
 import java.io.IOException;
-import java.util.List;
-
 import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
 import com.fxui.util.GetUser;
 
 import javafx.collections.FXCollections;

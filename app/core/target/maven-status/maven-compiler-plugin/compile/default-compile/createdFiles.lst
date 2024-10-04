@@ -14,7 +14,6 @@ com\json\internal\AppModule.class
 com\json\internal\ExerciseSerializer.class
 com\core\comparators\WorkoutExerciseComparator.class
 com\core\Exercise.class
-com\core\WorkoutListener.class
 com\core\WorkoutSession.class
 com\core\User.class
 com\core\comparators\WorkoutSessionComparator.class

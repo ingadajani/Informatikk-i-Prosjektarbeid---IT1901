@@ -19,6 +19,10 @@ public class WorkoutSessionExercise extends Exercise {
         super(exerciseName, purpose, mechanics, force);
     }
 
+    public WorkoutSessionExercise(Exercise exercise) {
+        super(exercise.getExerciseName(), exercise.getPurpose(), exercise.getMechanics(), exercise.getForce());
+    }
+
     public WorkoutSessionExercise() {}
 
     public void setWorkoutSets(List<WorkoutSet> workoutSets) {

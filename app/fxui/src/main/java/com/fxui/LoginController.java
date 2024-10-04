@@ -1,12 +1,7 @@
 package com.fxui;
 
-import java.io.IOException;
-
-import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
-import com.json.AppPersistence;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;

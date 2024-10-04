@@ -1,8 +1,6 @@
 package com.fxui;
 
 import java.io.IOException;
-import java.util.Optional;
-
 import com.core.User;
 import com.fxui.util.GetUser;
 

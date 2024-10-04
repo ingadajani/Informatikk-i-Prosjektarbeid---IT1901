@@ -18,11 +18,13 @@ import javafx.util.Duration;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Optional;
 
 import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
+import com.core.User;
+import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
+import com.fxui.util.GetUser;
 
 public class NewWorkoutController {
 
@@ -37,6 +39,8 @@ public class NewWorkoutController {
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
+
+    private String workoutName;
 
     // FXML METHODS
 
@@ -140,6 +144,12 @@ public class NewWorkoutController {
     // METODER
 
     public void addExerciseToWorkoutSession(Exercise exercise) {
+        WorkoutSession session = DirectUserManagerAccess.getCurrentWorkoutSession();
+
+        session.addExerciseToWorkout(new WorkoutSessionExercise(exercise));
+
+        System.out.println("Successfully added an exercise to the workout");
+
         exerciseListView.getItems().add(exercise);
     }
 
