@@ -92,6 +92,7 @@ public class ExerciseSetsController {
 
     @FXML
     void handleReturnButton() {
+
         Stage stage = (Stage) warmupListView.getScene().getWindow();
         stage.close();
     }

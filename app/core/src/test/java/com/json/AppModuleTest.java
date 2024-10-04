@@ -68,7 +68,7 @@ public class AppModuleTest {
         
         try {
             assertEquals("{\"setNumber\":1,\"kilosLifted\":100,\"reps\":10}", mapper.writeValueAsString(workoutSet)); //Testing workoutSerializer
-            assertEquals("{\"setNumber\":1,\"kilosLifted\":90,\"reps\":8}", mapper.writeValueAsString(workoutSet2)); //Testing workoutSerializer
+            assertEquals("{\"setNumber\":2,\"kilosLifted\":90,\"reps\":8}", mapper.writeValueAsString(workoutSet2)); //Testing workoutSerializer
         } catch (JsonProcessingException e) {
             fail();
         }

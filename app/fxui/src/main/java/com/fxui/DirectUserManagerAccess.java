@@ -2,7 +2,6 @@ package com.fxui;
 
 import java.io.IOException;
 
-import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
 import com.json.AppPersistence;

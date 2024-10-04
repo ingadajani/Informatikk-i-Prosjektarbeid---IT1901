@@ -35,4 +35,12 @@ public class RepsAndKilosComponentController {
     public void setRepsLabel(String reps) {
         repsTextField.setText(reps);
     }
+
+    public TextField getKilosTextField() {
+        return kilosTextField;
+    }
+
+    public TextField getRepsTextField() {
+        return repsTextField;
+    }
 }

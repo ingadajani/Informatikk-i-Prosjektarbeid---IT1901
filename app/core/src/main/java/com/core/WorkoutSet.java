@@ -7,7 +7,7 @@ package com.core;
 
 public class WorkoutSet {
 
-    private int setNumber = 1;
+    private int setNumber = 0;
     private int kilosLifted;
     private int reps;
 
@@ -16,8 +16,7 @@ public class WorkoutSet {
         this.reps = reps;
     }
 
-    public WorkoutSet() {
-    }
+    public WorkoutSet() {}
 
     public void setSetNumber(int setNumber) {
         this.setNumber = setNumber;

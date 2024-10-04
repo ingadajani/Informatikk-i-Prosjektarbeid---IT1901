@@ -3,8 +3,6 @@ package com.fxui;
 import java.io.IOException;
 
 import com.core.Exercise;
-import com.core.WorkoutSessionExercise;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;

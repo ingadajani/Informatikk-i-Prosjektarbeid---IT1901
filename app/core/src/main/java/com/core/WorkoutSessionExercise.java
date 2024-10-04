@@ -29,6 +29,9 @@ public class WorkoutSessionExercise extends Exercise {
     public WorkoutSessionExercise() {}
 
     public void setWorkoutSets(List<WorkoutSet> workoutSets) {
+        for (WorkoutSet set : workoutSets) {
+            set.setSetNumber(workoutSets.size() + 1);
+        }
         this.workoutSets = workoutSets;
     }
 
@@ -37,6 +40,7 @@ public class WorkoutSessionExercise extends Exercise {
     }
 
     public void addWorkoutSet(WorkoutSet workoutSet) {
+        workoutSet.setSetNumber(workoutSets.size() + 1);
         workoutSets.add(workoutSet);
     }
 
@@ -49,6 +53,9 @@ public class WorkoutSessionExercise extends Exercise {
     }
 
     public void setWarmupSets(List<WorkoutSet> warmupSets) {
+        for (WorkoutSet set : warmupSets) {
+            set.setSetNumber(warmupSets.size() + 1);
+        }
         this.warmupSets = warmupSets;
     }
 
@@ -56,15 +63,16 @@ public class WorkoutSessionExercise extends Exercise {
         return warmupSets;
     }
 
-    public void addWarmupSet(WorkoutSet workoutSet) {
-        warmupSets.add(workoutSet);
+    public void addWarmupSet(WorkoutSet warmupSet) {
+        warmupSet.setSetNumber(warmupSets.size() + 1);
+        warmupSets.add(warmupSet);
     }
 
-    public void removeWarmuptSet(WorkoutSet workoutSet) {
-        if (!warmupSets.contains(workoutSet)) {
-            throw new NoSuchElementException("No such workoutSet");
+    public void removeWarmuptSet(WorkoutSet warmupSet) {
+        if (!warmupSets.contains(warmupSet)) {
+            throw new NoSuchElementException("No such warmupSet");
         }
 
-        warmupSets.remove(workoutSet);
+        warmupSets.remove(warmupSet);
     }
 }
