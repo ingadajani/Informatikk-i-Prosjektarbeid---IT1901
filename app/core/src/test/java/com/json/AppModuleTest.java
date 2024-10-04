@@ -190,7 +190,7 @@ public class AppModuleTest {
 
             assertNotNull(exerciseDatabase);
 
-            Exercise exerciseFromDatabase = exerciseDatabase.getFirst();
+            Exercise exerciseFromDatabase = exerciseDatabase.get(0);
 
             assertEquals("Benchpress", exerciseFromDatabase.getExerciseName());
 
