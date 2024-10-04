@@ -88,7 +88,7 @@ public class AppPersistenceTest {
 
         // Path to file should be "C:/yourUser/usermanager.json"
 
-        assertEquals(System.getProperty("user.home")+"/usermanager.json", filePath.toString());
+        assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 
     }
 

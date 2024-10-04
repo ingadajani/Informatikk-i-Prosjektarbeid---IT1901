@@ -74,7 +74,7 @@ public class NewUserController {
             "Invalid Password");
         }
 
-        if (!newUserTerms.isArmed()) {
+        if (!newUserTerms.isSelected()) {
             DisplayErrorMessage.showError("You must agree to our terms and services",
             "Terms and Services Error",
             "Unchecked box");

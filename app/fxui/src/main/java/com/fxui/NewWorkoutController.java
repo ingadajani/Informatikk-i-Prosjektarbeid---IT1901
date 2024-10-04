@@ -69,7 +69,7 @@ public class NewWorkoutController {
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
-            Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
+            WorkoutSessionExercise selectedExercise = new WorkoutSessionExercise(exerciseListView.getSelectionModel().getSelectedItem());
             if (selectedExercise != null) {
 
                 try {

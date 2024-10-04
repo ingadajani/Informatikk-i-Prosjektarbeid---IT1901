@@ -1,24 +1,18 @@
 package com.fxui;
 
 import java.io.IOException;
-<<<<<<< HEAD
-=======
-import java.util.Optional;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
-import javafx.util.Callback;
-import javafx.scene.control.ListView;
-import javafx.scene.control.ListCell;
-
 
 import com.core.Exercise;
->>>>>>> 096c6c7576711bd4f73d4933af71570f52b807ae
 import com.core.User;
 import com.fxui.util.GetUser;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.util.Callback;
 
 public class MainPageController {
 
