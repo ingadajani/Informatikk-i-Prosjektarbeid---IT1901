@@ -46,7 +46,12 @@ public class NewExerciseController {
     @FXML
     void handleSaveButton() {
         List<String> exerciseInfo = getExerciseInformation();
-        Exercise exercise = new Exercise(exerciseInfo.get(0), Enum.valueOf(Purpose.class, exerciseInfo.get(1)),Enum.valueOf(Mechanics.class, exerciseInfo.get(2)), Enum.valueOf(Force.class, exerciseInfo.get(3)));
+        Purpose purpose = Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase());
+        Mechanics mechanic = Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase());
+        Force force = Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase());
+
+
+        Exercise exercise = new Exercise(exerciseInfo.get(0), purpose, mechanic, force);
         User user = GetUser.getUser();
         user.addExercise(exercise);
         DirectUserManagerAccess.autoSaveUserManager();

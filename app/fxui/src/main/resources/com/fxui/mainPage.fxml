@@ -102,6 +102,7 @@
                         </VBox>
                         <HBox prefHeight="70.0" prefWidth="320.0">
                            <children>
+                              <Button fx:id="addNewExercise" mnemonicParsing="false" onAction="#handleAddNewExercise" prefHeight="38.0" prefWidth="90.0" text="Add" />
                               <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="194.0" text="Øvelser">
                                  <font>
                                     <Font name="System Bold" size="20.0" />
