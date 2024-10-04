@@ -15,6 +15,9 @@ public class WorkoutSessionExercise extends Exercise {
     @JsonSerialize(using = WorkoutSetSerializer.class)
     private List<WorkoutSet> workoutSets = new ArrayList<>();
 
+    @JsonSerialize(using = WorkoutSetSerializer.class)
+    private List<WorkoutSet> warmupSets = new ArrayList<>();
+
     public WorkoutSessionExercise(String exerciseName, Purpose purpose, Mechanics mechanics, Force force) {
         super(exerciseName, purpose, mechanics, force);
     }
@@ -43,5 +46,25 @@ public class WorkoutSessionExercise extends Exercise {
         }
 
         workoutSets.remove(workoutSet);
+    }
+
+    public void setWarmupSets(List<WorkoutSet> warmupSets) {
+        this.warmupSets = warmupSets;
+    }
+
+    public List<WorkoutSet> getWarmupSets() {
+        return warmupSets;
+    }
+
+    public void addWarmupSet(WorkoutSet workoutSet) {
+        warmupSets.add(workoutSet);
+    }
+
+    public void removeWarmuptSet(WorkoutSet workoutSet) {
+        if (!warmupSets.contains(workoutSet)) {
+            throw new NoSuchElementException("No such workoutSet");
+        }
+
+        warmupSets.remove(workoutSet);
     }
 }

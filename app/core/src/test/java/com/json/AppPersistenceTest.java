@@ -48,11 +48,13 @@ public class AppPersistenceTest {
         WorkoutSessionExercise exercise1 = new WorkoutSessionExercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
         exercise1.addWorkoutSet(workoutSet);
         exercise1.addWorkoutSet(workoutSet2);
+        exercise1.addWarmupSet(workoutSet2);
 
         WorkoutSession session2 = new WorkoutSession("Late Workout", Type.STRENGTH, Intensity.HIGH);
         WorkoutSet workoutSet3 = new WorkoutSet(100, 5);
         WorkoutSessionExercise exercise2 = new WorkoutSessionExercise("Incline Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
         exercise2.addWorkoutSet(workoutSet3);
+        exercise2.addWarmupSet(workoutSet3);
 
         session2.addExerciseToWorkout(exercise2);
         session1.addExerciseToWorkout(exercise1);

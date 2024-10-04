@@ -28,11 +28,19 @@ public class WorkoutSessionExerciseSerializer extends JsonSerializer<WorkoutSess
       jGen.writeObjectField("purpose", sessionExercise.getPurpose());
       jGen.writeObjectField("mechanics", sessionExercise.getMechanics());
       jGen.writeObjectField("force", sessionExercise.getForce());
+      
       jGen.writeArrayFieldStart("workoutSets");
       for (WorkoutSet set : sessionExercise.getWorkoutSets()) {
         jGen.writeObject(set);
       }
       jGen.writeEndArray();
+
+      jGen.writeArrayFieldStart("warmupSets");
+      for (WorkoutSet set : sessionExercise.getWarmupSets()) {
+        jGen.writeObject(set);
+      }
+      jGen.writeEndArray();
+
       jGen.writeEndObject();
     }
   }

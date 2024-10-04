@@ -2,6 +2,7 @@ package com.fxui;
 
 import java.io.IOException;
 import com.core.Exercise;
+import com.core.WorkoutSessionExercise;
 import com.fxui.util.GetUser;
 
 import javafx.collections.FXCollections;
@@ -40,7 +41,7 @@ public class ExerciseListController {
          exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(true);
+                return new ExerciseListCell<Exercise>(true);
             }
         });
 
@@ -54,7 +55,8 @@ public class ExerciseListController {
         exerciseListView.setOnMouseClicked(event -> {
             Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
-                newWorkoutController.addExerciseToWorkoutSession(selectedExercise);
+                WorkoutSessionExercise exercise = new WorkoutSessionExercise(selectedExercise);
+                newWorkoutController.addExerciseToWorkoutSession(exercise);
                 closeWindow();
             }
         });
@@ -100,7 +102,6 @@ public class ExerciseListController {
     // Method for loading all exercises:
 
     private ObservableList<Exercise> getExerciseDatabase() {
-
         return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
 }

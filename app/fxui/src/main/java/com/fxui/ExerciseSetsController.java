@@ -2,6 +2,9 @@ package com.fxui;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.beans.binding.Bindings;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -12,8 +15,6 @@ import javafx.util.Duration;
 
 import java.time.LocalTime;
 import java.time.format.*;
-import java.util.List;
-
 import com.core.WorkoutSet;
 
 public class ExerciseSetsController {
@@ -33,8 +34,6 @@ public class ExerciseSetsController {
 
     private NewWorkoutController newWorkoutController;
 
-    private List<WorkoutSet> workoutSets;
-
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private LocalTime currentTime = LocalTime.of(0, 0, 0);
@@ -42,6 +41,9 @@ public class ExerciseSetsController {
     // DENNE initialiserer ListView elementene med selvdefinerte celler.
 
     public void initialize() {
+
+        warmupListView.prefHeightProperty().bind(Bindings.size(warmupListView.getItems()).multiply(60));
+        worksetListView.prefHeightProperty().bind(Bindings.size(worksetListView.getItems()).multiply(60));
 
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -54,8 +56,6 @@ public class ExerciseSetsController {
 
         // SLUTT PÅ GENERERT KODEBLOKK
 
-        warmupListView.getItems().add(new WorkoutSet(20, 10));
-
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
         worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
@@ -67,12 +67,28 @@ public class ExerciseSetsController {
 
         // SLUTT PÅ GENERERT KODEBLOKK
 
-        worksetListView.getItems().add(new WorkoutSet( 0, 0));
-
         startClock();
     }
 
-    
+    public void completeInitialization() {
+        if (newWorkoutController != null) {
+            worksetListView.setItems(getExerciseWorkoutSets());
+            warmupListView.setItems(getExerciseWarmupSets());
+        }
+    }
+
+    @FXML
+    void handleAddWarmupSet() {
+        newWorkoutController.getSelectedExercise().addWarmupSet(new WorkoutSet());
+        warmupListView.setItems(getExerciseWarmupSets());
+    }
+
+    @FXML
+    void handleAddWorkoutSet() {
+        newWorkoutController.getSelectedExercise().addWorkoutSet(new WorkoutSet());
+        worksetListView.setItems(getExerciseWorkoutSets());
+    }
+
 
     @FXML
     void handleReturnButton() {
@@ -92,7 +108,16 @@ public class ExerciseSetsController {
        timeline.setCycleCount(Timeline.INDEFINITE);
        timeline.play();
    }
+
     public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
         this.newWorkoutController = newWorkoutController;
+    }
+
+    private ObservableList<WorkoutSet> getExerciseWorkoutSets() {
+        return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
+    }
+
+    private ObservableList<WorkoutSet> getExerciseWarmupSets() {
+        return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
     }
 }

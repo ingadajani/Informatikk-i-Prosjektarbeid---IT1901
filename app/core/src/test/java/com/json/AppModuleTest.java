@@ -97,7 +97,7 @@ public class AppModuleTest {
          */
 
         try {
-            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[]}]}", mapper.writeValueAsString(session1));
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],\"warmupSets\":[]}]}", mapper.writeValueAsString(session1));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -130,7 +130,8 @@ public class AppModuleTest {
             + "            \"setNumber\": 2,"
             + "            \"kilosLifted\": 80,"
             + "            \"reps\": 8"
-            + "        }]"
+            + "        }],"
+            + "        \"warmupSets\":[]"
             + "    }]"
             + "}],"
             + "\"exerciseDatabase\": [{"
@@ -226,7 +227,8 @@ public class AppModuleTest {
             + "                \"setNumber\": 2,"
             + "                \"kilosLifted\": 120,"
             + "                \"reps\": 8"
-            + "            }]"
+            + "            }],"
+            + "        \"warmupSets\":[]"
             + "        }]"
             + "    },"
             + "    {"

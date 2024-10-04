@@ -18,20 +18,15 @@ import javafx.util.Duration;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Optional;
-
-import com.core.Exercise;
-import com.core.User;
 import com.core.WorkoutSession;
 import com.core.WorkoutSessionExercise;
-import com.fxui.util.GetUser;
 
 public class NewWorkoutController {
 
     // FXML FIELDS
 
     @FXML
-    private ListView<Exercise> exerciseListView;
+    private ListView<WorkoutSessionExercise> exerciseListView;
 
     @FXML
     private Label clockLabel;
@@ -40,7 +35,7 @@ public class NewWorkoutController {
 
     private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
 
-    private String workoutName;
+    private WorkoutSessionExercise selectedExercise;
 
     // FXML METHODS
 
@@ -55,10 +50,10 @@ public class NewWorkoutController {
 
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
+        exerciseListView.setCellFactory(new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
             @Override
-            public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(false);
+            public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
+                return new ExerciseListCell<WorkoutSessionExercise>(false);
             }
         });
 
@@ -69,7 +64,7 @@ public class NewWorkoutController {
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
-            WorkoutSessionExercise selectedExercise = new WorkoutSessionExercise(exerciseListView.getSelectionModel().getSelectedItem());
+            selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
 
                 try {
@@ -78,6 +73,7 @@ public class NewWorkoutController {
 
                     ExerciseSetsController exerciseSetsController = loader.getController();
                     exerciseSetsController.setNewWorkoutController(this);
+                    exerciseSetsController.completeInitialization();
 
                     Stage stage = new Stage();
                     stage.setScene(new Scene(root));
@@ -143,14 +139,18 @@ public class NewWorkoutController {
 
     // METODER
 
-    public void addExerciseToWorkoutSession(Exercise exercise) {
+    public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
         WorkoutSession session = DirectUserManagerAccess.getCurrentWorkoutSession();
 
-        session.addExerciseToWorkout(new WorkoutSessionExercise(exercise));
+        session.addExerciseToWorkout(exercise);
 
         System.out.println("Successfully added an exercise to the workout");
 
         exerciseListView.getItems().add(exercise);
+    }
+
+    public WorkoutSessionExercise getSelectedExercise() {
+        return selectedExercise;
     }
 
     // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
