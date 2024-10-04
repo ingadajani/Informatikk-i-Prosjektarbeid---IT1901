@@ -32,6 +32,8 @@ public class ExerciseListCell extends ListCell<Exercise> {
             controller.getRemoveButton().setOnAction(e -> {
                 getListView().getItems().remove(getItem());
             });
+
+            root.prefWidthProperty().bind(getListView().widthProperty().subtract(2));
             
         } catch (IOException e) {
             e.printStackTrace();
