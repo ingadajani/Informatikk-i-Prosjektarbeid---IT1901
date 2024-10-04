@@ -16,6 +16,9 @@ public class ExerciseComponentController {
     @FXML
     private Button removeButton;
 
+    @FXML
+    private Button infoButton;
+
     // TODO: implementere metoden
 
     @FXML
@@ -39,6 +42,7 @@ public class ExerciseComponentController {
 
     public void exerciseListVersion() {
         removeButton.setVisible(false);
+        infoButton.setTranslateX(infoButton.getTranslateX() + 50);
     }
 
 }

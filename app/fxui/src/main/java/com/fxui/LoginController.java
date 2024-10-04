@@ -46,6 +46,7 @@ public class LoginController {
              "Field Validation Error",
             "Invalid username or Password");
         } else {
+            DirectUserManagerAccess.setUsername(username);
             LoadPage.loadPage("mainPage");
         }
     }

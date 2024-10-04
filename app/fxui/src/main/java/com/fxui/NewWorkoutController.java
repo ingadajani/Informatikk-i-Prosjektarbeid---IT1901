@@ -62,9 +62,6 @@ public class NewWorkoutController {
 
         startClock();
 
-        exerciseListView.getItems().add(new Exercise("Push-ups", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-        exerciseListView.getItems().add(new Exercise("Jogging", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
@@ -98,6 +95,7 @@ public class NewWorkoutController {
 
     @FXML
     private void handleAddExercise() throws IOException {
+        
         FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseList.fxml"));
         Parent root = loader.load();
 
