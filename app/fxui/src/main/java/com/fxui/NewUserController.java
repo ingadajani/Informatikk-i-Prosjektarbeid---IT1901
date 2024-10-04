@@ -35,8 +35,6 @@ public class NewUserController {
     @FXML
     private Label errorLabel;
 
-    private UserManager userManager;
-
     @FXML
     void initialize() {
 
@@ -74,8 +72,7 @@ public class NewUserController {
             "Password Validation Error", 
             "Invalid Password");
         }
-
-        int userId = userManager.getUsers().size() + 1;
+        
         String eMail = eMailField.getText();
         String userName = userNameField.getText();
         String fullName = fullNameField.getText();
@@ -87,13 +84,9 @@ public class NewUserController {
             "Empty Fields");
         } else {
 
-            User user = new User(userName, password, fullName, eMail);
+            DirectUserManagerAccess.getUserManager().createNewUser(userName, password, fullName, eMail);
 
-            try {
-                userManager.addUser(user);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            DirectUserManagerAccess.autoSaveUserManager();
 
             System.out.println("User successfully created");
 

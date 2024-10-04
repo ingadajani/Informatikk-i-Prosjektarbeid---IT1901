@@ -7,39 +7,32 @@ package com.core;
 
 import java.util.*;
 
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.json.internal.ExerciseListSerializer;
-import com.json.internal.WorkoutListSerializer;
+import com.core.comparators.ExerciseComparator;
+import com.core.comparators.WorkoutSessionComparator;
 
 public class User {
-    private int userID;
     private String username;
     private String password;
     private String eMail;
     private String fullName;
 
-    @JsonSerialize(using = WorkoutListSerializer.class)
-    private WorkoutList workoutList = new WorkoutList(userID);
+    private List<WorkoutSession> workoutList = new ArrayList<>();
 
-    @JsonSerialize(using = ExerciseListSerializer.class)
-    private ExerciseList exerciseDatabase = new ExerciseList(userID);
+    private List<Exercise> exerciseDatabase = new ArrayList<>();
 
-    public User(String username, String password, String fullName, String eMail) {
+    public User(String username, String password, String fullName, String eMail, List<Exercise> exerciseDatabase) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
         this.fullName = fullName;
+        this.exerciseDatabase = exerciseDatabase;
     }
 
     public User() {
     }
 
-    public void setExercises(ExerciseList exerciseDatabase) {
+    public void setExercises(List<Exercise> exerciseDatabase) {
         this.exerciseDatabase = exerciseDatabase;
-    }
-
-    public void setUserID(int userID) {
-        this.userID = userID;
     }
 
     public void setUsername(String username) {
@@ -63,72 +56,61 @@ public class User {
     }
 
     /**
-     * void addExercise is a method that adds Exercise objects to
-     * a list.
+     * Method that adds exercises to a users exercise database.
      * 
      * @param exercise is an exercise object
+     * @throws IllegalArgumentException if the exercise already exists in the database
      * 
      */
 
     public void addExercise(Exercise exercise) throws IllegalArgumentException {
+        ExerciseComparator comparator = new ExerciseComparator();
 
-        if (exerciseDatabase.contains(exercise)) {
-            throw new IllegalArgumentException("This exercise already exists in the User database");
+        for (Exercise existingExercise : exerciseDatabase) {
+            if (comparator.compare(existingExercise, exercise) == 0) {
+                throw new IllegalArgumentException("Exercise already exists in the database");
+            }
         }
 
-        exerciseDatabase.addExercise(exercise);
+        exerciseDatabase.add(exercise);
     }
 
     /**
-     * 
-     * @param user_id
-     * @return
-     */
-
-    public int generateUserId(int user_id) {
-        return this.userID = user_id; // Øker userId med 1 for hver bruker
-    }
-
-    /**
+     * Method that adds Workout Sessions to the users database
      * 
      * @param wsession
+     * @throws IllegalArgumentException if an existing workout session has the same name
      */
 
-    public void addSession(WorkoutSession wsession) {
-        workoutList.addWorkout(wsession);
+    public void addSession(WorkoutSession wsession) throws IllegalArgumentException {
+        WorkoutSessionComparator comparator = new WorkoutSessionComparator();
+
+        for (WorkoutSession session : workoutList) {
+            if (comparator.compare(session, wsession) == 0) {
+                throw new IllegalArgumentException("Workout Sessions can not have the same name");
+            }
+        }
+
+        workoutList.add(wsession);
+    }
+
+    public void setWorkoutList(List<WorkoutSession> workoutList) {
+        this.workoutList = workoutList;
     }
 
     /**
+     * Removes a workoutsession from the user's workout list
      * 
      * @param wsession
      */
 
     public void removeWorkout(WorkoutSession wsession) {
-        workoutList.removeWorkout(wsession);
+        workoutList.remove(wsession);
     }
-
-    /**
-     * 
-     * @return
-     */
 
     public List<WorkoutSession> getSessions() {
-        return workoutList.getSessions();
+        return new ArrayList<>(workoutList);
     }
-
-    /**
-     * 
-     * @return int userID
-     */
-
-    public int getUserId() {
-        return userID;
-    }
-
-    /**
-     * 
-     * @return String username
-     */
 
     public String getUsername() {
         return this.username;
@@ -146,7 +128,12 @@ public class User {
         return fullName;
     }
 
-    public ExerciseList getExercises() {
-        return exerciseDatabase;
+    public List<Exercise> getExerciseDatabase() {
+        return new ArrayList<>(exerciseDatabase);
+    }
+
+    @Override
+    public String toString() {
+        return username;
     }
 }

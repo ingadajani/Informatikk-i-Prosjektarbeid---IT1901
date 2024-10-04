@@ -1,19 +1,12 @@
 package com.json.internal;
 
-import java.io.IOException;
 import com.core.Exercise;
-import com.core.ExerciseList;
 import com.core.User;
 import com.core.UserManager;
-import com.core.WorkoutList;
 import com.core.WorkoutSession;
 import com.core.WorkoutSessionExercise;
 import com.core.WorkoutSet;
-import com.core.enums.Intensity;
-import com.core.enums.Type;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.util.VersionUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.module.SimpleModule;
 
 public class AppModule extends SimpleModule {
@@ -25,19 +18,21 @@ public class AppModule extends SimpleModule {
         super(NAME, VERSION_UTIL.version());
 
         addSerializer(UserManager.class, new UserManagerSerializer());
+        addDeserializer(UserManager.class, new UserManagerDeserializer());
 
         addSerializer(User.class, new UserSerializer());
+        addDeserializer(User.class, new UserDeserializer());
 
         addSerializer(Exercise.class, new ExerciseSerializer());
-
-        addSerializer(ExerciseList.class, new ExerciseListSerializer());
+        addDeserializer(Exercise.class, new ExerciseDeserializer());
 
         addSerializer(WorkoutSession.class, new WorkoutSessionSerializer());
-
-        addSerializer(WorkoutList.class, new WorkoutListSerializer());
+        addDeserializer(WorkoutSession.class, new WorkoutSessionDeserializer());
 
         addSerializer(WorkoutSet.class, new WorkoutSetSerializer());
+        addDeserializer(WorkoutSet.class, new WorkoutSetDeserializer());
 
         addSerializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseSerializer());
+        addDeserializer(WorkoutSessionExercise.class, new WorkoutSessionExerciseDeserializer());
     }
 }

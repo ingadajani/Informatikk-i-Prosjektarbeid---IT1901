@@ -2,6 +2,7 @@ package com.json.internal;
 
 import java.io.IOException;
 
+import com.core.Exercise;
 import com.core.User;
 import com.core.WorkoutSession;
 import com.fasterxml.jackson.core.JsonGenerator;
@@ -49,7 +50,11 @@ public class UserSerializer extends JsonSerializer<User> {
     }
     jGen.writeEndArray();
 
-    jGen.writeObjectField("exerciseDatabase", user.getExercises());
+    jGen.writeArrayFieldStart("exerciseDatabase");
+      for (Exercise exercise : user.getExerciseDatabase()) {
+        jGen.writeObject(exercise);
+      }
+      jGen.writeEndArray();
 
     jGen.writeEndObject();
   }
