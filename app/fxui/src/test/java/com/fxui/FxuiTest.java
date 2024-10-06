@@ -1,8 +1,11 @@
 package com.fxui;
 
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
+
+import java.nio.file.Path;
+import java.util.Optional;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,8 +17,11 @@ import org.testfx.api.FxRobot;
 import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
+import org.testfx.service.query.EmptyNodeQueryException;
 
 import com.core.UserManager;
+import com.fxui.util.GetUser;
+import com.json.AppPersistence;
 
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.PasswordField;
@@ -29,6 +35,14 @@ public class FxuiTest {
     
     @Start
     private void start(Stage stage) throws Exception {
+        UserManager mockUserManager = mock(UserManager.class);
+        when(mockUserManager.validateUser("Test", "Test123!")).thenReturn(true);
+        DirectUserManagerAccess.getInstance(mockUserManager);
+        
+        AppPersistence mockAppPersistence = mock(AppPersistence.class);
+        Path testFilePath = Path.of("C:\\Users\\chris\\OneDrive\\Skrivebord\\ITPGruppe\\gr2425\\app\\fxui\\src\\test\\java\\resources\\com\\fxui\\test.json");
+        when(mockAppPersistence.getFilePath()).thenReturn(testFilePath);
+
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
         mainApp.start(stage);
     }
@@ -90,9 +104,21 @@ public class FxuiTest {
 
         Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
 
+        try {
+            DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+            Assertions.assertThat(dialogPane).isNull();
+        } catch (EmptyNodeQueryException e) {
+            System.out.println("DialogPane not found, as expected.");
+        }
+    }
+
+    @Test
+    void testEmptyFields(FxRobot robot) {
+        robot.clickOn("#loginButton");
+
         DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
 
-        // Assertions.assertThat(dialogPane).isNull();
+        Assertions.assertThat(dialogPane).isNotNull();
     }
 
 

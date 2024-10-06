@@ -34,15 +34,15 @@ public class LoginController {
             DisplayErrorMessage.showError("Enter your username and password",
             "Field Validation Error",
             "Empty Fields");
-        }
-        
-        if (!DirectUserManagerAccess.getUserManager().validateUser(username, password)) {
-            DisplayErrorMessage.showError("Enter your username and password",
-             "Field Validation Error",
-            "Invalid username or Password");
         } else {
-            DirectUserManagerAccess.setUsername(username);
-            LoadPage.loadPage("mainPage");
+            if (!DirectUserManagerAccess.getUserManager().validateUser(username, password)) {
+                DisplayErrorMessage.showError("Enter your username and password",
+                "Field Validation Error",
+                "Invalid username or Password");
+            } else {
+                DirectUserManagerAccess.setUsername(username);
+                LoadPage.loadPage("mainPage");
+            }
         }
     }
 
