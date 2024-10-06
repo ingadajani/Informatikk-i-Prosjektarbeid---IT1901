@@ -25,11 +25,8 @@ public class MainPageController {
     @FXML
     private ListView<Exercise> exerciseDatabaseListView;
 
-    private User user;
-
     @FXML
     void initialize() {
-        this.user = GetUser.getUser();
         
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -61,22 +58,36 @@ public class MainPageController {
 
     }
 
+    /**
+     * Button that allows the user to create a new workout.
+     */
+
     @FXML
     void handleNewWorkoutButton() {
         try {
-
             RepsAndRecordsUI.setRoot("newWorkoutData");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Button that opens a new instance where the user
+     * has the option of repeating a previously saved exercise.
+     */
+
     @FXML
     void handleRepeatWorkoutButton() {
 
     }
-    private ObservableList<Exercise> getExerciseDatabase() {
 
+    /**
+     * Method that converts a List<Exercise> to ObservableList<Exercise> so JavaFX
+     * understands how to add and remove from the exercise ListView.
+     * 
+     * @return ObservableList<Exercise>
+     */
+    private ObservableList<Exercise> getExerciseDatabase() {
         return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
 }

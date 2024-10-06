@@ -63,6 +63,8 @@ public class AppModuleTest {
         exercise.addWorkoutSet(workoutSet2);
         
         user1.addSession(session1);
+
+        userManager.addUser(user1);
         
         //Testing to see if saved data is correct:
         
