@@ -1,12 +1,16 @@
 package com.fxui;
 
 import java.io.IOException;
+import java.util.List;
 
 import com.core.Exercise;
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
+import com.fxui.util.GetUser;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -49,11 +53,7 @@ public class ExerciseListController {
 
         // Må lage en metode for å laste inn alle øvelser i databasen
 
-        // exerciseListView.setItems(ExerciseRepository.getAllExercises());
-
-
-        exerciseListView.getItems().add(new Exercise("Navn", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-        exerciseListView.getItems().add(new Exercise("Squat", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
+        exerciseListView.setItems(getExerciseDatabase());
 
         // Denne legger celle-elementet til i workout listen.
         exerciseListView.setOnMouseClicked(event -> {
@@ -100,5 +100,12 @@ public class ExerciseListController {
     private void closeWindow() {
         Stage stage = (Stage) exerciseListView.getScene().getWindow();
         stage.close();
+    }
+
+    // Method for loading all exercises:
+
+    private ObservableList<Exercise> getExerciseDatabase() {
+
+        return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
 }

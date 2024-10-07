@@ -23,7 +23,7 @@
                   <Insets left="5.0" />
                </HBox.margin>
             </Hyperlink>
-            <Label alignment="BOTTOM_LEFT" prefHeight="70.0" prefWidth="226.0" text="Ny Treningsøkt">
+            <Label alignment="BOTTOM_LEFT" prefHeight="70.0" prefWidth="226.0" text="New Workout">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
@@ -31,7 +31,7 @@
          </children>
       </HBox>
       <Line endX="320.0" />
-      <Label alignment="CENTER" prefWidth="320.0" text="Navn på økten">
+      <Label alignment="CENTER" prefWidth="320.0" text="Name this session">
          <VBox.margin>
             <Insets bottom="5.0" top="20.0" />
          </VBox.margin>
@@ -39,12 +39,12 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <TextField fx:id="newWorkoutName" prefHeight="50.0" promptText="Skriv her">
+      <TextField fx:id="newWorkoutName" prefHeight="50.0" promptText="Write here">
          <VBox.margin>
             <Insets left="20.0" right="20.0" />
          </VBox.margin>
       </TextField>
-      <Label alignment="CENTER" prefWidth="320.0" text="Type trening">
+      <Label alignment="CENTER" prefWidth="320.0" text="Type of exercise">
          <VBox.margin>
             <Insets bottom="5.0" top="20.0" />
          </VBox.margin>
@@ -52,7 +52,7 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" prefWidth="320.0" text="Hva slags trening skal du gjennomføre i dag?">
+      <Label alignment="CENTER" prefWidth="320.0" text="What kind of workout will you do today?">
          <font>
             <Font name="System Bold" size="10.0" />
          </font>
@@ -73,7 +73,7 @@
                   <ToggleGroup fx:id="group1" />
                </toggleGroup>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="STYRKE" toggleGroup="$group1">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="STRENGTH" toggleGroup="$group1">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
@@ -89,7 +89,7 @@
             <Insets top="10.0" />
          </VBox.margin>
       </HBox>
-      <Label alignment="CENTER" prefWidth="320.0" text="Intensivitet">
+      <Label alignment="CENTER" prefWidth="320.0" text="Intensity">
          <VBox.margin>
             <Insets bottom="5.0" top="20.0" />
          </VBox.margin>
@@ -97,14 +97,14 @@
             <Font name="System Bold" size="20.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" prefWidth="320.0" text="Hvor intensiv skal økten være?">
+      <Label alignment="CENTER" prefWidth="320.0" text="How intense will this workout be?">
          <font>
             <Font name="System Bold" size="10.0" />
          </font>
       </Label>
       <HBox alignment="CENTER" prefHeight="70.0" prefWidth="200.0">
          <children>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="LAV">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="LOW">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
@@ -118,7 +118,7 @@
                   <Insets right="10.0" />
                </HBox.margin>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="MIDDELS" toggleGroup="$group2">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="MEDIUM" toggleGroup="$group2">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
@@ -129,7 +129,7 @@
                   <Insets left="10.0" right="10.0" />
                </HBox.margin>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="HØY" toggleGroup="$group2">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="HIGH" toggleGroup="$group2">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
@@ -145,7 +145,7 @@
             <Insets top="10.0" />
          </VBox.margin>
       </HBox>
-      <Button mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="320.0" style="-fx-background-color: #E0CC17;" text="FERDIG">
+      <Button mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="320.0" style="-fx-background-color: #E0CC17;" text="DONE">
          <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </VBox.margin>
