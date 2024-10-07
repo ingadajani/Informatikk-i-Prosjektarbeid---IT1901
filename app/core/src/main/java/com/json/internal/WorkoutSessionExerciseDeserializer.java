@@ -74,10 +74,10 @@ public class WorkoutSessionExerciseDeserializer extends JsonDeserializer<Workout
                     }
                 }
             }
-            
+
             return workoutSessionExercise;
         }
         return null;
     }
-    
+
 }
