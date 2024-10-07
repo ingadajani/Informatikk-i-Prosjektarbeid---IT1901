@@ -40,7 +40,7 @@ public class FxuiTest {
         DirectUserManagerAccess.getInstance(mockUserManager);
         
         AppPersistence mockAppPersistence = mock(AppPersistence.class);
-        Path testFilePath = Path.of("C:\\Users\\chris\\OneDrive\\Skrivebord\\ITPGruppe\\gr2425\\app\\fxui\\src\\test\\java\\resources\\com\\fxui\\test.json");
+        Path testFilePath = Path.of("app\\fxui\\src\\test\\java\\resources\\com\\fxui\\test.json");
         when(mockAppPersistence.getFilePath()).thenReturn(testFilePath);
 
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
