@@ -20,11 +20,17 @@ public class RepsAndRecordsUI extends Application {
     
     private AppPersistence appPersistence;
 
+    public RepsAndRecordsUI(AppPersistence testPersistence) {
+        this.appPersistence = testPersistence;
+    }
+
     @Override
     public void start(Stage stage) throws IOException {
 
-        this.appPersistence = new AppPersistence();
-        appPersistence.setSaveFile("users.json");
+        if (appPersistence == null) {
+            this.appPersistence = new AppPersistence();
+            appPersistence.setSaveFile("users.json");
+        }
         DirectUserManagerAccess directUserManagerAccess = DirectUserManagerAccess.getInstance(getInitialUserManager());
         directUserManagerAccess.setAppPersistence(appPersistence);
 
@@ -60,6 +66,7 @@ public class RepsAndRecordsUI extends Application {
                 userManager = appPersistence.loadUserManager();
             } catch (IOException | IllegalStateException e) {
                 System.out.println("Couldn't load userManager from local file");
+                e.printStackTrace();
             }
         }
 

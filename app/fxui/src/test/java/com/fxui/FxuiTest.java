@@ -1,18 +1,13 @@
 package com.fxui;
 
 
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.*;
+import java.net.URL;
+import java.nio.file.Paths;
 
-import java.nio.file.Path;
-import java.util.Optional;
-
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.MockedStatic;
-import org.mockito.Mockito;
 import org.testfx.api.FxRobot;
 import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
@@ -20,7 +15,6 @@ import org.testfx.framework.junit5.Start;
 import org.testfx.service.query.EmptyNodeQueryException;
 
 import com.core.UserManager;
-import com.fxui.util.GetUser;
 import com.json.AppPersistence;
 
 import javafx.scene.control.DialogPane;
@@ -31,32 +25,27 @@ import javafx.stage.Stage;
 @ExtendWith(ApplicationExtension.class)
 public class FxuiTest {
 
-    private MockedStatic<DirectUserManagerAccess> mockDirectUserManagerAccess;
-    
+    private static AppPersistence testPersistence;
+    private static UserManager userManager;
+
+    @BeforeAll
+    public static void setUpClass() throws Exception {
+        testPersistence = new AppPersistence();
+        ClassLoader loader = FxuiTest.class.getClassLoader();
+        URL resource = loader.getResource("com/fxui/test.json");
+        testPersistence.setTestFile(Paths.get(resource.toURI()));
+
+        userManager = testPersistence.loadUserManager();  // Data is loaded once here
+}
+
     @Start
     private void start(Stage stage) throws Exception {
-        UserManager mockUserManager = mock(UserManager.class);
-        when(mockUserManager.validateUser("Test", "Test123!")).thenReturn(true);
-        DirectUserManagerAccess.getInstance(mockUserManager);
         
-        AppPersistence mockAppPersistence = mock(AppPersistence.class);
-        Path testFilePath = Path.of("app\\fxui\\src\\test\\java\\resources\\com\\fxui\\test.json");
-        when(mockAppPersistence.getFilePath()).thenReturn(testFilePath);
+        DirectUserManagerAccess access = DirectUserManagerAccess.getInstance(userManager);
+        access.setAppPersistence(testPersistence);
 
-        RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
+        RepsAndRecordsUI mainApp = new RepsAndRecordsUI(testPersistence);
         mainApp.start(stage);
-    }
-
-    @BeforeEach
-    public void setUp() {
-        
-        mockDirectUserManagerAccess = Mockito.mockStatic(DirectUserManagerAccess.class);
-
-        UserManager mockUserManager = mock(UserManager.class);
-        when(mockUserManager.validateUser("Test", "Test123!")).thenReturn(true);
-
-        mockDirectUserManagerAccess.when(DirectUserManagerAccess::getUserManager).thenReturn(mockUserManager);
-
     }
     
     @Test
@@ -101,6 +90,7 @@ public class FxuiTest {
 
         boolean isValid = DirectUserManagerAccess.getUserManager().validateUser("Test", "Test123!");
         System.out.println("ValidateUser result: " + isValid);
+        System.out.println(DirectUserManagerAccess.getUserManager());
 
         Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
 
@@ -130,11 +120,6 @@ public class FxuiTest {
         // New scroll-pane form should open
 
         Assertions.assertThat(robot.lookup("#newUser")).isNotNull();
-    }
-
-    @AfterEach
-    public void tearDown() {
-        mockDirectUserManagerAccess.close();
     }
     
 }

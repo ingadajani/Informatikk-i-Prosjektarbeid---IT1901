@@ -31,7 +31,10 @@ public class DirectUserManagerAccess {
     }
 
     public void setAppPersistence(AppPersistence appPersistence) {
-        DirectUserManagerAccess.appPersistence = appPersistence;
+        if (appPersistence == null) {
+            DirectUserManagerAccess.appPersistence = appPersistence;
+            System.out.println("no persistence set yet");
+        }
     }
 
     public static AppPersistence getPersistence() {
