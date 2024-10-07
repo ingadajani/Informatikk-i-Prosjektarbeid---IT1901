@@ -46,7 +46,12 @@ public class AppModuleTest {
 
         // Creating a user exercise database
         List<Exercise> exerciseDatabase = new ArrayList<>();
-        Exercise exercise1 = new Exercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+        Exercise exercise1 = new Exercise(
+            "Benchpress", 
+            Purpose.CHEST, 
+            Mechanics.COMPOUND, 
+            Force.PUSH
+        );
         exerciseDatabase.add(exercise1);
 
         // adding database to user
@@ -55,10 +60,19 @@ public class AppModuleTest {
 
         // Adding a workoutsession for user
 
-        WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
+        WorkoutSession session1 = new WorkoutSession(
+            "Early Morning Workout", 
+            Type.STRENGTH, 
+            Intensity.HIGH
+        );
         WorkoutSet workoutSet = new WorkoutSet(100, 10);
         WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
-        WorkoutSessionExercise exercise = new WorkoutSessionExercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+        WorkoutSessionExercise exercise = new WorkoutSessionExercise(
+            "Benchpress", 
+            Purpose.CHEST, 
+            Mechanics.COMPOUND, 
+            Force.PUSH
+        );
         exercise.addWorkoutSet(workoutSet);
         exercise.addWorkoutSet(workoutSet2);
         
@@ -103,6 +117,18 @@ public class AppModuleTest {
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
+        // Eksempel på ny metode med bedre formattering
+        /*try {
+            assertEquals(
+                "{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\","
+                + "\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\","
+                + "\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],"
+                + "\"warmupSets\":[]}]}", 
+                mapper.writeValueAsString(session1)
+            );
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        }*/
 
 
     }
