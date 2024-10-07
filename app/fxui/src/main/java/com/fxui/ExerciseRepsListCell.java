@@ -43,6 +43,23 @@ public class ExerciseRepsListCell extends ListCell<WorkoutSet> {
         } else {
             controller.setKilosLabel(String.valueOf(workoutSet.getKilos()));
             controller.setRepsLabel(String.valueOf(workoutSet.getReps()));
+
+            controller.getKilosTextField().textProperty().addListener((observable, oldValue, newValue) -> {
+                try {
+                    workoutSet.setKilosLifted(Integer.parseInt(newValue));
+                } catch (NumberFormatException e) {
+                    workoutSet.setKilosLifted(0);
+                }
+            });
+
+            controller.getRepsTextField().textProperty().addListener((observable, oldValue, newValue) -> {
+                try {
+                    workoutSet.setReps(Integer.parseInt(newValue));
+                } catch (NumberFormatException e) {
+                    workoutSet.setReps(0);
+                }
+            });
+
             setGraphic(root);
         }
     }

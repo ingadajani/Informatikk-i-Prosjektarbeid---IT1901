@@ -1,0 +1,10 @@
+{
+    "userList": [{
+        "username": "Test",
+        "password": "Test123!",
+        "eMail": "Test@Test.com",
+        "fullName": "Test Testing",
+        "workoutList": [],
+        "exerciseDatabase": []
+    }]
+}

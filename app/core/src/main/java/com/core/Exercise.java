@@ -1,6 +1,8 @@
 package com.core;
 
-import com.core.enums.*;
+import com.core.enums.Force;
+import com.core.enums.Mechanics;
+import com.core.enums.Purpose;
 
 /**
  * Exercise
@@ -9,13 +11,18 @@ import com.core.enums.*;
 
 public class Exercise {
 
-    private String name;
+    private String exerciseName;
     private Purpose purpose;
     private Mechanics mechanics;
     private Force force;
 
-    public Exercise(String name, Purpose purpose, Mechanics mechanics, Force force) {
-        this.name = name;
+    public Exercise(
+        String exerciseName, 
+        Purpose purpose, 
+        Mechanics mechanics, 
+        Force force
+    ) {
+        this.exerciseName = exerciseName;
         this.purpose = purpose;
         this.mechanics = mechanics;
         this.force = force;
@@ -24,8 +31,8 @@ public class Exercise {
     public Exercise() {
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setExerciseName(String exerciseName) {
+        this.exerciseName = exerciseName;
     }
 
     public void setPurpose(Purpose purpose) {
@@ -40,8 +47,8 @@ public class Exercise {
         this.force = force;
     }
 
-    public String getName() {
-        return name;
+    public String getExerciseName() {
+        return exerciseName;
     }
 
     public String getMuscle() {

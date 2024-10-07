@@ -34,7 +34,7 @@
             </Label>
          </children>
       </VBox>
-      <Button mnemonicParsing="false" onAction="#handleInfoButtonClick" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 100; -fx-border-style: solid; -fx-border-radius: 20; -fx-background-color: None; -fx-border-color: #173CFF;" text="i" textFill="#173cff">
+      <Button fx:id="infoButton" mnemonicParsing="false" onAction="#handleInfoButtonClick" prefHeight="35.0" prefWidth="35.0" style="-fx-background-radius: 100; -fx-border-style: solid; -fx-border-radius: 20; -fx-background-color: None; -fx-border-color: #173CFF;" text="i" textFill="#173cff">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>

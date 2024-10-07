@@ -4,6 +4,12 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.core.User;
+import com.core.WorkoutSession;
+import com.core.enums.Intensity;
+import com.core.enums.Type;
+import com.fxui.util.GetUser;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
@@ -21,6 +27,13 @@ public class NewWorkoutDataController {
     @FXML
     private TextField newWorkoutName;
 
+    private User user;
+
+    @FXML
+    void initialize() {
+        this.user = GetUser.getUser();
+    }
+
     /*
      * TODO
      * 
@@ -31,7 +44,14 @@ public class NewWorkoutDataController {
     @FXML
     void handleFinishedButton() {
         try {
-            getWorkoutInformation();
+            List<String> workoutMetaData = getWorkoutInformation();
+            WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
+                                                                    Enum.valueOf(Type.class, workoutMetaData.get(1)), 
+                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
+            user.addSession(newWorkoutSession);
+
+            DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);
+            
             RepsAndRecordsUI.setRoot("newWorkout");
         } catch (IOException e) {
             e.printStackTrace();
@@ -68,4 +88,6 @@ public class NewWorkoutDataController {
 
         return exerciseData;
     }
+
+    
 }

@@ -3,17 +3,15 @@ package com.fxui;
 import java.io.IOException;
 
 import com.core.PasswordValidation;
-import com.core.User;
-import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert.AlertType;
 
 public class NewUserController {
 
@@ -33,9 +31,10 @@ public class NewUserController {
     private PasswordField confirmPasswordField;
 
     @FXML
-    private Label errorLabel;
+    private CheckBox newUserTerms;
 
-    private UserManager userManager;
+    @FXML
+    private Label errorLabel;
 
     @FXML
     void initialize() {
@@ -75,29 +74,33 @@ public class NewUserController {
             "Invalid Password");
         }
 
-        int userId = userManager.getUsers().size() + 1;
-        String eMail = eMailField.getText();
-        String userName = userNameField.getText();
-        String fullName = fullNameField.getText();
-        String password = passwordField.getText();
-
-        if (eMail.isBlank() || userName.isBlank() || fullName.isBlank()) {
-            DisplayErrorMessage.showError("Please fill in all the fields", 
-            "Form Validation Error", 
-            "Empty Fields");
+        if (!newUserTerms.isSelected()) {
+            DisplayErrorMessage.showError("You must agree to our terms and services",
+            "Terms and Services Error",
+            "Unchecked box");
         } else {
+        
+            String eMail = eMailField.getText();
+            String userName = userNameField.getText();
+            String fullName = fullNameField.getText();
+            String password = passwordField.getText();
 
-            User user = new User(userName, password, fullName, eMail);
+            if (eMail.isBlank() || userName.isBlank() || fullName.isBlank()) {
+                DisplayErrorMessage.showError("Please fill in all the fields", 
+                "Form Validation Error", 
+                "Empty Fields");
+            } else {
 
-            try {
-                userManager.addUser(user);
-            } catch (IOException e) {
-                e.printStackTrace();
+                DirectUserManagerAccess.getUserManager().createNewUser(userName, password, fullName, eMail);
+
+                DirectUserManagerAccess.autoSaveUserManager();
+
+                DirectUserManagerAccess.setUsername(userName);
+
+                System.out.println("User successfully created");
+
+                Platform.runLater(() -> LoadPage.loadPage("mainPage"));
             }
-
-            System.out.println("User successfully created");
-
-            LoadPage.loadPage("mainPage");
         }
     }
 }

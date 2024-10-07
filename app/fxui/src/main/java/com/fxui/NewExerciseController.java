@@ -3,6 +3,13 @@ package com.fxui;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.core.Exercise;
+import com.core.User;
+import com.core.enums.Force;
+import com.core.enums.Mechanics;
+import com.core.enums.Purpose;
+import com.fxui.util.GetUser;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -25,7 +32,7 @@ public class NewExerciseController {
     private ToggleGroup group2;
 
     @FXML
-    ToggleGroup group3;
+    private ToggleGroup group3;
 
     // FXML METHODS
 
@@ -36,7 +43,17 @@ public class NewExerciseController {
 
     @FXML
     void handleSaveButton() {
-        getExerciseInformation();
+        List<String> exerciseInfo = getExerciseInformation();
+        
+        Exercise exercise = new Exercise(
+            exerciseInfo.get(0), 
+            Enum.valueOf(Purpose.class, exerciseInfo.get(1)),
+            Enum.valueOf(Mechanics.class, exerciseInfo.get(2)), 
+            Enum.valueOf(Force.class, exerciseInfo.get(3))
+            );
+        User user = GetUser.getUser();
+        user.addExercise(exercise);
+        DirectUserManagerAccess.autoSaveUserManager();
         closeWindow();
     }
 

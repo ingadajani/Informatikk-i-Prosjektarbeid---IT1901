@@ -1,12 +1,12 @@
 package com.fxui;
 
 import java.io.IOException;
-
 import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
+import com.core.WorkoutSessionExercise;
+import com.fxui.util.GetUser;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -41,7 +41,7 @@ public class ExerciseListController {
          exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(true);
+                return new ExerciseListCell<Exercise>(true);
             }
         });
 
@@ -49,17 +49,14 @@ public class ExerciseListController {
 
         // Må lage en metode for å laste inn alle øvelser i databasen
 
-        // exerciseListView.setItems(ExerciseRepository.getAllExercises());
-
-
-        exerciseListView.getItems().add(new Exercise("Navn", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-        exerciseListView.getItems().add(new Exercise("Squat", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
+        exerciseListView.setItems(getExerciseDatabase());
 
         // Denne legger celle-elementet til i workout listen.
         exerciseListView.setOnMouseClicked(event -> {
             Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
-                newWorkoutController.addExerciseToWorkoutSession(selectedExercise);
+                WorkoutSessionExercise exercise = new WorkoutSessionExercise(selectedExercise);
+                newWorkoutController.addExerciseToWorkoutSession(exercise);
                 closeWindow();
             }
         });
@@ -100,5 +97,11 @@ public class ExerciseListController {
     private void closeWindow() {
         Stage stage = (Stage) exerciseListView.getScene().getWindow();
         stage.close();
+    }
+
+    // Method for loading all exercises:
+
+    private ObservableList<Exercise> getExerciseDatabase() {
+        return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
 }

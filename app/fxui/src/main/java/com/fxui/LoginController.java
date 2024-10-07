@@ -1,9 +1,7 @@
 package com.fxui;
 
-import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -15,13 +13,7 @@ public class LoginController {
 
     @FXML
     private PasswordField passwordField;
-
-    private UserManager userManager;
-
-    @FXML
-    public void initialize() {
-        
-    }
+    
     /*
      * TODO:
      * 
@@ -42,14 +34,15 @@ public class LoginController {
             DisplayErrorMessage.showError("Enter your username and password",
             "Field Validation Error",
             "Empty Fields");
-        }
-        
-        if (!userManager.validateUser(username, password)) {
-            DisplayErrorMessage.showError("Enter your username and password",
-             "Field Validation Error",
-            "Invalid username or Password");
         } else {
-            LoadPage.loadPage("mainPage");
+            if (!DirectUserManagerAccess.getUserManager().validateUser(username, password)) {
+                DisplayErrorMessage.showError("Enter your username and password",
+                "Field Validation Error",
+                "Invalid username or Password");
+            } else {
+                DirectUserManagerAccess.setUsername(username);
+                LoadPage.loadPage("mainPage");
+            }
         }
     }
 
