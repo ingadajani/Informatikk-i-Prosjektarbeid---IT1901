@@ -3,13 +3,11 @@ package com.fxui;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.core.Exercise;
 import com.core.User;
+import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
-import com.core.enums.Force;
-
-import com.core.Exercise;
-
 import com.fxui.util.GetUser;
 
 import javafx.fxml.FXML;
@@ -46,7 +44,13 @@ public class NewExerciseController {
     @FXML
     void handleSaveButton() {
         List<String> exerciseInfo = getExerciseInformation();
-        Exercise exercise = new Exercise(exerciseInfo.get(0), Enum.valueOf(Purpose.class, exerciseInfo.get(1)),Enum.valueOf(Mechanics.class, exerciseInfo.get(2)), Enum.valueOf(Force.class, exerciseInfo.get(3)));
+        
+        Exercise exercise = new Exercise(
+            exerciseInfo.get(0), 
+            Enum.valueOf(Purpose.class, exerciseInfo.get(1)),
+            Enum.valueOf(Mechanics.class, exerciseInfo.get(2)), 
+            Enum.valueOf(Force.class, exerciseInfo.get(3))
+            );
         User user = GetUser.getUser();
         user.addExercise(exercise);
         DirectUserManagerAccess.autoSaveUserManager();
