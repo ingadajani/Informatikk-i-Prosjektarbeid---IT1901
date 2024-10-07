@@ -7,5 +7,4 @@ module com.fxui {
     opens com.fxui to javafx.fxml, javafx.graphics, org.testfx, org.junit.jupiter.api;
 
     exports com.fxui;
-    exports com.fxui.util;
 }
