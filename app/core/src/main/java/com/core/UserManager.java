@@ -41,7 +41,12 @@ public class UserManager {
         return exerciseDatabase;
     }
 
-    public User createNewUser(String username, String password, String fullName, String eMail) {
+    public User createNewUser(
+        String username, 
+        String password, 
+        String fullName, 
+        String eMail
+    ) {
         User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
         
         UserComparator userComparator = new UserComparator();

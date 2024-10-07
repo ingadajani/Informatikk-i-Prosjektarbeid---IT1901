@@ -23,7 +23,6 @@ public class ExerciseDeserializer extends JsonDeserializer<Exercise> {
         return deserialize((JsonNode) treeNode);
     }
 
-
     public Exercise deserialize(JsonNode jsonNode) {
         if (jsonNode instanceof ObjectNode) {
             ObjectNode objectNode = (ObjectNode) jsonNode;
@@ -56,5 +55,5 @@ public class ExerciseDeserializer extends JsonDeserializer<Exercise> {
         }
         return null;
     }
-    
+
 }

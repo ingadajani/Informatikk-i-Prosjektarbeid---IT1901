@@ -13,7 +13,11 @@ public class WorkoutSession {
 
     private List<WorkoutSessionExercise> exerciseList = new ArrayList<>();
 
-    public WorkoutSession(String name, Type type, Intensity intensity) {
+    public WorkoutSession(
+        String name, 
+        Type type, 
+        Intensity intensity
+    ) {
         this.name = name;
         this.type = type;
         this.intensity = intensity;
