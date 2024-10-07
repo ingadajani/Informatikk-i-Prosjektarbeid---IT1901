@@ -45,3 +45,14 @@ In addition to better planning, we decided to have dedicated times with opportun
 # Slack
 
 In the beginning of the project we used messenger and snapchat as communication channels. Both for work-life balance and organizition of information, links and reports, it is better to separate school from free time. Therefore we chose to create a slack workspace with different channels for the different purposes ad mentioned. Now, this is our main communication channel for the technical and practical in the project, while we still use messenger and snapchat for only social purposes.
+
+# Qualiy assurance
+
+## Test
+Make it work, make it fast, make it pretty. Code quality is important, and we have a strong agreement that it we want to test as much as possible of the logic in the application. We stribe to have a high test coverage (desirable over 90%), especially in "core" - where the logic is. This is the most important part to test, but we will ensure to have ok coverage of the other parts of the project as well. We keep track of test coverage with Jacoco.
+
+## Format
+We have also integrated the project with checkstyle, where we use the google standards, to ensure that the standard in the project is good and the codebase is easier to read. Still, we found a couple of formatting improvement potentials in merge requests, and want to format the documents with the Java extension command "Format Document" if we got time before release 2 deadline. 
+
+## Spotbugs
+In addition to explicit tests, we have integrated our project with spotbugs to catch bugs and errors before we merge the changes to the project. We want spotbugs to ignore local self-comparisons and if representations or an internal fiels is exposed outside the class to focus on the real bugs in code. These exclusions is represented in the exclusion.xml file under "config".
