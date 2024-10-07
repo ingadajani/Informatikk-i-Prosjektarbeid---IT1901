@@ -16,11 +16,19 @@ import javafx.util.Callback;
 
 import java.io.IOException;
 import java.util.Optional;
+import java.io.IOException;
 
 import com.core.Exercise;
 import com.core.User;
 import com.fxui.util.GetUser;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
+import javafx.util.Callback;
 
 public class MainPageController {
 
@@ -33,18 +41,15 @@ public class MainPageController {
     @FXML
     private ListView<Exercise> exerciseDatabaseListView;
 
-    private User user;
-
     @FXML
     void initialize() {
-        this.user = GetUser.getUser();
         
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
         exerciseDatabaseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
             @Override
             public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(false);
+                return new ExerciseListCell<Exercise>(false);
             }
         });
 
@@ -69,22 +74,36 @@ public class MainPageController {
 
     }
 
+    /**
+     * Button that allows the user to create a new workout.
+     */
+
     @FXML
     void handleNewWorkoutButton() {
         try {
-
             RepsAndRecordsUI.setRoot("newWorkoutData");
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * Button that opens a new instance where the user
+     * has the option of repeating a previously saved exercise.
+     */
+
     @FXML
     void handleRepeatWorkoutButton() {
 
     }
-    private ObservableList<Exercise> getExerciseDatabase() {
 
+    /**
+     * Method that converts a List<Exercise> to ObservableList<Exercise> so JavaFX
+     * understands how to add and remove from the exercise ListView.
+     * 
+     * @return ObservableList<Exercise>
+     */
+    private ObservableList<Exercise> getExerciseDatabase() {
         return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
     @FXML

@@ -3,12 +3,11 @@ package com.fxui;
 import java.io.IOException;
 
 import com.core.Exercise;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ListCell;
 import javafx.scene.layout.HBox;
 
-public class ExerciseListCell extends ListCell<Exercise> {
+public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
 
     // TODO: Denne klassen kan flyttes over til fxutility mappe
     
@@ -39,7 +38,7 @@ public class ExerciseListCell extends ListCell<Exercise> {
     }
 
     @Override
-    protected void updateItem(Exercise exercise, boolean empty) {
+    protected void updateItem(T exercise, boolean empty) {
         super.updateItem(exercise, empty);
 
         if (empty || exercise == null) {

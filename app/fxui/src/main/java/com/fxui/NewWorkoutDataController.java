@@ -49,9 +49,8 @@ public class NewWorkoutDataController {
                                                                     Enum.valueOf(Type.class, workoutMetaData.get(1)), 
                                                                         Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
             user.addSession(newWorkoutSession);
-            DirectUserManagerAccess.autoSaveUserManager();
 
-            
+            DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);
             
             RepsAndRecordsUI.setRoot("newWorkout");
         } catch (IOException e) {
