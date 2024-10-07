@@ -87,7 +87,7 @@
        <plugin>
           <groupId>com.github.spotbugs</groupId>
           <artifactId>spotbugs-maven-plugin</artifactId>
-          <version>4.7.2.0</version>
+          <version>4.8.6.4</version>
           <configuration>
               <xmlOutput>false</xmlOutput>
               <htmlOutput>true</htmlOutput>
@@ -103,7 +103,7 @@
               </execution>
           </executions>
       </plugin>
-      
+
     </plugins>
   </build>
   
@@ -114,6 +114,4 @@
     <module>aggregate-report</module>
   </modules>
       
-
-
 </project>
