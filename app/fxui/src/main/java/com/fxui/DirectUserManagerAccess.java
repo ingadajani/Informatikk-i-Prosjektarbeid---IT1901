@@ -18,23 +18,17 @@ public class DirectUserManagerAccess {
 
     private static WorkoutSession currentWorkoutSession;
 
-    private DirectUserManagerAccess(UserManager userManager) {
+    private DirectUserManagerAccess(UserManager userManager, AppPersistence appPersistence) {
         DirectUserManagerAccess.userManager = userManager;
+        DirectUserManagerAccess.appPersistence = appPersistence;
     }
 
-    public static DirectUserManagerAccess getInstance(UserManager userManager) {
+    public static DirectUserManagerAccess getInstance(UserManager userManager, AppPersistence appPersistence) {
         if (instance == null) {
-            instance = new DirectUserManagerAccess(userManager);
+            instance = new DirectUserManagerAccess(userManager, appPersistence);
         }
 
         return instance;
-    }
-
-    public void setAppPersistence(AppPersistence appPersistence) {
-        if (appPersistence == null) {
-            DirectUserManagerAccess.appPersistence = appPersistence;
-            System.out.println("no persistence set yet");
-        }
     }
 
     public static AppPersistence getPersistence() {

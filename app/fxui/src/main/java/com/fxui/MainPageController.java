@@ -106,6 +106,7 @@ public class MainPageController {
     private ObservableList<Exercise> getExerciseDatabase() {
         return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
     }
+    
     @FXML
     private void handleAddNewExercise() throws IOException {
         
