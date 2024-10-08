@@ -28,9 +28,6 @@ public class WorkoutListController {
     private ListView<WorkoutSession> workoutListView;
 
     @FXML
-    private Button addNewWorkoutButton;
-
-    @FXML
     private Hyperlink closeButton;
 
 
@@ -41,7 +38,7 @@ public class WorkoutListController {
          workoutListView.setCellFactory(new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
             @Override
             public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
-                return new WorkoutListCell(true);
+                return new WorkoutListCell(false);
             }
         });
 
@@ -82,21 +79,6 @@ public class WorkoutListController {
         }
     }
     
-    @FXML
-    void handleAddNewWorkout() {
-        
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("newWorkout.fxml"));
-            Parent root = loader.load();
-
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.NONE);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
     
     public void addWorkoutToSessions(WorkoutSession workout) {
         workoutListView.getItems().add(workout);

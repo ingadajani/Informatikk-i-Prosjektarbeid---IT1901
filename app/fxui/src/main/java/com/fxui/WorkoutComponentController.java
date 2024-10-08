@@ -11,9 +11,6 @@ public class WorkoutComponentController {
     private Label workoutNameLabel;
 
     @FXML
-    private Label targetMuscleLabel;
-
-    @FXML
     private Button removeButton;
 
     @FXML
@@ -36,13 +33,10 @@ public class WorkoutComponentController {
         workoutNameLabel.setText(workout);
     }
 
-    public void setTargetMuscleLabel(String muscle) {
-        targetMuscleLabel.setText(muscle);
-    }
-
     public void workoutListVersion() {
         removeButton.setVisible(false);
         infoButton.setTranslateX(infoButton.getTranslateX() + 50);
     }
 
 }
+ 
