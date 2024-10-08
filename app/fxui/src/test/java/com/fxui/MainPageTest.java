@@ -2,6 +2,7 @@ package com.fxui;
 
 import java.nio.file.Path;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
@@ -19,6 +20,11 @@ import javafx.stage.Stage;
 
 @ExtendWith(ApplicationExtension.class)
 public class MainPageTest {
+
+    @BeforeAll
+    public static void setupHeadless() {
+        RepsAndRecordsUI.supportHeadless();
+    }
 
     @Start
     private void start(Stage stage) throws Exception {

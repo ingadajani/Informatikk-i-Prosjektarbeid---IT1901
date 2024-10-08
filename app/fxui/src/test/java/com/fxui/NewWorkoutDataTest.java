@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
@@ -23,6 +24,11 @@ import javafx.stage.Stage;
 
 @ExtendWith(ApplicationExtension.class)
 public class NewWorkoutDataTest {
+
+    @BeforeAll
+    public static void setupHeadless() {
+        RepsAndRecordsUI.supportHeadless();
+    }
 
     @Start
     private void start(Stage stage) throws Exception {

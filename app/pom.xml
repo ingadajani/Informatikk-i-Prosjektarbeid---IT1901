@@ -11,6 +11,8 @@
   <properties>
         <jackson.version>2.14.0-rc2</jackson.version>
         <org.junit.version>5.7.0</org.junit.version>
+        <skipUiTests>false</skipUiTests>
+        <headlessTests>false</headlessTests>
   </properties>
 
 

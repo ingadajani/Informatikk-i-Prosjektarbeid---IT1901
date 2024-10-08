@@ -1,6 +1,7 @@
 module com.fxui {
     requires transitive javafx.controls;
     requires javafx.fxml;
+    requires javafx.base;
     requires transitive com.core;
     requires com.rest;
     

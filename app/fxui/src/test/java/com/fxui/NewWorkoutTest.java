@@ -5,9 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import java.nio.file.Path;
 import java.util.Random;
 
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
+import org.testfx.api.FxRobotException;
 import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
@@ -24,8 +26,12 @@ import javafx.stage.Stage;
 
 @ExtendWith(ApplicationExtension.class)
 public class NewWorkoutTest {
-    
 
+    @BeforeAll
+    public static void setupHeadless() {
+        RepsAndRecordsUI.supportHeadless();
+    }
+    
     @Start
     private void start(Stage stage) throws Exception {
 
@@ -72,7 +78,7 @@ public class NewWorkoutTest {
             try {
                 robot.clickOn(exerciseToFind);
                 found = true;
-            } catch (org.testfx.api.FxRobotException e) {
+            } catch (FxRobotException e) {
                 robot.scroll(VerticalDirection.DOWN);
                 scrollAmount++;
             }
