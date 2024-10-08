@@ -44,7 +44,6 @@ public class NewWorkoutDataController {
      * Må implementere kode s.a input data fra brukeren blir lagret og ny WorkoutSession objekt opprettes
      * Dette skal lagres automatisk i databasen til brukeren
      */
-
     
     @FXML
     void handleFinishedButton() {

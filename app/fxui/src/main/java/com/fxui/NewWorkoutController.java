@@ -66,8 +66,6 @@ public class NewWorkoutController {
 
         startClock();
 
-        // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
-
         exerciseListView.setOnMouseClicked(event -> {
             Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
@@ -117,8 +115,6 @@ public class NewWorkoutController {
         stage.setScene(new Scene(root));
         stage.show();
 
-
-
     }
     public void setCurrentWorkoutSession(WorkoutSession workoutSession) {
         this.currentWorkoutSession = workoutSession;
@@ -159,12 +155,7 @@ public class NewWorkoutController {
         exerciseListView.getItems().add(exercise);
 
         WorkoutSessionExercise workoutSessionExercise = new WorkoutSessionExercise(exercise.getExerciseName(),exercise.getPurpose(),exercise.getMechanics(),exercise.getForce());
-    
-        if (currentWorkoutSession != null) {
-            currentWorkoutSession.addExerciseToWorkout(workoutSessionExercise);
-        } else {
-            System.out.println("Ingen aktiv WorkoutSession tilgjengelig.");
-        }
+        currentWorkoutSession.addExerciseToWorkout(workoutSessionExercise);
     }
 
     // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
