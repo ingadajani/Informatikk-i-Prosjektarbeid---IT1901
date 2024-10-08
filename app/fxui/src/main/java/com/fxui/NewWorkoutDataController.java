@@ -11,9 +11,13 @@ import com.core.enums.Type;
 import com.fxui.util.GetUser;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.stage.Stage;
 
 public class NewWorkoutDataController {
     
@@ -41,24 +45,31 @@ public class NewWorkoutDataController {
      * Dette skal lagres automatisk i databasen til brukeren
      */
 
+    
     @FXML
     void handleFinishedButton() {
-        try {
-            List<String> workoutMetaData = getWorkoutInformation();
-            WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
-                                                                    Enum.valueOf(Type.class, workoutMetaData.get(1)), 
-                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
-            user.addSession(newWorkoutSession);
-            DirectUserManagerAccess.autoSaveUserManager();
+    try {
+        List<String> workoutMetaData = getWorkoutInformation();
+        WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
+                                                                Enum.valueOf(Type.class, workoutMetaData.get(1)), 
+                                                                Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
+        user.addSession(newWorkoutSession);
+        DirectUserManagerAccess.autoSaveUserManager();
 
-            
-            
-            RepsAndRecordsUI.setRoot("newWorkout");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("newWorkout.fxml"));
+        Parent root = loader.load(); 
+
+        NewWorkoutController newWorkoutController = loader.getController();
+        newWorkoutController.setCurrentWorkoutSession(newWorkoutSession);
+        
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root)); 
+        stage.setTitle("New Workout"); 
+        stage.show(); 
+    } catch (IOException e) {
+        e.printStackTrace();
     }
-
+}
     @FXML
     void handleReturnButton() {
         try {
@@ -89,6 +100,4 @@ public class NewWorkoutDataController {
 
         return exerciseData;
     }
-
-    
 }

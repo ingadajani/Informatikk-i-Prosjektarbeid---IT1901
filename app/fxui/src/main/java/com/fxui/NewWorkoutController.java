@@ -20,6 +20,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 
 import com.core.Exercise;
+import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
@@ -33,6 +35,8 @@ public class NewWorkoutController {
 
     @FXML
     private Label clockLabel;
+
+    private WorkoutSession currentWorkoutSession;
 
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
@@ -69,6 +73,8 @@ public class NewWorkoutController {
             if (selectedExercise != null) {
 
                 try {
+                    addExerciseToWorkoutSession(selectedExercise);
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
                     Parent root = loader.load();
 
@@ -86,7 +92,12 @@ public class NewWorkoutController {
             }
         });
     }
-
+    public void loadWorkoutSession(WorkoutSession workoutSession) {
+        exerciseListView.getItems().clear(); 
+        exerciseListView.getItems().addAll(workoutSession.getExerciseList());
+            
+    }
+    
     /*
      * Åpner et nytt vindu med exercises,
      * her skal alle exercises i databasen vises.
@@ -106,6 +117,11 @@ public class NewWorkoutController {
         stage.setScene(new Scene(root));
         stage.show();
 
+
+
+    }
+    public void setCurrentWorkoutSession(WorkoutSession workoutSession) {
+        this.currentWorkoutSession = workoutSession;
     }
 
     // TODO //
@@ -141,6 +157,14 @@ public class NewWorkoutController {
 
     public void addExerciseToWorkoutSession(Exercise exercise) {
         exerciseListView.getItems().add(exercise);
+
+        WorkoutSessionExercise workoutSessionExercise = new WorkoutSessionExercise(exercise.getExerciseName(),exercise.getPurpose(),exercise.getMechanics(),exercise.getForce());
+    
+        if (currentWorkoutSession != null) {
+            currentWorkoutSession.addExerciseToWorkout(workoutSessionExercise);
+        } else {
+            System.out.println("Ingen aktiv WorkoutSession tilgjengelig.");
+        }
     }
 
     // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"

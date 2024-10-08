@@ -20,7 +20,7 @@ public class WorkoutComponentController {
 
     @FXML
     private void handleInfoButtonClick() {
-        
+
     }
     
     // METODER

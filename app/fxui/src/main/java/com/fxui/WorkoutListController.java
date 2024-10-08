@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
 import com.fxui.util.GetUser;
 
 import javafx.collections.FXCollections;
@@ -48,16 +49,32 @@ public class WorkoutListController {
 
         workoutListView.setItems(getSessions());
 
-        // Denne legger celle-elementet til i workout listen.
+        
         workoutListView.setOnMouseClicked(event -> {
             WorkoutSession selectedWorkout = workoutListView.getSelectionModel().getSelectedItem();
             if (selectedWorkout != null) {
-                addWorkoutToSessions(selectedWorkout);
-                closeWindow();
+                
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("newWorkout.fxml"));
+                    Parent root = loader.load();
+        
+                    NewWorkoutController newWorkoutController = loader.getController();
+                    
+                    newWorkoutController.loadWorkoutSession(selectedWorkout);
+                    
+                    // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+                    Stage stage = new Stage();
+                    stage.setScene(new Scene(root));
+                    stage.initModality(Modality.APPLICATION_MODAL); 
+                    stage.show();
+                    // SLUTT PÅ KODEBLOKK GENERERT VED HJELP AV CHATGPT
+        
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
-        });
+        });        
     }
-
     /*
      * TODO:
      * 
