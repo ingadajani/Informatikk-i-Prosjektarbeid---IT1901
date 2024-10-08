@@ -2,6 +2,7 @@ package com.fxui;
 
 
 import java.net.URL;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -25,26 +26,18 @@ import javafx.stage.Stage;
 @ExtendWith(ApplicationExtension.class)
 public class FxuiTest {
 
-    private static AppPersistence testPersistence;
-    private static UserManager userManager;
-
-    @BeforeAll
-    public static void setUpClass() throws Exception {
-        testPersistence = new AppPersistence();
-        ClassLoader loader = FxuiTest.class.getClassLoader();
-        URL resource = loader.getResource("com/fxui/test.json");
-        testPersistence.setTestFile(Paths.get(resource.toURI()));
-
-        userManager = testPersistence.loadUserManager();  // Data is loaded once here
-}
-
     @Start
     private void start(Stage stage) throws Exception {
-        
-        DirectUserManagerAccess access = DirectUserManagerAccess.getInstance(userManager);
-        access.setAppPersistence(testPersistence);
 
-        RepsAndRecordsUI mainApp = new RepsAndRecordsUI(testPersistence);
+        AppPersistence appPersistence = new AppPersistence();
+        Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+        appPersistence.setTestFile(testFilePath);
+
+        UserManager userManager = appPersistence.loadUserManager();
+
+        RepsAndRecordsUI.setUpTest(appPersistence, userManager);
+
+        RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
         mainApp.start(stage);
     }
     

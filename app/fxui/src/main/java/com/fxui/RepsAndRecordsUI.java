@@ -17,22 +17,21 @@ import com.json.AppPersistence;
 public class RepsAndRecordsUI extends Application {
 
     private static Scene scene;
-    
-    private AppPersistence appPersistence;
 
-    public RepsAndRecordsUI(AppPersistence testPersistence) {
-        this.appPersistence = testPersistence;
-    }
+    private AppPersistence appPersistence;
 
     @Override
     public void start(Stage stage) throws IOException {
 
-        if (appPersistence == null) {
+        if (DirectUserManagerAccess.getUserManager() == null ||
+            DirectUserManagerAccess.getPersistence() == null) {
+
             this.appPersistence = new AppPersistence();
             appPersistence.setSaveFile("users.json");
+
+            DirectUserManagerAccess.getInstance(getInitialUserManager(), appPersistence);
+
         }
-        DirectUserManagerAccess directUserManagerAccess = DirectUserManagerAccess.getInstance(getInitialUserManager());
-        directUserManagerAccess.setAppPersistence(appPersistence);
 
         // Can uncomment this if we want to add a shutdown hook save functionality
 
@@ -57,6 +56,10 @@ public class RepsAndRecordsUI extends Application {
         return fxmlLoader.load();
     }
 
+    public static void setUpTest(AppPersistence appPersistence, UserManager userManager) {
+        DirectUserManagerAccess.getInstance(userManager, appPersistence);
+    }
+
     private UserManager getInitialUserManager() {
         UserManager userManager = null;
 
@@ -65,8 +68,7 @@ public class RepsAndRecordsUI extends Application {
             try {
                 userManager = appPersistence.loadUserManager();
             } catch (IOException | IllegalStateException e) {
-                System.out.println("Couldn't load userManager from local file");
-                e.printStackTrace();
+                System.out.println("Couldn't load userManager from local file, creating new file. . .");
             }
         }
 
