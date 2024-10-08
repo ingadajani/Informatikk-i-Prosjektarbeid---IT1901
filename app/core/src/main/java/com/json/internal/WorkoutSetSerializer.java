@@ -25,7 +25,7 @@ public class WorkoutSetSerializer extends JsonSerializer<WorkoutSet> {
                           SerializerProvider serializerProvider) throws IOException {
       jGen.writeStartObject();
       
-      jGen.writeNumberField("setNumber", 1); // Create a ID generator and getter
+      jGen.writeNumberField("setNumber", workoutSet.getSetNumber()); // Create a ID generator and getter
       jGen.writeNumberField("kilosLifted", workoutSet.getKilos());
       jGen.writeNumberField("reps", workoutSet.getReps());
 

@@ -5,7 +5,8 @@ package com.core;
  *
  */
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.core.comparators.ExerciseComparator;
 import com.core.comparators.WorkoutSessionComparator;
@@ -20,7 +21,13 @@ public class User {
 
     private List<Exercise> exerciseDatabase = new ArrayList<>();
 
-    public User(String username, String password, String fullName, String eMail, List<Exercise> exerciseDatabase) {
+    public User(
+        String username, 
+        String password, 
+        String fullName, 
+        String eMail, 
+        List<Exercise> exerciseDatabase
+    ) {
         this.username = username;
         this.password = password;
         this.eMail = eMail;
@@ -86,6 +93,7 @@ public class User {
         WorkoutSessionComparator comparator = new WorkoutSessionComparator();
 
         for (WorkoutSession session : workoutList) {
+            System.out.println(session);
             if (comparator.compare(session, wsession) == 0) {
                 throw new IllegalArgumentException("Workout Sessions can not have the same name");
             }

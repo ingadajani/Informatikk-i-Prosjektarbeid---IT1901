@@ -14,6 +14,7 @@ public class AppModule extends SimpleModule {
     private static final VersionUtil VERSION_UTIL = new VersionUtil() {
     };
 
+    @SuppressWarnings("deprecation")
     public AppModule() {
         super(NAME, VERSION_UTIL.version());
 

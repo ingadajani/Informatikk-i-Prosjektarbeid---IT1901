@@ -29,6 +29,10 @@ public class AppPersistence {
         this.filePath = Paths.get(System.getProperty("user.home"), saveFile);
     }
 
+    public void setTestFile(Path path) {
+        this.filePath = path;
+    }
+
     public Path getFilePath() {
         return filePath;
     }

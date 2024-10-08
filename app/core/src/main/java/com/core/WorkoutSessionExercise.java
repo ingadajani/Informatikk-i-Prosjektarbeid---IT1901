@@ -15,13 +15,31 @@ public class WorkoutSessionExercise extends Exercise {
     @JsonSerialize(using = WorkoutSetSerializer.class)
     private List<WorkoutSet> workoutSets = new ArrayList<>();
 
-    public WorkoutSessionExercise(String exerciseName, Purpose purpose, Mechanics mechanics, Force force) {
+    @JsonSerialize(using = WorkoutSetSerializer.class)
+    private List<WorkoutSet> warmupSets = new ArrayList<>();
+
+    public WorkoutSessionExercise(
+        String exerciseName, 
+        Purpose purpose, 
+        Mechanics mechanics, 
+        Force force
+    ) {
         super(exerciseName, purpose, mechanics, force);
+    }
+
+    public WorkoutSessionExercise(Exercise exercise) {
+        super(exercise.getExerciseName(), 
+            exercise.getPurpose(), 
+            exercise.getMechanics(), 
+            exercise.getForce());
     }
 
     public WorkoutSessionExercise() {}
 
     public void setWorkoutSets(List<WorkoutSet> workoutSets) {
+        for (WorkoutSet set : workoutSets) {
+            set.setSetNumber(workoutSets.size() + 1);
+        }
         this.workoutSets = workoutSets;
     }
 
@@ -30,6 +48,7 @@ public class WorkoutSessionExercise extends Exercise {
     }
 
     public void addWorkoutSet(WorkoutSet workoutSet) {
+        workoutSet.setSetNumber(workoutSets.size() + 1);
         workoutSets.add(workoutSet);
     }
 
@@ -39,5 +58,29 @@ public class WorkoutSessionExercise extends Exercise {
         }
 
         workoutSets.remove(workoutSet);
+    }
+
+    public void setWarmupSets(List<WorkoutSet> warmupSets) {
+        for (WorkoutSet set : warmupSets) {
+            set.setSetNumber(warmupSets.size() + 1);
+        }
+        this.warmupSets = warmupSets;
+    }
+
+    public List<WorkoutSet> getWarmupSets() {
+        return warmupSets;
+    }
+
+    public void addWarmupSet(WorkoutSet warmupSet) {
+        warmupSet.setSetNumber(warmupSets.size() + 1);
+        warmupSets.add(warmupSet);
+    }
+
+    public void removeWarmuptSet(WorkoutSet warmupSet) {
+        if (!warmupSets.contains(warmupSet)) {
+            throw new NoSuchElementException("No such warmupSet");
+        }
+
+        warmupSets.remove(warmupSet);
     }
 }

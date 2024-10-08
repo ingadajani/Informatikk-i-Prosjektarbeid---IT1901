@@ -16,21 +16,40 @@ import com.json.AppPersistence;
  */
 public class RepsAndRecordsUI extends Application {
 
-    private static Scene scene;
+    public static void supportHeadless() {
+        if (Boolean.getBoolean("headless")) {
+          System.setProperty("testfx.robot", "glass");
+          System.setProperty("testfx.headless", "true");
+          System.setProperty("prism.order", "sw");
+          System.setProperty("prism.text", "t2k");
+          System.setProperty("java.awt.headless", "true");
+        } else {
+            System.out.println("No headless settings are set");
+        }
+      }
     
+    private static Scene scene;
+
     private AppPersistence appPersistence;
 
     @Override
     public void start(Stage stage) throws IOException {
 
-        this.appPersistence = new AppPersistence();
-        appPersistence.setSaveFile("users.json");
-        DirectUserManagerAccess directUserManagerAccess = new DirectUserManagerAccess(getInitialUserManager());
-        directUserManagerAccess.setAppPersistence(appPersistence);
+        if (DirectUserManagerAccess.getUserManager() == null ||
+            DirectUserManagerAccess.getPersistence() == null) {
 
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-            DirectUserManagerAccess.autoSaveUserManager();
-        }));
+            this.appPersistence = new AppPersistence();
+            appPersistence.setSaveFile("users.json");
+
+            DirectUserManagerAccess.getInstance(getInitialUserManager(), appPersistence);
+
+        }
+
+        // Can uncomment this if we want to add a shutdown hook save functionality
+
+        // Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+        //     DirectUserManagerAccess.autoSaveUserManager();
+        // }));
 
 
         scene = new Scene(loadFXML("login"), 320, 568);
@@ -44,9 +63,13 @@ public class RepsAndRecordsUI extends Application {
         scene.setRoot(loadFXML(fxml));
     }
 
-    private static Parent loadFXML(String fxml) throws IOException {
+    public static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(RepsAndRecordsUI.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
+    }
+
+    public static void setUpTest(AppPersistence appPersistence, UserManager userManager) {
+        DirectUserManagerAccess.getInstance(userManager, appPersistence);
     }
 
     private UserManager getInitialUserManager() {
@@ -57,7 +80,7 @@ public class RepsAndRecordsUI extends Application {
             try {
                 userManager = appPersistence.loadUserManager();
             } catch (IOException | IllegalStateException e) {
-                System.out.println("Couldn't load userManager from local file");
+                System.out.println("Couldn't load userManager from local file, creating new file. . .");
             }
         }
 

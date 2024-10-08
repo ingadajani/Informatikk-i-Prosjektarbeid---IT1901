@@ -14,11 +14,11 @@
 <?import javafx.scene.text.Font?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewWorkoutDataController">
+<VBox fx:id="newWorkoutDataPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewWorkoutDataController">
    <children>
       <HBox prefHeight="70.0" prefWidth="200.0">
          <children>
-            <Hyperlink alignment="BOTTOM_LEFT" onAction="#handleReturnButton" prefHeight="70.0" prefWidth="94.0" text="&lt; Hovedside" underline="true">
+            <Hyperlink fx:id="returnButton" alignment="BOTTOM_LEFT" onAction="#handleReturnButton" prefHeight="70.0" prefWidth="94.0" text="&lt; Hovedside" underline="true">
                <HBox.margin>
                   <Insets left="5.0" />
                </HBox.margin>
@@ -145,7 +145,7 @@
             <Insets top="10.0" />
          </VBox.margin>
       </HBox>
-      <Button mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="320.0" style="-fx-background-color: #E0CC17;" text="DONE">
+      <Button fx:id="finishedButton" mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="320.0" style="-fx-background-color: #E0CC17;" text="DONE">
          <VBox.margin>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
          </VBox.margin>

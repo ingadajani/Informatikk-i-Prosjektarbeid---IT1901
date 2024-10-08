@@ -64,10 +64,20 @@ public class WorkoutSessionExerciseDeserializer extends JsonDeserializer<Workout
                     }
                 }
             }
-            
+
+            JsonNode warmupSetsNode = objectNode.get("warmupSets");
+            if (warmupSetsNode instanceof ArrayNode) {
+                for (JsonNode elementNode : (ArrayNode) warmupSetsNode) {
+                    WorkoutSet workoutSet = workoutSetDeserializer.deserialize(elementNode);
+                    if (workoutSet != null) {
+                        workoutSessionExercise.addWarmupSet(workoutSet);
+                    }
+                }
+            }
+
             return workoutSessionExercise;
         }
         return null;
     }
-    
+
 }

@@ -7,6 +7,8 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
 public class CloseOverlayController {
+
+
     @FXML
     private Button closeButton;
 
@@ -29,6 +31,14 @@ public class CloseOverlayController {
     @FXML
     void handleCloseAndSaveButton() {
 
+        try {
+            DirectUserManagerAccess.autoSaveUserManager();
+            RepsAndRecordsUI.setRoot("mainPage");
+            closeWindow();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        
     }
 
     private void closeWindow() {

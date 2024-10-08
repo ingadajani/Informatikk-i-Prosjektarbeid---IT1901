@@ -41,7 +41,12 @@ public class UserManager {
         return exerciseDatabase;
     }
 
-    public User createNewUser(String username, String password, String fullName, String eMail) {
+    public User createNewUser(
+        String username, 
+        String password, 
+        String fullName, 
+        String eMail
+    ) {
         User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
         
         UserComparator userComparator = new UserComparator();
@@ -123,8 +128,12 @@ public class UserManager {
         for (User user : userList) {
             string.append(user + ", ");
         }
-        string.deleteCharAt(string.lastIndexOf(","));
-        string.deleteCharAt(string.lastIndexOf(" "));
+
+        if (!userList.isEmpty()) {
+            string.deleteCharAt(string.lastIndexOf(","));
+            string.deleteCharAt(string.lastIndexOf(" "));
+        }
+        
         string.append("]");
         return string.toString();
     }

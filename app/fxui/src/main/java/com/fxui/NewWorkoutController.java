@@ -4,10 +4,14 @@ import java.io.IOException;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -18,25 +22,30 @@ import javafx.util.Duration;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
-
-import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
+import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
 
 public class NewWorkoutController {
 
     // FXML FIELDS
 
     @FXML
-    private ListView<Exercise> exerciseListView;
+    private ListView<WorkoutSessionExercise> exerciseListView;
 
     @FXML
     private Label clockLabel;
 
+    @FXML
+    private Button newWorkoutButton;
+
+    @FXML
+    private Hyperlink workoutCloseButton;
+
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
     private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
+
+    private WorkoutSessionExercise selectedExercise;
 
     // FXML METHODS
 
@@ -51,21 +60,21 @@ public class NewWorkoutController {
 
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
+        exerciseListView.setCellFactory(new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
             @Override
-            public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(false);
+            public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
+                return new ExerciseListCell<WorkoutSessionExercise>(false);
             }
         });
 
         // SLUTT PÅ GENERERT KODEBLOKK
-
+        
         startClock();
 
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
-            Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
+            selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
 
                 try {
@@ -74,6 +83,7 @@ public class NewWorkoutController {
 
                     ExerciseSetsController exerciseSetsController = loader.getController();
                     exerciseSetsController.setNewWorkoutController(this);
+                    exerciseSetsController.completeInitialization();
 
                     Stage stage = new Stage();
                     stage.setScene(new Scene(root));
@@ -85,6 +95,7 @@ public class NewWorkoutController {
                 }
             }
         });
+
     }
 
     /*
@@ -139,8 +150,20 @@ public class NewWorkoutController {
 
     // METODER
 
-    public void addExerciseToWorkoutSession(Exercise exercise) {
-        exerciseListView.getItems().add(exercise);
+    public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
+        WorkoutSession session = DirectUserManagerAccess.getCurrentWorkoutSession();
+
+        session.addExerciseToWorkout(exercise);
+
+        refreshListView();
+    }
+
+    public WorkoutSessionExercise getSelectedExercise() {
+        return selectedExercise;
+    }
+
+    public void refreshListView() {
+        exerciseListView.setItems(getWorkoutSessionExercises());
     }
 
     // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
@@ -160,5 +183,9 @@ public class NewWorkoutController {
 
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
+    }
+
+    private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
+        return FXCollections.observableArrayList(DirectUserManagerAccess.getCurrentWorkoutSession().getExerciseList());
     }
 }

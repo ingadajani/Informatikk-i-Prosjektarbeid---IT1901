@@ -6,13 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.File;
-import java.io.FileReader;
 import java.io.IOException;
-import java.lang.reflect.Executable;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
-
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -40,19 +35,46 @@ public class AppPersistenceTest {
         // SETTING UP TEST DATA FOR FILE:
 
         userManager = new UserManager();
-        User user1 = userManager.createNewUser("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
-
-        WorkoutSession session1 = new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH);
+        User user1 = userManager.createNewUser(
+            "chripaul", 
+            "Voff123!", 
+            "christoffer p", 
+            "chris@gmail.com"
+        );
+        WorkoutSession session1 = new WorkoutSession(
+            "Early Morning Workout", 
+            Type.STRENGTH, 
+            Intensity.HIGH
+        );
         WorkoutSet workoutSet = new WorkoutSet(100, 10);
         WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
-        WorkoutSessionExercise exercise1 = new WorkoutSessionExercise("Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+
+        WorkoutSessionExercise exercise1 = new WorkoutSessionExercise(
+            "Benchpress", 
+            Purpose.CHEST, 
+            Mechanics.COMPOUND, 
+            Force.PUSH
+        );
+
         exercise1.addWorkoutSet(workoutSet);
         exercise1.addWorkoutSet(workoutSet2);
+        exercise1.addWarmupSet(workoutSet2);
 
-        WorkoutSession session2 = new WorkoutSession("Late Workout", Type.STRENGTH, Intensity.HIGH);
+        WorkoutSession session2 = new WorkoutSession(
+            "Late Workout", 
+            Type.STRENGTH, 
+            Intensity.HIGH
+        );
+
         WorkoutSet workoutSet3 = new WorkoutSet(100, 5);
-        WorkoutSessionExercise exercise2 = new WorkoutSessionExercise("Incline Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+        WorkoutSessionExercise exercise2 = new WorkoutSessionExercise(
+            "Incline Benchpress", 
+            Purpose.CHEST, 
+            Mechanics.COMPOUND, 
+            Force.PUSH
+        );
         exercise2.addWorkoutSet(workoutSet3);
+        exercise2.addWarmupSet(workoutSet3);
 
         session2.addExerciseToWorkout(exercise2);
         session1.addExerciseToWorkout(exercise1);
@@ -61,9 +83,19 @@ public class AppPersistenceTest {
         user1.addSession(session1);
         user1.addSession(session2);
 
-        User user2 = userManager.createNewUser("tester", "Test123!", "Test mcTest", "test@gmail.com");
+        User user2 = userManager.createNewUser(
+            "tester", 
+            "Test123!", 
+            "Test mcTest", 
+            "test@gmail.com"
+            );
 
-        user2.addExercise(new Exercise("test", null, null, null));
+        user2.addExercise(new Exercise(
+            "test", 
+            null, 
+            null, 
+            null)
+            );
         
     }
 
@@ -88,7 +120,7 @@ public class AppPersistenceTest {
 
         // Path to file should be "C:/yourUser/usermanager.json"
 
-        assertEquals(System.getProperty("user.home")+"/usermanager.json", filePath.toString());
+        assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 
     }
 

@@ -2,11 +2,13 @@ package com.fxui;
 
 import java.io.IOException;
 
-import com.core.User;
 import com.core.UserManager;
+import com.core.WorkoutSession;
 import com.json.AppPersistence;
 
 public class DirectUserManagerAccess {
+
+    private static DirectUserManagerAccess instance;
     
     private static UserManager userManager;
 
@@ -14,12 +16,19 @@ public class DirectUserManagerAccess {
 
     private static String username;
 
-    public DirectUserManagerAccess(UserManager userManager) {
+    private static WorkoutSession currentWorkoutSession;
+
+    private DirectUserManagerAccess(UserManager userManager, AppPersistence appPersistence) {
         DirectUserManagerAccess.userManager = userManager;
+        DirectUserManagerAccess.appPersistence = appPersistence;
     }
 
-    public void setAppPersistence(AppPersistence appPersistence) {
-        DirectUserManagerAccess.appPersistence = appPersistence;
+    public static DirectUserManagerAccess getInstance(UserManager userManager, AppPersistence appPersistence) {
+        if (instance == null) {
+            instance = new DirectUserManagerAccess(userManager, appPersistence);
+        }
+
+        return instance;
     }
 
     public static AppPersistence getPersistence() {
@@ -36,6 +45,14 @@ public class DirectUserManagerAccess {
 
     public static void setUsername(String username) {
         DirectUserManagerAccess.username = username;
+    }
+
+    public static void setCurrentWorkoutSession(WorkoutSession workoutSession) {
+        DirectUserManagerAccess.currentWorkoutSession = workoutSession;
+    }
+
+    public static WorkoutSession getCurrentWorkoutSession() {
+        return currentWorkoutSession;
     }
 
     public static void autoSaveUserManager() {
