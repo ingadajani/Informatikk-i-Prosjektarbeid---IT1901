@@ -93,6 +93,7 @@ public class User {
         WorkoutSessionComparator comparator = new WorkoutSessionComparator();
 
         for (WorkoutSession session : workoutList) {
+            System.out.println(session);
             if (comparator.compare(session, wsession) == 0) {
                 throw new IllegalArgumentException("Workout Sessions can not have the same name");
             }

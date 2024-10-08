@@ -4,10 +4,14 @@ import java.io.IOException;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -30,6 +34,12 @@ public class NewWorkoutController {
 
     @FXML
     private Label clockLabel;
+
+    @FXML
+    private Button newWorkoutButton;
+
+    @FXML
+    private Hyperlink workoutCloseButton;
 
     private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
@@ -58,7 +68,7 @@ public class NewWorkoutController {
         });
 
         // SLUTT PÅ GENERERT KODEBLOKK
-
+        
         startClock();
 
         // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
@@ -85,6 +95,7 @@ public class NewWorkoutController {
                 }
             }
         });
+
     }
 
     /*
@@ -144,13 +155,15 @@ public class NewWorkoutController {
 
         session.addExerciseToWorkout(exercise);
 
-        System.out.println("Successfully added an exercise to the workout");
-
-        exerciseListView.getItems().add(exercise);
+        refreshListView();
     }
 
     public WorkoutSessionExercise getSelectedExercise() {
         return selectedExercise;
+    }
+
+    public void refreshListView() {
+        exerciseListView.setItems(getWorkoutSessionExercises());
     }
 
     // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
@@ -170,5 +183,9 @@ public class NewWorkoutController {
 
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
+    }
+
+    private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
+        return FXCollections.observableArrayList(DirectUserManagerAccess.getCurrentWorkoutSession().getExerciseList());
     }
 }

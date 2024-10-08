@@ -38,6 +38,20 @@ public class NewExerciseController {
 
     private MainPageController controller;
 
+    @FXML
+    private void initialize() {
+        setUpToggleGroups(group1);
+        setUpToggleGroups(group2);
+        setUpToggleGroups(group3);
+    }
+
+    private void setUpToggleGroups(ToggleGroup group) {
+        group.selectedToggleProperty().addListener((obsVal, oldVal, newVal) -> {
+            if (newVal == null)
+                oldVal.setSelected(true);
+        });
+    }
+
     // FXML METHODS
 
     @FXML
@@ -48,6 +62,8 @@ public class NewExerciseController {
     @FXML
     void handleSaveButton() {
         List<String> exerciseInfo = getExerciseInformation();
+
+        System.out.println(exerciseInfo);
         
         Exercise exercise = new Exercise(
             exerciseInfo.get(0), 
@@ -55,6 +71,7 @@ public class NewExerciseController {
             Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase()), 
             Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase())
             );
+
         User user = GetUser.getUser();
         user.addExercise(exercise);
         DirectUserManagerAccess.autoSaveUserManager();

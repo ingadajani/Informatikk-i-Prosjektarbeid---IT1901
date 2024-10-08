@@ -34,6 +34,7 @@ public class ExerciseListController {
 
     private NewWorkoutController newWorkoutController;
 
+    @FXML
     public void initialize() {
 
         // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT

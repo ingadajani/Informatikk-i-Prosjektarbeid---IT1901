@@ -36,6 +36,13 @@ public class MainPageTest {
 
         DirectUserManagerAccess.setUsername("Test");
 
+        // Resetting the exercise database for the user between tests
+        DirectUserManagerAccess.getUserManager().getUsers().stream()
+                                                                .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getUsername()))
+                                                                    .findFirst()
+                                                                        .get()
+                                                                            .setExercises(DirectUserManagerAccess.getUserManager().getExerciseDatabase());
+
         LoadPage.loadPage("mainPage");
     }
 
@@ -55,6 +62,7 @@ public class MainPageTest {
 
     @Test
     void handleAddNewExercise(FxRobot robot) {
+
         robot.clickOn("#exerciseTab");
 
         int initialWindowCount = robot.listWindows().size();
@@ -64,6 +72,17 @@ public class MainPageTest {
         // Clicking that button should add an overlay window:
 
         Assertions.assertThat(robot.listWindows()).hasSize(initialWindowCount + 1);
+
+        robot.clickOn("#newExerciseName");
+        robot.write("Test Exercise");
+
+        robot.clickOn("Arms");
+
+        robot.clickOn("Compound");
+
+        robot.clickOn("Pull");
+
+        robot.clickOn("#saveButton");
     }
 
     @Test

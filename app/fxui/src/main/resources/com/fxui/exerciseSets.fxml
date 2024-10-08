@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.ExerciseSetsController">
+<VBox fx:id="exerciseSetPage" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.ExerciseSetsController">
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
@@ -43,14 +43,14 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Label>
-                  <Button mnemonicParsing="false" onAction="#handleAddWarmupSet" text="Legg til sett" />
+                  <Button fx:id="addWarmupSetButton" mnemonicParsing="false" onAction="#handleAddWarmupSet" text="Legg til sett" />
                   <ListView fx:id="warmupListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
                   <Label alignment="CENTER" prefWidth="320.0" text="ARBEIDS-SETT">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" onAction="#handleAddWorkoutSet" text="Legg til sett" />
+                  <Button fx:id="addWorkoutSetButton" mnemonicParsing="false" onAction="#handleAddWorkoutSet" text="Legg til sett" />
                   <ListView fx:id="worksetListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
