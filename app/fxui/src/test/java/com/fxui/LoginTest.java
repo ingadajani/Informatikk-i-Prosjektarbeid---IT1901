@@ -1,12 +1,7 @@
 package com.fxui;
 
 
-import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
@@ -24,7 +19,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 @ExtendWith(ApplicationExtension.class)
-public class FxuiTest {
+public class LoginTest {
 
     @Start
     private void start(Stage stage) throws Exception {

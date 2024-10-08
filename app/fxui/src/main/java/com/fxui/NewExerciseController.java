@@ -10,6 +10,8 @@ import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
 import com.fxui.util.GetUser;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -34,6 +36,8 @@ public class NewExerciseController {
     @FXML
     private ToggleGroup group3;
 
+    private MainPageController controller;
+
     // FXML METHODS
 
     @FXML
@@ -47,13 +51,14 @@ public class NewExerciseController {
         
         Exercise exercise = new Exercise(
             exerciseInfo.get(0), 
-            Enum.valueOf(Purpose.class, exerciseInfo.get(1)),
-            Enum.valueOf(Mechanics.class, exerciseInfo.get(2)), 
-            Enum.valueOf(Force.class, exerciseInfo.get(3))
+            Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase()),
+            Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase()), 
+            Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase())
             );
         User user = GetUser.getUser();
         user.addExercise(exercise);
         DirectUserManagerAccess.autoSaveUserManager();
+        controller.getExerciseDatabaseListView().setItems(getExerciseDatabase());
         closeWindow();
     }
 
@@ -86,5 +91,19 @@ public class NewExerciseController {
         System.out.println(exerciseData);
 
         return exerciseData;
+    }
+
+    /**
+     * Method that converts a List<Exercise> to ObservableList<Exercise> so JavaFX
+     * understands how to add and remove from the exercise ListView.
+     * 
+     * @return ObservableList<Exercise>
+     */
+    private ObservableList<Exercise> getExerciseDatabase() {
+        return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
+    }
+
+    public void setMainPageController(MainPageController controller) {
+        this.controller = controller;
     }
 }

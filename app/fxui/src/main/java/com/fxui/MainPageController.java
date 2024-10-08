@@ -7,28 +7,17 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Hyperlink;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Tab;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
 import java.io.IOException;
-import java.util.Optional;
-import java.io.IOException;
-
 import com.core.Exercise;
-import com.core.User;
 import com.fxui.util.GetUser;
-
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
-import javafx.util.Callback;
 
 public class MainPageController {
 
@@ -40,6 +29,12 @@ public class MainPageController {
 
     @FXML
     private ListView<Exercise> exerciseDatabaseListView;
+
+    @FXML
+    private AnchorPane exercisesAnchorPane;
+
+    @FXML
+    private Tab exerciseTab;
 
     @FXML
     void initialize() {
@@ -109,16 +104,23 @@ public class MainPageController {
     
     @FXML
     private void handleAddNewExercise() throws IOException {
-        
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseList.fxml"));
-        Parent root = loader.load();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
+            Parent root = loader.load();
 
-        ExerciseListController exerciseListController = loader.getController();
-        exerciseListController.handleAddNewExercise();
+            NewExerciseController controller = loader.getController();
+            controller.setMainPageController(this);
 
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.show();
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
+    public ListView<Exercise> getExerciseDatabaseListView() {
+        return exerciseDatabaseListView;
     }
 }

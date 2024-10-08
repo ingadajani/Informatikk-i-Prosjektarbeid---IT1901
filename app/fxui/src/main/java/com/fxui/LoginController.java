@@ -1,30 +1,18 @@
 package com.fxui;
 
-import java.io.IOException;
-
-import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
-import com.json.AppPersistence;
-
 import javafx.fxml.FXML;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
 public class LoginController {
 
-    private AppPersistence appPersistence;
-
     @FXML
     private TextField usernameTextField;
 
     @FXML
     private PasswordField passwordField;
-
-    @FXML
-    public void initialize() {
-        
-    }
     
     /*
      * TODO:
@@ -63,25 +51,4 @@ public class LoginController {
         LoadPage.loadPage("newUser");
     }
 
-    private UserManager getInitialUserManager() {
-        UserManager userManager = null;
-
-        
-        if (appPersistence != null) {
-            try {
-                userManager = appPersistence.loadUserManager();
-            } catch (IOException | IllegalStateException e) {
-                System.out.println("Couldn't load userManager from local file");
-                e.printStackTrace();
-            }
-        }
-
-        // If data was not loaded, create a new user manager.
-
-        if (userManager == null) {
-            userManager = new UserManager();
-        }
-
-        return userManager;
-    }
 }
