@@ -8,6 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -118,9 +120,10 @@ public class AppPersistenceTest {
 
         assertEquals("usermanager.json", file.getName());
 
-        // Path to file should be "C:/yourUser/usermanager.json"
+        String expectedPath = Paths.get(System.getProperty("user.home"), "usermanager.json").toString();
 
-        assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
+        // Path to file should be platform-independent on format "C:/yourUser/usermanager.json" 
+        assertEquals(expectedPath, filePath.toString());
 
     }
 
