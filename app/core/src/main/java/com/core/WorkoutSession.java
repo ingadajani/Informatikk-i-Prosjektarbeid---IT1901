@@ -28,12 +28,12 @@ public class WorkoutSession {
 
 
     // Defensive copy constructor
-    public WorkoutSession(WorkoutSession session) {
-        this.name = session.name;
-        this.type = session.type;
-        this.intensity = session.intensity;
+    public WorkoutSession(WorkoutSession workoutSession) {
+        this.name = workoutSession.name;
+        this.type = workoutSession.type;
+        this.intensity = workoutSession.intensity;
         
-        this.exerciseList = new ArrayList<>(session.exerciseList);
+        this.exerciseList = new ArrayList<>(workoutSession.exerciseList);
     }
 
     public void setName(String name) {

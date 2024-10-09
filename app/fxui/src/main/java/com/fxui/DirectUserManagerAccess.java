@@ -34,12 +34,14 @@ public class DirectUserManagerAccess {
         DirectUserManagerAccess.appPersistence = appPersistence;
     }
 
-    public static AppPersistence getPersistence() {
-        return appPersistence;
+     // Returning a defensive copy of appPersistence
+     public static AppPersistence getPersistence() {
+        return appPersistence != null ? new AppPersistence(appPersistence) : null;
     }
 
+    // Defensive copy of userManager
     public static UserManager getUserManager() {
-        return userManager;
+        return userManager != null ? new UserManager(userManager) : null;
     }
 
     public static String getUsername() {

@@ -21,6 +21,12 @@ public class UserManager {
         loadExercises();
     }
 
+    // Copy constructor
+    public UserManager(UserManager userManager) {
+    this.userList = new ArrayList<>(userManager.userList); 
+    this.exerciseDatabase = new ArrayList<>(userManager.exerciseDatabase);
+    }
+
     private void loadExercises() {
 
         ObjectMapper objectMapper = new ObjectMapper();

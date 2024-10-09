@@ -8,7 +8,10 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+
 import com.core.UserManager;
+import com.core.WorkoutSession;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.json.internal.AppModule;
@@ -21,6 +24,14 @@ public class AppPersistence {
         mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
+    }
+
+    // Defensice copy constructor
+    public AppPersistence(AppPersistence appPersistence) {
+        this.mapper = new ObjectMapper();
+        this.mapper.registerModule(new AppModule());
+        this.mapper.enable(SerializationFeature.INDENT_OUTPUT);
+        this.filePath = appPersistence.filePath;
     }
 
     private Path filePath = null;
