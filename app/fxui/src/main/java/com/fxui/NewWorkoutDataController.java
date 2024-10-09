@@ -1,6 +1,7 @@
 package com.fxui;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -59,7 +60,8 @@ public class NewWorkoutDataController {
         if (workoutMetaData != null) {
             WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
                                                                     Enum.valueOf(Type.class, workoutMetaData.get(1)), 
-                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
+                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)),
+                                                                            LocalDateTime.now());
             user.addSession(newWorkoutSession);
 
             DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);

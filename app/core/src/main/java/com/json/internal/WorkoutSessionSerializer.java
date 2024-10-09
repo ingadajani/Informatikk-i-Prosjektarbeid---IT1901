@@ -16,6 +16,7 @@ public class WorkoutSessionSerializer extends JsonSerializer<WorkoutSession> {
    * "name": "workoutName"
    * "type": Type.STRENGTH
    * "intensity": Intensity.HIGH
+   * "date": 2018-10-08
    * "exerciseList": [
    * {
    * "name": "Benchpress"
@@ -35,6 +36,7 @@ public class WorkoutSessionSerializer extends JsonSerializer<WorkoutSession> {
         jGen.writeStringField("name", workoutSession.getName());
         jGen.writeObjectField("type", workoutSession.getType());
         jGen.writeObjectField("intensity", workoutSession.getIntensity());
+        jGen.writeStringField("date", workoutSession.getDate().toString());
 
         jGen.writeArrayFieldStart("exerciseList");
         for (WorkoutSessionExercise exercise : workoutSession.getExerciseList()) {

@@ -1,6 +1,7 @@
 package com.fxui;
 
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 
 import com.core.WorkoutSession;
 
@@ -14,11 +15,8 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
     
     private HBox root;
     private WorkoutComponentController controller;
-    private boolean hideRemoveButton;
-
 
     public WorkoutListCell(boolean hideRemoveButton) {
-        this.hideRemoveButton = hideRemoveButton;
         
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("workoutListComponent.fxml"));
@@ -47,8 +45,8 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
             setGraphic(null);
         } else {
             controller.setWorkoutNameLabel(workoutSession.getName());
-            //finn noe annet å sette inn for muscle
-            //controller.setTargetMuscleLabel(workoutSession.getMuscle());
+            controller.setDateLabel(workoutSession.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")).toString());
+            controller.setHoursAndMinutesLabel(workoutSession.getDate().format(DateTimeFormatter.ofPattern("HH:mm")).toString());
             setGraphic(root);
         }
     }

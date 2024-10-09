@@ -15,7 +15,7 @@
    <children>
       <HBox prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink alignment="BASELINE_CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Avslutt" underline="true">
+            <Hyperlink alignment="BASELINE_CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Main Page" underline="true">
                <font>
                   <Font size="14.0" />
                </font></Hyperlink>
@@ -24,11 +24,6 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-            <Button fx:id="addNewWorkoutButton" alignment="BASELINE_CENTER" mnemonicParsing="false" onAction="#handleAddNewWorkout" prefHeight="70.0" prefWidth="52.0" text="Add">
-               <HBox.margin>
-                  <Insets bottom="20.0" right="5.0" top="20.0" />
-               </HBox.margin>
-            </Button>
          </children>
       </HBox>
       <Line endX="320.0" />

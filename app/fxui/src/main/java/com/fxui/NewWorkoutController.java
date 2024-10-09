@@ -68,6 +68,8 @@ public class NewWorkoutController {
         });
 
         // SLUTT PÅ GENERERT KODEBLOKK
+
+        exerciseListView.setItems(getWorkoutSessionExercises());
         
         startClock();
 
