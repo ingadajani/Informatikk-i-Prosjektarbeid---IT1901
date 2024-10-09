@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.fail;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,6 +24,7 @@ import com.core.enums.Purpose;
 import com.core.enums.Type;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.json.internal.AppModule;
 
 public class AppModuleTest {
@@ -33,6 +35,7 @@ public class AppModuleTest {
     public static void setUp() {
         mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
+        mapper.registerModule(new JavaTimeModule());
     }
 
     @Test
@@ -63,7 +66,8 @@ public class AppModuleTest {
         WorkoutSession session1 = new WorkoutSession(
             "Early Morning Workout", 
             Type.STRENGTH, 
-            Intensity.HIGH
+            Intensity.HIGH,
+            LocalDateTime.of(2023, 10, 5, 10, 10)
         );
         WorkoutSet workoutSet = new WorkoutSet(100, 10);
         WorkoutSet workoutSet2 = new WorkoutSet(90, 8);
@@ -113,7 +117,7 @@ public class AppModuleTest {
          */
 
         try {
-            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],\"warmupSets\":[]}]}", mapper.writeValueAsString(session1));
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"date\":\"2023-10-05T10:10\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],\"warmupSets\":[]}]}", mapper.writeValueAsString(session1));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -145,6 +149,7 @@ public class AppModuleTest {
             + "    \"name\": \"Mid day Workout\","
             + "    \"type\": \"STRENGTH\","
             + "    \"intensity\": \"HIGH\","
+            + "    \"date\": \"2023-10-05T10:10\","
             + "    \"exerciseList\": [{"
             + "        \"exerciseName\": \"Benchpress\","
             + "        \"purpose\": \"CHEST\","
@@ -169,6 +174,7 @@ public class AppModuleTest {
             + "      \"force\": \"PUSH\""
             + "    }]"
             + "}";
+
 
         try {
             // Deserialize JSON into User object
@@ -242,6 +248,7 @@ public class AppModuleTest {
             + "        \"name\": \"Morning Session\","
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"HIGH\","
+            + "        \"date\":\"2023-10-05T10:10\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Benchpress\","
             + "            \"purpose\": \"CHEST\","
@@ -263,6 +270,7 @@ public class AppModuleTest {
             + "        \"name\": \"Evening Workout\","
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"MEDIUM\","
+            + "        \"date\":\"2023-10-05T10:10\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","
@@ -289,6 +297,7 @@ public class AppModuleTest {
             + "        \"name\": \"Morning Run\","
             + "        \"type\": \"CARDIO\","
             + "        \"intensity\": \"MEDIUM\","
+            + "        \"date\":\"2023-10-05T10:10\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Run\","
             + "            \"purpose\": \"STAMINA\","
@@ -319,6 +328,7 @@ public class AppModuleTest {
             + "        \"name\": \"Evening Workout\","
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"LOW\","
+            + "        \"date\":\"2023-10-05T10:10\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","

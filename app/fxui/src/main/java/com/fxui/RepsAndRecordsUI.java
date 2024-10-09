@@ -16,17 +16,34 @@ import com.json.AppPersistence;
  */
 public class RepsAndRecordsUI extends Application {
 
-    private static Scene scene;
+    public static void supportHeadless() {
+        if (Boolean.getBoolean("headless")) {
+          System.setProperty("testfx.robot", "glass");
+          System.setProperty("testfx.headless", "true");
+          System.setProperty("prism.order", "sw");
+          System.setProperty("prism.text", "t2k");
+          System.setProperty("java.awt.headless", "true");
+        } else {
+            System.out.println("No headless settings are set");
+        }
+      }
     
+    private static Scene scene;
+
     private AppPersistence appPersistence;
 
     @Override
     public void start(Stage stage) throws IOException {
 
-        this.appPersistence = new AppPersistence();
-        appPersistence.setSaveFile("users.json");
-        DirectUserManagerAccess directUserManagerAccess = DirectUserManagerAccess.getInstance(getInitialUserManager());
-        directUserManagerAccess.setAppPersistence(appPersistence);
+        if (DirectUserManagerAccess.getUserManager() == null ||
+            DirectUserManagerAccess.getPersistence() == null) {
+
+            this.appPersistence = new AppPersistence();
+            appPersistence.setSaveFile("users.json");
+
+            DirectUserManagerAccess.getInstance(getInitialUserManager(), appPersistence);
+
+        }
 
         // Can uncomment this if we want to add a shutdown hook save functionality
 
@@ -36,6 +53,9 @@ public class RepsAndRecordsUI extends Application {
 
 
         scene = new Scene(loadFXML("login"), 320, 568);
+
+        scene.getStylesheets().add(RepsAndRecordsUI.class.getResource("styles.css").toExternalForm());
+
         stage.setScene(scene);
         stage.show();
     }
@@ -51,6 +71,10 @@ public class RepsAndRecordsUI extends Application {
         return fxmlLoader.load();
     }
 
+    public static void setUpTest(AppPersistence appPersistence, UserManager userManager) {
+        DirectUserManagerAccess.getInstance(userManager, appPersistence);
+    }
+
     private UserManager getInitialUserManager() {
         UserManager userManager = null;
 
@@ -59,7 +83,7 @@ public class RepsAndRecordsUI extends Application {
             try {
                 userManager = appPersistence.loadUserManager();
             } catch (IOException | IllegalStateException e) {
-                System.out.println("Couldn't load userManager from local file");
+                System.out.println("Couldn't load userManager from local file, creating new file. . .");
             }
         }
 

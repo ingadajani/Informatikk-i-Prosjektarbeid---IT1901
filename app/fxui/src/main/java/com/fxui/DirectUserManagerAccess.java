@@ -18,25 +18,21 @@ public class DirectUserManagerAccess {
 
     private static WorkoutSession currentWorkoutSession;
 
-    private DirectUserManagerAccess(UserManager userManager) {
+    private DirectUserManagerAccess(UserManager userManager, AppPersistence appPersistence) {
         DirectUserManagerAccess.userManager = userManager;
+        DirectUserManagerAccess.appPersistence = appPersistence;
     }
 
-    public static DirectUserManagerAccess getInstance(UserManager userManager) {
+    public static DirectUserManagerAccess getInstance(UserManager userManager, AppPersistence appPersistence) {
         if (instance == null) {
-            instance = new DirectUserManagerAccess(userManager);
+            instance = new DirectUserManagerAccess(userManager, appPersistence);
         }
 
         return instance;
     }
 
-    public void setAppPersistence(AppPersistence appPersistence) {
-        DirectUserManagerAccess.appPersistence = appPersistence;
-    }
-
-     // Returning a defensive copy of appPersistence
-     public static AppPersistence getPersistence() {
-        return appPersistence != null ? new AppPersistence(appPersistence) : null;
+    public static AppPersistence getPersistence() {
+        return appPersistence;
     }
 
     // Defensive copy of userManager

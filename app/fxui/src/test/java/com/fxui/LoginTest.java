@@ -1,72 +1,69 @@
 package com.fxui;
 
 
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.*;
-
 import java.nio.file.Path;
 import java.util.Optional;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.MockedStatic;
-import org.mockito.Mockito;
 import org.testfx.api.FxRobot;
 import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 import org.testfx.service.query.EmptyNodeQueryException;
 
+import com.core.User;
 import com.core.UserManager;
-import com.fxui.util.GetUser;
 import com.json.AppPersistence;
 
+import javafx.geometry.VerticalDirection;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 @ExtendWith(ApplicationExtension.class)
-public class FxuiTest {
-
-    private MockedStatic<DirectUserManagerAccess> mockDirectUserManagerAccess;
+public class LoginTest {
+    
+    @BeforeAll
+    public static void setupHeadless() {
+        RepsAndRecordsUI.supportHeadless();
+    }
+    
     
     @Start
     private void start(Stage stage) throws Exception {
-        UserManager mockUserManager = mock(UserManager.class);
-        when(mockUserManager.validateUser("Test", "Test123!")).thenReturn(true);
-        DirectUserManagerAccess.getInstance(mockUserManager);
-        
-        AppPersistence mockAppPersistence = mock(AppPersistence.class);
-        Path testFilePath = Path.of("app\\fxui\\src\\test\\java\\resources\\com\\fxui\\test.json");
-        when(mockAppPersistence.getFilePath()).thenReturn(testFilePath);
 
+        System.out.println("Robot: " + System.getProperty("testfx.robot"));
+
+        AppPersistence appPersistence = new AppPersistence();
+        Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+        appPersistence.setTestFile(testFilePath);
+
+        UserManager userManager = appPersistence.loadUserManager();
+
+        RepsAndRecordsUI.setUpTest(appPersistence, userManager);
+
+        
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
         mainApp.start(stage);
-    }
 
-    @BeforeEach
-    public void setUp() {
-        
-        mockDirectUserManagerAccess = Mockito.mockStatic(DirectUserManagerAccess.class);
 
-        UserManager mockUserManager = mock(UserManager.class);
-        when(mockUserManager.validateUser("Test", "Test123!")).thenReturn(true);
+        Optional<User> user = DirectUserManagerAccess.getUserManager().getUsers().stream()
+                                                                .filter(u -> u.getUsername().equals("tester"))
+                                                                    .findFirst();
 
-        mockDirectUserManagerAccess.when(DirectUserManagerAccess::getUserManager).thenReturn(mockUserManager);
-
+        if (user.isPresent()) {
+            DirectUserManagerAccess.getUserManager().removeUser(user.get());
+        }                                                        
     }
     
     @Test
     void testWrongCredentials(FxRobot robot) {
         
-        robot.clickOn("#usernameTextField");
-        robot.write("Wrong");
-
-        robot.clickOn("#passwordField");
-        robot.write("Wrong123!");
+        robot.clickOn("#usernameTextField").write("Wrong")
+        .clickOn("#passwordField").write("Wrong123!");
 
         // No such user should be in the database, so login button should display an error message.
 
@@ -87,13 +84,11 @@ public class FxuiTest {
 
     @Test
     void handleCorrectCredentials(FxRobot robot) {
-        robot.clickOn("#usernameTextField");
-        robot.write("Test");
+        robot.clickOn("#usernameTextField").write("Test");
 
         Assertions.assertThat(robot.lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
 
-        robot.clickOn("#passwordField");
-        robot.write("Test123!");
+        robot.clickOn("#passwordField").write("Test123!");
 
         Assertions.assertThat(robot.lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
 
@@ -101,6 +96,7 @@ public class FxuiTest {
 
         boolean isValid = DirectUserManagerAccess.getUserManager().validateUser("Test", "Test123!");
         System.out.println("ValidateUser result: " + isValid);
+        System.out.println(DirectUserManagerAccess.getUserManager());
 
         Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
 
@@ -130,11 +126,16 @@ public class FxuiTest {
         // New scroll-pane form should open
 
         Assertions.assertThat(robot.lookup("#newUser")).isNotNull();
-    }
 
-    @AfterEach
-    public void tearDown() {
-        mockDirectUserManagerAccess.close();
+
+        robot.clickOn("#fullNameField").write("Test Testing")
+        .clickOn("#eMailField").write("Test@Test.com")
+        .clickOn("#userNameField").write("tester")
+        .clickOn("#passwordField").write("Test123!")
+        .scroll(8, VerticalDirection.DOWN)
+        .clickOn("#confirmPasswordField").write("Test123!")
+        .clickOn("#newUserTerms")
+        .clickOn("#newUserButton");
     }
     
 }

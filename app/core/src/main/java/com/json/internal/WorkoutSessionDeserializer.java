@@ -1,7 +1,7 @@
 package com.json.internal;
 
 import java.io.IOException;
-
+import java.time.LocalDateTime;
 
 import com.core.WorkoutSession;
 import com.core.WorkoutSessionExercise;
@@ -49,6 +49,12 @@ public class WorkoutSessionDeserializer extends JsonDeserializer<WorkoutSession>
                 Intensity intensity = Intensity.valueOf(intensityNode.asText().toUpperCase());
                 workoutSession.setIntensity(intensity);
             }
+            
+            JsonNode dateNode = objectNode.get("date");
+            if (dateNode.isTextual()) {
+                LocalDateTime date = LocalDateTime.parse(dateNode.asText());
+                workoutSession.setDate(date);
+            }
 
             JsonNode exerciseListNode = objectNode.get("exerciseList");
             if (exerciseListNode instanceof ArrayNode) {
@@ -59,6 +65,7 @@ public class WorkoutSessionDeserializer extends JsonDeserializer<WorkoutSession>
                     }
                 }
             }
+
 
             return workoutSession;
 

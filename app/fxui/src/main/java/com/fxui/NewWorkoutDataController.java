@@ -1,6 +1,7 @@
 package com.fxui;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,9 +9,13 @@ import com.core.User;
 import com.core.WorkoutSession;
 import com.core.enums.Intensity;
 import com.core.enums.Type;
+import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.GetUser;
+import com.fxui.util.LoadPage;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
@@ -27,6 +32,12 @@ public class NewWorkoutDataController {
     @FXML
     private TextField newWorkoutName;
 
+    @FXML
+    private Button finishButton;
+
+    @FXML
+    private Hyperlink returnButton;
+
     private User user;
 
     @FXML
@@ -40,21 +51,26 @@ public class NewWorkoutDataController {
      * Må implementere kode s.a input data fra brukeren blir lagret og ny WorkoutSession objekt opprettes
      * Dette skal lagres automatisk i databasen til brukeren
      */
-
+    
     @FXML
     void handleFinishedButton() {
-        try {
-            List<String> workoutMetaData = getWorkoutInformation();
+
+        List<String> workoutMetaData = getWorkoutInformation();
+
+        if (workoutMetaData != null) {
             WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
                                                                     Enum.valueOf(Type.class, workoutMetaData.get(1)), 
-                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
+                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)),
+                                                                            LocalDateTime.now());
             user.addSession(newWorkoutSession);
 
             DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);
-            
-            RepsAndRecordsUI.setRoot("newWorkout");
-        } catch (IOException e) {
-            e.printStackTrace();
+
+            LoadPage.loadPage("newWorkout");
+        } else {
+            DisplayErrorMessage.showError("Fill in all the data",
+                                             "Empty Field Error",
+                                                "One or more fields are empty");
         }
     }
 
@@ -76,18 +92,14 @@ public class NewWorkoutDataController {
         ToggleButton buttonGroupOne = (ToggleButton) group1.getSelectedToggle();
         ToggleButton buttonGroupTwo = (ToggleButton) group2.getSelectedToggle();
 
-        if (newWorkoutName != null && buttonGroupOne != null && buttonGroupTwo != null) {
+        if (!newWorkoutName.getText().isEmpty() && buttonGroupOne != null && buttonGroupTwo != null) {
             exerciseData.add(newWorkoutName.getText());
             exerciseData.add(buttonGroupOne.getText());
             exerciseData.add(buttonGroupTwo.getText());
         } else {
-            System.out.println("No button is selected");
+            exerciseData = null;
         }
-
-        System.out.println(exerciseData);
 
         return exerciseData;
     }
-
-    
 }

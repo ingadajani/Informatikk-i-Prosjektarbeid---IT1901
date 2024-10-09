@@ -1,5 +1,6 @@
 package com.core;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -10,30 +11,36 @@ public class WorkoutSession {
     private String name;
     private Type type;
     private Intensity intensity;
+    private LocalDateTime date;
 
     private List<WorkoutSessionExercise> exerciseList = new ArrayList<>();
 
     public WorkoutSession(
         String name, 
         Type type, 
-        Intensity intensity
+        Intensity intensity,
+        LocalDateTime date
     ) {
         this.name = name;
         this.type = type;
         this.intensity = intensity;
+        this.date = date;
     }
 
-    public WorkoutSession() {
-    }
-
-
-    // Defensive copy constructor
     public WorkoutSession(WorkoutSession workoutSession) {
         this.name = workoutSession.name;
         this.type = workoutSession.type;
         this.intensity = workoutSession.intensity;
-        
-        this.exerciseList = new ArrayList<>(workoutSession.exerciseList);
+        this.date = LocalDateTime.now();
+
+        this.exerciseList = new ArrayList<>();
+        for (WorkoutSessionExercise exercise : workoutSession.exerciseList) {
+            WorkoutSessionExercise copyExercise = new WorkoutSessionExercise(exercise);
+            exerciseList.add(copyExercise);
+        }
+    }
+
+    public WorkoutSession() {
     }
 
     public void setName(String name) {
@@ -50,6 +57,10 @@ public class WorkoutSession {
 
     public void setExerciseList(List<WorkoutSessionExercise> exerciseList) {
         this.exerciseList = exerciseList;
+    }
+
+    public void setDate(LocalDateTime date) {
+        this.date = date;
     }
 
     public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
@@ -78,5 +89,9 @@ public class WorkoutSession {
 
     public Intensity getIntensity() {
         return this.intensity;
+    }
+
+    public LocalDateTime getDate() {
+        return this.date;
     }
 }

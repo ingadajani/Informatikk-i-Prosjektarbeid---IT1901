@@ -14,6 +14,7 @@ import com.core.UserManager;
 import com.core.WorkoutSession;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.json.internal.AppModule;
 
 public class AppPersistence {
@@ -23,6 +24,7 @@ public class AppPersistence {
     public AppPersistence() {
         mapper = new ObjectMapper();
         mapper.registerModule(new AppModule());
+        mapper.registerModule(new JavaTimeModule());
         mapper.enable(SerializationFeature.INDENT_OUTPUT);
     }
 
@@ -38,6 +40,10 @@ public class AppPersistence {
 
     public void setSaveFile(String saveFile) {
         this.filePath = Paths.get(System.getProperty("user.home"), saveFile);
+    }
+
+    public void setTestFile(Path path) {
+        this.filePath = path;
     }
 
     public Path getFilePath() {

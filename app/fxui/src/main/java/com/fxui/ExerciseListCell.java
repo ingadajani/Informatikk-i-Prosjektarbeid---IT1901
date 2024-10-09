@@ -13,11 +13,8 @@ public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
     
     private HBox root;
     private ExerciseComponentController controller;
-    private boolean hideRemoveButton;
-
 
     public ExerciseListCell(boolean hideRemoveButton) {
-        this.hideRemoveButton = hideRemoveButton;
         
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseListComponent.fxml"));

@@ -134,8 +134,12 @@ public class UserManager {
         for (User user : userList) {
             string.append(user + ", ");
         }
-        string.deleteCharAt(string.lastIndexOf(","));
-        string.deleteCharAt(string.lastIndexOf(" "));
+
+        if (!userList.isEmpty()) {
+            string.deleteCharAt(string.lastIndexOf(","));
+            string.deleteCharAt(string.lastIndexOf(" "));
+        }
+        
         string.append("]");
         return string.toString();
     }
