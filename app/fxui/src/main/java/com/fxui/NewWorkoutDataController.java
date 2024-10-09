@@ -19,6 +19,7 @@ import javafx.scene.control.Hyperlink;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.stage.Stage;
 
 public class NewWorkoutDataController {
     
@@ -51,7 +52,7 @@ public class NewWorkoutDataController {
      * Må implementere kode s.a input data fra brukeren blir lagret og ny WorkoutSession objekt opprettes
      * Dette skal lagres automatisk i databasen til brukeren
      */
-
+    
     @FXML
     void handleFinishedButton() {
 
@@ -102,6 +103,4 @@ public class NewWorkoutDataController {
 
         return exerciseData;
     }
-
-    
 }

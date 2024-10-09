@@ -19,7 +19,7 @@
                <font>
                   <Font size="14.0" />
                </font></Hyperlink>
-            <Label alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="209.0" text="PLACEHOLDER">
+            <Label alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="209.0" text="Treningsøkter">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>

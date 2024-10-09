@@ -2,6 +2,7 @@ package com.fxui;
 
 import com.core.User;
 import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
 import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
 
@@ -32,6 +33,7 @@ public class WorkoutListController {
             @Override
             public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
                 return new WorkoutListCell(false);
+                return new WorkoutListCell(false);
             }
         });
 
@@ -41,7 +43,7 @@ public class WorkoutListController {
 
         workoutListView.setItems(getSessions());
 
-        // Denne legger celle-elementet til i workout listen.
+        
         workoutListView.setOnMouseClicked(event -> {
             WorkoutSession selectedWorkout = workoutListView.getSelectionModel().getSelectedItem();
             if (selectedWorkout != null) {
@@ -54,7 +56,7 @@ public class WorkoutListController {
                 DirectUserManagerAccess.setCurrentWorkoutSession(newSession);
                 LoadPage.loadPage("newWorkout");
             }
-        });
+        });        
     }
 
     @FXML
