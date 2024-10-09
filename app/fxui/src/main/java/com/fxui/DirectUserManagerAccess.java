@@ -50,12 +50,14 @@ public class DirectUserManagerAccess {
         DirectUserManagerAccess.username = username;
     }
 
-    public static void setCurrentWorkoutSession(WorkoutSession workoutSession) {
-        DirectUserManagerAccess.currentWorkoutSession = workoutSession;
+     // Setter that makes a defensive copy to access a dynamic field as static
+     public static void setCurrentWorkoutSession(WorkoutSession workoutSession) {
+        DirectUserManagerAccess.currentWorkoutSession = new WorkoutSession(workoutSession);
     }
 
+    // Getter that returns the defensive copy of a workoutSession
     public static WorkoutSession getCurrentWorkoutSession() {
-        return currentWorkoutSession;
+        return new WorkoutSession(currentWorkoutSession);
     }
 
     public static void autoSaveUserManager() {

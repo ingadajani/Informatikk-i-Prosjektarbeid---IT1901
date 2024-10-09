@@ -26,6 +26,16 @@ public class WorkoutSession {
     public WorkoutSession() {
     }
 
+
+    // Defensive copy constructor
+    public WorkoutSession(WorkoutSession session) {
+        this.name = session.name;
+        this.type = session.type;
+        this.intensity = session.intensity;
+        
+        this.exerciseList = new ArrayList<>(session.exerciseList);
+    }
+
     public void setName(String name) {
         this.name = name;
     }
