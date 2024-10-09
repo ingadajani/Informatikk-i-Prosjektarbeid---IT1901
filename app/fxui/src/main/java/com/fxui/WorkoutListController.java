@@ -2,7 +2,6 @@ package com.fxui;
 
 import com.core.User;
 import com.core.WorkoutSession;
-import com.core.WorkoutSessionExercise;
 import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
 
@@ -32,7 +31,6 @@ public class WorkoutListController {
          workoutListView.setCellFactory(new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
             @Override
             public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
-                return new WorkoutListCell(false);
                 return new WorkoutListCell(false);
             }
         });

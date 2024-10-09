@@ -120,9 +120,6 @@ public class NewWorkoutController {
         stage.show();
 
     }
-    public void setCurrentWorkoutSession(WorkoutSession workoutSession) {
-        this.currentWorkoutSession = workoutSession;
-    }
 
     // TODO //
 
