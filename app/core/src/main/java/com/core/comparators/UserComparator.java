@@ -1,10 +1,11 @@
 package com.core.comparators;
 
+import java.io.Serializable;
 import java.util.Comparator;
 
 import com.core.User;
 
-public class UserComparator implements Comparator<User> {
+public class UserComparator implements Comparator<User>, Serializable {
 
     @Override
     public int compare(User o1, User o2) {
