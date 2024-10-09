@@ -67,6 +67,8 @@ public class NewWorkoutController {
             }
         });
 
+        exerciseListView.setPlaceholder(new Label("Add a workout!"));
+
         // SLUTT PÅ GENERERT KODEBLOKK
 
         exerciseListView.setItems(getWorkoutSessionExercises());
@@ -78,8 +80,6 @@ public class NewWorkoutController {
             if (selectedExercise != null) {
 
                 try {
-                    addExerciseToWorkoutSession(selectedExercise);
-
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
                     Parent root = loader.load();
 

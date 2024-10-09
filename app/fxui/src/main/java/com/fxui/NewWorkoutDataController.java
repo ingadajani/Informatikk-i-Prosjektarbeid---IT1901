@@ -92,7 +92,7 @@ public class NewWorkoutDataController {
         ToggleButton buttonGroupOne = (ToggleButton) group1.getSelectedToggle();
         ToggleButton buttonGroupTwo = (ToggleButton) group2.getSelectedToggle();
 
-        if (newWorkoutName != null && buttonGroupOne != null && buttonGroupTwo != null) {
+        if (!newWorkoutName.getText().isEmpty() && buttonGroupOne != null && buttonGroupTwo != null) {
             exerciseData.add(newWorkoutName.getText());
             exerciseData.add(buttonGroupOne.getText());
             exerciseData.add(buttonGroupTwo.getText());

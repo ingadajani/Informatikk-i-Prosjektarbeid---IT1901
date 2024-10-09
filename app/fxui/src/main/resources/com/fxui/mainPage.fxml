@@ -18,7 +18,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
+<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
    <center>
       <TabPane prefHeight="366.0" prefWidth="320.0" side="BOTTOM" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -30,9 +30,9 @@
                            <children>
                               <HBox alignment="BOTTOM_CENTER" prefHeight="100.0" prefWidth="200.0">
                                  <children>
-                                    <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="251.0" text="Reps &amp; Records">
+                                    <Label alignment="BOTTOM_RIGHT" prefHeight="66.0" prefWidth="268.0" text="Reps &amp; Records">
                                        <font>
-                                          <Font name="System Bold" size="20.0" />
+                                          <Font name="System Bold" size="26.0" />
                                        </font>
                                     </Label>
                                     <Hyperlink alignment="BOTTOM_RIGHT" onAction="#handleHelpClick" prefHeight="68.0" prefWidth="103.0" text="Help" underline="true">
@@ -100,17 +100,20 @@
                               <Line endX="320.0" />
                            </children>
                         </VBox>
-                        <HBox prefHeight="70.0" prefWidth="320.0">
+                        <HBox alignment="CENTER" prefHeight="70.0" prefWidth="320.0">
                            <children>
-                              <Button fx:id="addNewExercise" mnemonicParsing="false" onAction="#handleAddNewExercise" prefHeight="38.0" prefWidth="90.0" text="Add" />
-                              <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="194.0" text="Exercises">
+                              <Button fx:id="addNewExercise" mnemonicParsing="false" onAction="#handleAddNewExercise" prefHeight="38.0" prefWidth="70.0" text="Add">
+                                 <HBox.margin>
+                                    <Insets left="5.0" />
+                                 </HBox.margin></Button>
+                              <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="134.0" text="Exercises">
                                  <font>
                                     <Font name="System Bold" size="20.0" />
                                  </font>
                               </Label>
                               <Hyperlink alignment="BOTTOM_RIGHT" onAction="#handleHelpClick" prefHeight="68.0" prefWidth="130.0" text="Help" underline="true">
                                  <font>
-                                    <Font name="System Bold" size="14.0" />
+                                    <Font name="System Bold" size="16.0" />
                                  </font>
                               </Hyperlink>
                            </children>
@@ -130,14 +133,14 @@
                               <Line endX="320.0" />
                            </children>
                         </VBox>
-                        <HBox prefHeight="70.0" prefWidth="320.0">
+                        <HBox alignment="CENTER" prefHeight="70.0" prefWidth="320.0">
                            <children>
-                              <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="204.0" text="Settings">
+                              <Label alignment="BOTTOM_RIGHT" prefHeight="68.0" prefWidth="220.0" text="Settings">
                                  <font>
                                     <Font name="System Bold" size="20.0" />
                                  </font>
                               </Label>
-                              <Hyperlink alignment="BOTTOM_RIGHT" onAction="#handleHelpClick" prefHeight="68.0" prefWidth="119.0" text="Help" underline="true">
+                              <Hyperlink alignment="BOTTOM_RIGHT" onAction="#handleHelpClick" prefHeight="68.0" prefWidth="150.0" text="Help" underline="true">
                                  <font>
                                     <Font name="System Bold" size="14.0" />
                                  </font>
@@ -158,7 +161,7 @@
                               <Line endX="320.0" />
                            </children>
                         </VBox>
-                        <HBox prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="470.0" AnchorPane.leftAnchor="-0.5" AnchorPane.rightAnchor="-0.19999999999998863" AnchorPane.topAnchor="-0.5">
+                        <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" AnchorPane.bottomAnchor="470.0" AnchorPane.leftAnchor="-0.5" AnchorPane.rightAnchor="-0.19999999999998863" AnchorPane.topAnchor="-0.5">
                            <children>
                               <Label alignment="BOTTOM_CENTER" prefHeight="68.0" prefWidth="320.0" text="Profile">
                                  <font>

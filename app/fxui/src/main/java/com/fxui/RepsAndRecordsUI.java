@@ -53,6 +53,9 @@ public class RepsAndRecordsUI extends Application {
 
 
         scene = new Scene(loadFXML("login"), 320, 568);
+
+        scene.getStylesheets().add(RepsAndRecordsUI.class.getResource("styles.css").toExternalForm());
+
         stage.setScene(scene);
         stage.show();
     }

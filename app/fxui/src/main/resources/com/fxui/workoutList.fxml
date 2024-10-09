@@ -11,15 +11,15 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.WorkoutListController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-background-color: #353535;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.WorkoutListController">
    <children>
       <HBox prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink alignment="BASELINE_CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Main Page" underline="true">
+            <Hyperlink alignment="CENTER" onAction="#handleCloseButton" prefHeight="70.0" prefWidth="83.0" text="Main Page" textFill="WHITE" underline="true">
                <font>
-                  <Font size="14.0" />
+                  <Font name="System Bold" size="14.0" />
                </font></Hyperlink>
-            <Label alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="209.0" text="Treningsøkter">
+            <Label alignment="CENTER" prefHeight="70.0" prefWidth="154.0" text="Treningsøkter" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>

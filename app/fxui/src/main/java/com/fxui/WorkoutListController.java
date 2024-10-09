@@ -9,6 +9,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Hyperlink;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.util.Callback;
@@ -36,6 +37,8 @@ public class WorkoutListController {
         });
 
         // SLUTT PÅ GENERERT KODEBLOKK
+
+        workoutListView.setPlaceholder(new Label("No workouts saved yet"));
 
         // Må lage en metode for å laste inn alle øvelser i databasen
 

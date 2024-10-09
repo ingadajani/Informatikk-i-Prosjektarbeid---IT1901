@@ -42,7 +42,7 @@ public class ExerciseComponentController {
 
     public void exerciseListVersion() {
         removeButton.setVisible(false);
-        infoButton.setTranslateX(infoButton.getTranslateX() + 50);
+        infoButton.setTranslateX(infoButton.getTranslateX() + 30);
     }
 
 }
