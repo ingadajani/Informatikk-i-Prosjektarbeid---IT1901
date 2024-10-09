@@ -68,16 +68,18 @@ public class NewWorkoutController {
         });
 
         // SLUTT PÅ GENERERT KODEBLOKK
+
+        exerciseListView.setItems(getWorkoutSessionExercises());
         
         startClock();
-
-        // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
 
         exerciseListView.setOnMouseClicked(event -> {
             selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
             if (selectedExercise != null) {
 
                 try {
+                    addExerciseToWorkoutSession(selectedExercise);
+
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
                     Parent root = loader.load();
 

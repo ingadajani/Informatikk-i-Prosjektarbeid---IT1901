@@ -1,6 +1,7 @@
 package com.fxui;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,7 +51,7 @@ public class NewWorkoutDataController {
      * Må implementere kode s.a input data fra brukeren blir lagret og ny WorkoutSession objekt opprettes
      * Dette skal lagres automatisk i databasen til brukeren
      */
-
+    
     @FXML
     void handleFinishedButton() {
 
@@ -59,7 +60,8 @@ public class NewWorkoutDataController {
         if (workoutMetaData != null) {
             WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0), 
                                                                     Enum.valueOf(Type.class, workoutMetaData.get(1)), 
-                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)));
+                                                                        Enum.valueOf(Intensity.class, workoutMetaData.get(2)),
+                                                                            LocalDateTime.now());
             user.addSession(newWorkoutSession);
 
             DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);
@@ -100,6 +102,4 @@ public class NewWorkoutDataController {
 
         return exerciseData;
     }
-
-    
 }

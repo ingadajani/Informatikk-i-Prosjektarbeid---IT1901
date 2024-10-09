@@ -89,6 +89,12 @@ public class MainPageController {
 
     @FXML
     void handleRepeatWorkoutButton() {
+        try {
+
+            RepsAndRecordsUI.setRoot("workoutList");
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
 
     }
 
