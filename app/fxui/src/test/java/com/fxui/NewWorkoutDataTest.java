@@ -2,9 +2,15 @@ package com.fxui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.core.UserManager;
+import com.core.enums.Intensity;
+import com.core.enums.Type;
+import com.fxui.util.LoadPage;
+import com.json.AppPersistence;
 import java.nio.file.Path;
 import java.util.ArrayList;
-
+import javafx.scene.control.DialogPane;
+import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,85 +19,85 @@ import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 
-import com.core.UserManager;
-import com.core.enums.Intensity;
-import com.core.enums.Type;
-import com.fxui.util.LoadPage;
-import com.json.AppPersistence;
-
-import javafx.scene.control.DialogPane;
-import javafx.stage.Stage;
-
+/**
+ * Test class for a new workout.
+ * Only Meta Data.
+ */
 @ExtendWith(ApplicationExtension.class)
 public class NewWorkoutDataTest {
 
-    @BeforeAll
-    public static void setupHeadless() {
-        RepsAndRecordsUI.supportHeadless();
-    }
+  @BeforeAll
+  public static void setupHeadless() {
+    RepsAndRecordsUi.supportHeadless();
+  }
 
-    @Start
-    private void start(Stage stage) throws Exception {
+  @Start
+  private void start(Stage stage) throws Exception {
 
-        AppPersistence appPersistence = new AppPersistence();
-        Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
-        appPersistence.setTestFile(testFilePath);
+    AppPersistence appPersistence = new AppPersistence();
+    Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+    appPersistence.setTestFile(testFilePath);
 
-        UserManager userManager = appPersistence.loadUserManager();
+    UserManager userManager = appPersistence.loadUserManager();
 
-        
-        RepsAndRecordsUI.setUpTest(appPersistence, userManager);
-        
-        RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
-        mainApp.start(stage);
-        
-        DirectUserManagerAccess.getInstance().setUsername("Test");
-        
-        // Resetting the workout session list for each test
-        DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream().filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername())).findFirst().get().setWorkoutList(new ArrayList<>());
-        
-        LoadPage.loadPage("newWorkoutData");
-    }
+    RepsAndRecordsUi.setUpTest(appPersistence, userManager);
 
-    @Test
-    void testEmptyFields(FxRobot robot) {
-        robot.clickOn("#finishedButton");
+    RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
+    mainApp.start(stage);
 
-        // Should open an error display:
+    DirectUserManagerAccess.getInstance().setUsername("Test");
 
-        DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+    // Resetting the workout session list for each test
+    DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
+        .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername()))
+        .findFirst().get()
+        .setWorkoutList(new ArrayList<>());
 
-        Assertions.assertThat(dialogPane).isNotNull();
-    }
+    LoadPage.loadPage("newWorkoutData");
+  }
 
-    @Test
-    void testFilledFields(FxRobot robot) {
-        robot.clickOn("#newWorkoutName");
-        robot.write("New Test Workout");
+  @Test
+  void testEmptyFields(FxRobot robot) {
+    robot.clickOn("#finishedButton");
 
-        robot.clickOn("STRENGTH");
+    // Should open an error display:
 
-        robot.clickOn("HIGH");
+    DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
 
-        robot.clickOn("#finishedButton");
-        
-        Assertions.assertThat(robot.lookup("#newWorkoutPage")).isNotNull();
+    Assertions.assertThat(dialogPane).isNotNull();
+  }
 
-        robot.clickOn("#workoutCloseButton");
+  @Test
+  void testFilledFields(FxRobot robot) {
+    robot.clickOn("#newWorkoutName");
+    robot.write("New Test Workout");
 
-        robot.clickOn("#closeAndSaveButton");
+    robot.clickOn("STRENGTH");
 
-        assertEquals("New Test Workout", DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getName());
-        assertEquals(Type.STRENGTH, DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getType());
-        assertEquals(Intensity.HIGH, DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getIntensity());
+    robot.clickOn("HIGH");
 
-    }
+    robot.clickOn("#finishedButton");
 
-    @Test
-    void testReturnbutton(FxRobot robot) {
-        robot.clickOn("#returnButton");
+    Assertions.assertThat(robot.lookup("#newWorkoutPage")).isNotNull();
 
-        Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
-    }
-    
+    robot.clickOn("#workoutCloseButton");
+
+    robot.clickOn("#closeAndSaveButton");
+
+    assertEquals("New Test Workout",
+        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getName());
+    assertEquals(Type.STRENGTH,
+        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getType());
+    assertEquals(Intensity.HIGH,
+        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getIntensity());
+
+  }
+
+  @Test
+  void testReturnbutton(FxRobot robot) {
+    robot.clickOn("#returnButton");
+
+    Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
+  }
+
 }

@@ -1,67 +1,55 @@
 package com.fxui;
 
-import java.io.IOException;
-import java.time.LocalTime;
-
 import com.core.User;
 import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
-
+import com.fxui.util.LoadPage;
+import java.time.LocalTime;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
+/**
+ * Controller for a close overlay.
+ */
 public class CloseOverlayController {
 
+  @FXML
+  private Button closeButton;
 
-    @FXML
-    private Button closeButton;
+  private LocalTime duration;
 
-    private LocalTime duration;
+  @FXML
+  void handleCloseButton() {
+    LoadPage.loadPage("mainPage");
+  }
 
-    @FXML
-    void handleCloseButton() {
-        try {
-            RepsAndRecordsUI.setRoot("mainPage");
-            closeWindow();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+  @FXML
+  void handleCloseAndSaveButton() {
 
-    /*
-     * TODO:
-     * 
-     * Implementere lukking og lagringslogikk
-     */
+    User user = GetUser.getUser();
 
-    @FXML
-    void handleCloseAndSaveButton() {
+    WorkoutSession currentSession = 
+        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
 
-        try {
-            User user = GetUser.getUser();
+    currentSession.setDurationTime(duration);
 
-            WorkoutSession currentSession = DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
+    user.addSession(currentSession);
 
-            currentSession.setDurationTime(duration);
+    DirectUserManagerAccess.getInstance().autoSaveUserManager();
 
-            user.addSession(currentSession);
+    LoadPage.loadPage("mainPage");
 
-            DirectUserManagerAccess.getInstance().autoSaveUserManager();
-            RepsAndRecordsUI.setRoot("mainPage");
-            closeWindow();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        
-    }
+    closeWindow();
 
-    public void setSessionDurationTime(LocalTime duration) {
-        this.duration = duration;
-    }
+  }
 
-    private void closeWindow() {
-        Stage stage = (Stage) closeButton.getScene().getWindow();
-        stage.close();
-    }
+  public void setSessionDurationTime(LocalTime duration) {
+    this.duration = duration;
+  }
+
+  private void closeWindow() {
+    Stage stage = (Stage) closeButton.getScene().getWindow();
+    stage.close();
+  }
 }
