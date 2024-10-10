@@ -141,6 +141,9 @@ public class NewWorkoutController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
             Parent root = loader.load();
 
+            CloseOverlayController controller = loader.getController();
+            controller.setSessionDurationTime(this.currentTimeTotal);
+
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.show();

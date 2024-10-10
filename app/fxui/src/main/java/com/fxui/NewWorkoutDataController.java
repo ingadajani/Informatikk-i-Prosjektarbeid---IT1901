@@ -5,12 +5,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.core.User;
 import com.core.WorkoutSession;
 import com.core.enums.Intensity;
 import com.core.enums.Type;
 import com.fxui.util.DisplayErrorMessage;
-import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
 
 import javafx.fxml.FXML;
@@ -38,13 +36,6 @@ public class NewWorkoutDataController {
     @FXML
     private Hyperlink returnButton;
 
-    private User user;
-
-    @FXML
-    void initialize() {
-        this.user = GetUser.getUser();
-    }
-
     /*
      * TODO
      * 
@@ -62,7 +53,6 @@ public class NewWorkoutDataController {
                                                                     Enum.valueOf(Type.class, workoutMetaData.get(1)), 
                                                                         Enum.valueOf(Intensity.class, workoutMetaData.get(2)),
                                                                             LocalDateTime.now());
-            user.addSession(newWorkoutSession);
 
             DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(newWorkoutSession);
 

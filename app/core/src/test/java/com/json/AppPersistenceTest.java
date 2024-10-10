@@ -8,7 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.BeforeAll;
@@ -123,7 +122,9 @@ public class AppPersistenceTest {
 
         assertEquals("usermanager.json", file.getName());
 
-        String expectedPath = Paths.get(System.getProperty("user.home"), "usermanager.json").toString();
+        // Not really any point in having these? Mac and Windows have different Path setups
+
+        // String expectedPath = Paths.get(System.getProperty("user.home"), "usermanager.json").toString();
 
         // assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 

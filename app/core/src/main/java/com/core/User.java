@@ -125,7 +125,7 @@ public class User {
     }
 
     public List<WorkoutSession> getSessions() {
-        return new ArrayList<>(workoutList);
+        return new ArrayList<WorkoutSession>(workoutList);
     }
 
     public String getUsername() {
