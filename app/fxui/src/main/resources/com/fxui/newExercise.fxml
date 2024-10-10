@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
@@ -8,15 +9,14 @@
 <?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.geometry.Insets?>
 
-<VBox fx:id="newExercisePage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-background-color: #333333;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewExerciseController" spacing="15" alignment="TOP_CENTER">
+<VBox fx:id="newExercisePage" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" spacing="7.0" style="-fx-background-color: #333333;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewExerciseController">
    <children>
       <!-- Header -->
-      <HBox prefHeight="100.0" prefWidth="200.0" alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10;">
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="10" style="-fx-padding: 10;">
          <children>
-            <Hyperlink onAction="#handleCloseButton" text="Close" style="-fx-text-fill: white;" underline="true" />
-            <Label fx:id="newExerciseLabel" text="New Exercise" style="-fx-text-fill: white; -fx-font-size: 20px;"/>
+            <Hyperlink onAction="#handleCloseButton" prefHeight="26.0" prefWidth="158.0" style="-fx-text-fill: white;" text="Close" underline="true" />
+            <Label fx:id="newExerciseLabel" prefHeight="32.0" prefWidth="255.0" style="-fx-text-fill: white; -fx-font-size: 20px;" text="New Exercise" />
          </children>
          <padding>
             <Insets left="100.0" right="10.0" />
@@ -24,79 +24,72 @@
       </HBox>
 
       <!-- Name Label and TextField -->
-      <Label text="Name:" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
-      <TextField fx:id="newExerciseName" promptText="Name the Exercise" 
-                 style="-fx-background-color: #eeeeee; -fx-background-radius: 10; -fx-padding: 5 15 5 15; -fx-font-size: 14px;">
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-font-size: 20px;" text="Name:" />
+      <TextField fx:id="newExerciseName" alignment="CENTER" prefWidth="320.0" promptText="Name the Exercise" style="-fx-background-color: #eeeeee; -fx-background-radius: 5; -fx-padding: 5 15 5 15; -fx-font-size: 14px;">
          <VBox.margin>
-            <Insets top="0" bottom="0" left="15" right="15" />
+            <Insets bottom="0" left="15" right="15" top="0" />
          </VBox.margin>
       </TextField>
 
       <!-- Purpose Section -->
-      <Label text="Purpose:" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
-      <Label text="What musclegroup is used?" style="-fx-text-fill: white;" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-font-size: 16px;" text="Purpose:" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white;" text="What musclegroup is used?" />
 
       <!-- Muscle group selection -->
-      <HBox prefHeight="100.0" prefWidth="200.0" alignment="CENTER" spacing="10">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
          <children>
-            <ToggleButton mnemonicParsing="false" selected="true" text="Legs" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;">
+            <ToggleButton mnemonicParsing="false" selected="true" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Legs">
                <toggleGroup>
                   <ToggleGroup fx:id="group1" />
                </toggleGroup>
             </ToggleButton>
-            <ToggleButton mnemonicParsing="false" text="Arms" toggleGroup="$group1" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" />
-            <ToggleButton mnemonicParsing="false" text="Abdominals" toggleGroup="$group1" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"/>
-            <ToggleButton mnemonicParsing="false" text="Chest" toggleGroup="$group1" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"/>
-            <ToggleButton mnemonicParsing="false" text="Back" toggleGroup="$group1" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"/>
+            <ToggleButton mnemonicParsing="false" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Arms" toggleGroup="$group1" />
+            <ToggleButton mnemonicParsing="false" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Abdominals" toggleGroup="$group1" />
+            <ToggleButton mnemonicParsing="false" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Chest" toggleGroup="$group1" />
+            <ToggleButton mnemonicParsing="false" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Back" toggleGroup="$group1" />
          </children>
       </HBox>
 
       <!-- Mechanics Section -->
-      <Label text="Mechanics:" style="-fx-text-fill: white; -fx-padding: 10 10 10 10; -fx-font-size: 16px;"/>
-      <Label text="Is this a compounding or isolating movement?" wrapText="true"  style="-fx-text-fill: white; -fx-font-size: 11px;" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-padding: 10 10 10 10; -fx-font-size: 16px;" text="Mechanics:" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-font-size: 11px;" text="Is this a compounding or isolating movement?" wrapText="true" />
 
       <!-- Mechanics selection -->
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <ToggleButton mnemonicParsing="false" selected="true" text="Compound" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"
-            prefWidth="80">
+            <ToggleButton mnemonicParsing="false" prefWidth="80" selected="true" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 5;" text="Compound">
                <toggleGroup>
                   <ToggleGroup fx:id="group2" />
                </toggleGroup>
                <HBox.margin>
-                  <Insets top="0" bottom="0" left="55" right="55" />
+                  <Insets bottom="0" left="55" right="55" top="0" />
                </HBox.margin>
             </ToggleButton>
-            <ToggleButton mnemonicParsing="false" text="Isolating" toggleGroup="$group2" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"
-            prefWidth="80"/>
+            <ToggleButton mnemonicParsing="false" prefWidth="80" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 5;" text="Isolating" toggleGroup="$group2" />
          </children>
       </HBox>
 
       <!-- Force Section -->
-      <Label text="Force:" style="-fx-text-fill: white; -fx-font-size: 16px;" />
-      <Label text="Are you pulling or pushing in this exercise?" style="-fx-text-fill: white; -fx-font-size: 12px;" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-font-size: 16px;" text="Force:" />
+      <Label alignment="CENTER" prefWidth="320.0" style="-fx-text-fill: white; -fx-font-size: 12px;" text="Are you pulling or pushing in this exercise?" />
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <ToggleButton mnemonicParsing="false" selected="true" text="Push" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;"
-            prefWidth="80">
+            <ToggleButton mnemonicParsing="false" prefWidth="80" selected="true" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Push">
                <toggleGroup>
                   <ToggleGroup fx:id="group3" />
                </toggleGroup>
                <HBox.margin>
-                  <Insets top="0" bottom="0" left="55" right="55" />
+                  <Insets bottom="0" left="55" right="55" top="0" />
                </HBox.margin>
             </ToggleButton>
-            <ToggleButton mnemonicParsing="false" text="Pull" toggleGroup="$group3" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" 
-            prefWidth="80"/>
+            <ToggleButton mnemonicParsing="false" prefWidth="80" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-background-radius: 10;" text="Pull" toggleGroup="$group3" />
          </children>
       </HBox>
 
       <!-- Save Button -->
-      <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSaveButton" text="Save" 
-            style="-fx-background-color: #e8b320; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-size: 30px;"
-            prefWidth="200">
+      <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSaveButton" prefWidth="200" style="-fx-background-color: #e8b320; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-size: 30px;" text="Save">
          <VBox.margin>
-            <Insets top="10" bottom="20" left="15" right="15" />
+            <Insets bottom="20" left="15" right="15" top="10" />
          </VBox.margin>
       </Button>
 
