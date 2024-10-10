@@ -3,10 +3,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-    <artifactId>parent</artifactId>
-    <groupId>gruppe25.app</groupId>
-    <version>1.0-SNAPSHOT</version>
-  </parent>
+        <artifactId>parent</artifactId>
+        <groupId>gruppe25.app</groupId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
 
 
     <groupId>com.fxui</groupId>
@@ -69,6 +69,12 @@
             <artifactId>junit-jupiter-engine</artifactId>
             <version>${org.junit.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-annotations</artifactId>
+            <version>${spotbugs.annotations.version}</version>
         </dependency>
 
         <dependency>
@@ -148,7 +154,6 @@
                     </execution>
                 </executions>
             </plugin>
-
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
@@ -156,7 +161,10 @@
                     <propertyName>jaCoCoArgLine</propertyName>
                 </configuration>
             </plugin>
-
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+            </plugin>
         </plugins>
     </build>
 </project>

@@ -40,14 +40,14 @@ public class MainPageTest {
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
         mainApp.start(stage);
 
-        DirectUserManagerAccess.setUsername("Test");
+        DirectUserManagerAccess.getInstance().setUsername("Test");
 
         // Resetting the exercise database for the user between tests
-        DirectUserManagerAccess.getUserManager().getUsers().stream()
-                                                                .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getUsername()))
+        DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
+                                                                .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername()))
                                                                     .findFirst()
                                                                         .get()
-                                                                            .setExercises(DirectUserManagerAccess.getUserManager().getExerciseDatabase());
+                                                                            .setExercises(DirectUserManagerAccess.getInstance().getUserManager().getExerciseDatabase());
 
         LoadPage.loadPage("mainPage");
     }

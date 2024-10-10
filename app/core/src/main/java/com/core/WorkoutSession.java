@@ -1,6 +1,8 @@
 package com.core;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -12,6 +14,7 @@ public class WorkoutSession {
     private Type type;
     private Intensity intensity;
     private LocalDateTime date;
+    private LocalTime sessionDurationTime = LocalTime.of(0, 0, 0);
 
     private List<WorkoutSessionExercise> exerciseList = new ArrayList<>();
 
@@ -24,14 +27,14 @@ public class WorkoutSession {
         this.name = name;
         this.type = type;
         this.intensity = intensity;
-        this.date = date;
+        this.date = date.truncatedTo(ChronoUnit.MINUTES);
     }
 
     public WorkoutSession(WorkoutSession workoutSession) {
         this.name = workoutSession.name;
         this.type = workoutSession.type;
         this.intensity = workoutSession.intensity;
-        this.date = LocalDateTime.now();
+        this.date = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
 
         this.exerciseList = new ArrayList<>();
         for (WorkoutSessionExercise exercise : workoutSession.exerciseList) {
@@ -60,7 +63,11 @@ public class WorkoutSession {
     }
 
     public void setDate(LocalDateTime date) {
-        this.date = date;
+        this.date = date.truncatedTo(ChronoUnit.MINUTES);
+    }
+
+    public void setDurationTime(LocalTime duration) {
+        this.sessionDurationTime = duration;
     }
 
     public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
@@ -93,5 +100,9 @@ public class WorkoutSession {
 
     public LocalDateTime getDate() {
         return this.date;
+    }
+
+    public LocalTime getDurationTime() {
+        return this.sessionDurationTime;
     }
 }

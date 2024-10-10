@@ -141,6 +141,9 @@ public class NewWorkoutController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
             Parent root = loader.load();
 
+            CloseOverlayController controller = loader.getController();
+            controller.setSessionDurationTime(this.currentTimeTotal);
+
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.show();
@@ -153,8 +156,7 @@ public class NewWorkoutController {
     // METODER
 
     public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
-        WorkoutSession session = DirectUserManagerAccess.getCurrentWorkoutSession();
-
+        WorkoutSession session = DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
         session.addExerciseToWorkout(exercise);
 
         refreshListView();
@@ -188,6 +190,6 @@ public class NewWorkoutController {
     }
 
     private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
-        return FXCollections.observableArrayList(DirectUserManagerAccess.getCurrentWorkoutSession().getExerciseList());
+        return FXCollections.observableArrayList(DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList());
     }
 }

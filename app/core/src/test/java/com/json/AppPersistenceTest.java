@@ -122,7 +122,9 @@ public class AppPersistenceTest {
 
         assertEquals("usermanager.json", file.getName());
 
-        // Path to file should be "C:/yourUser/usermanager.json"
+        // Not really any point in having these? Mac and Windows have different Path setups
+
+        // String expectedPath = Paths.get(System.getProperty("user.home"), "usermanager.json").toString();
 
         // assertEquals(System.getProperty("user.home")+"\\usermanager.json", filePath.toString());
 

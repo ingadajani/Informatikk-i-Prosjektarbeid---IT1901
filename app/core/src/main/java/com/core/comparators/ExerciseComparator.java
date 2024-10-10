@@ -1,10 +1,11 @@
 package com.core.comparators;
 
+import java.io.Serializable;
 import java.util.Comparator;
 
 import com.core.Exercise;
 
-public class ExerciseComparator implements Comparator<Exercise> {
+public class ExerciseComparator implements Comparator<Exercise>, Serializable {
 
     @Override
     public int compare(Exercise o1, Exercise o2) {

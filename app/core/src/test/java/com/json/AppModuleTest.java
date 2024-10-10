@@ -117,7 +117,7 @@ public class AppModuleTest {
          */
 
         try {
-            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"date\":\"2023-10-05T10:10\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],\"warmupSets\":[]}]}", mapper.writeValueAsString(session1));
+            assertEquals("{\"name\":\"Early Morning Workout\",\"type\":\"STRENGTH\",\"intensity\":\"HIGH\",\"date\":\"2023-10-05T10:10\",\"sessionDurationTime\":\"00:00\",\"exerciseList\":[{\"exerciseName\":\"Benchpress\",\"purpose\":\"CHEST\",\"mechanics\":\"COMPOUND\",\"force\":\"PUSH\",\"workoutSets\":[],\"warmupSets\":[]}]}", mapper.writeValueAsString(session1));
         } catch (JsonProcessingException e) {
             e.printStackTrace();
         }
@@ -150,6 +150,7 @@ public class AppModuleTest {
             + "    \"type\": \"STRENGTH\","
             + "    \"intensity\": \"HIGH\","
             + "    \"date\": \"2023-10-05T10:10\","
+            + "    \"sessionDurationTime\":\"00:00\","
             + "    \"exerciseList\": [{"
             + "        \"exerciseName\": \"Benchpress\","
             + "        \"purpose\": \"CHEST\","
@@ -249,6 +250,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"HIGH\","
             + "        \"date\":\"2023-10-05T10:10\","
+            + "        \"sessionDurationTime\":\"00:00\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Benchpress\","
             + "            \"purpose\": \"CHEST\","
@@ -271,6 +273,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"MEDIUM\","
             + "        \"date\":\"2023-10-05T10:10\","
+            + "        \"sessionDurationTime\":\"00:00\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","
@@ -298,6 +301,7 @@ public class AppModuleTest {
             + "        \"type\": \"CARDIO\","
             + "        \"intensity\": \"MEDIUM\","
             + "        \"date\":\"2023-10-05T10:10\","
+            + "        \"sessionDurationTime\":\"00:00\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Run\","
             + "            \"purpose\": \"STAMINA\","
@@ -329,6 +333,7 @@ public class AppModuleTest {
             + "        \"type\": \"STRENGTH\","
             + "        \"intensity\": \"LOW\","
             + "        \"date\":\"2023-10-05T10:10\","
+            + "        \"sessionDurationTime\":\"00:00\","
             + "        \"exerciseList\": [{"
             + "            \"exerciseName\": \"Squat\","
             + "            \"purpose\": \"LEGS\","

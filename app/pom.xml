@@ -11,6 +11,7 @@
   <properties>
         <jackson.version>2.14.0-rc2</jackson.version>
         <org.junit.version>5.7.0</org.junit.version>
+        <spotbugs.annotations.version>4.8.6</spotbugs.annotations.version>
         <skipUiTests>false</skipUiTests>
         <headlessTests>false</headlessTests>
   </properties>
@@ -47,11 +48,18 @@
               <version>${org.junit.version}</version>
               <scope>test</scope>
             </dependency>
+            <dependency>
+              <groupId>com.github.spotbugs</groupId>
+              <artifactId>spotbugs-annotations</artifactId>
+              <version>${spotbugs.annotations.version}</version>
+          </dependency>
     </dependencies>
 </dependencyManagement>
     
   <build>  
-    <plugins>     
+    <plugins> 
+
+    <!-- JaCoCo configuration for code coverage analysis during tests. -->
       <plugin>         
         <groupId>org.jacoco</groupId>        
         <artifactId>jacoco-maven-plugin</artifactId>        
@@ -64,9 +72,59 @@
           </execution>     
         </executions>
       </plugin>
+
+    <!-- Checkstyle configuration to enforce coding standards and style guidelines. -->
+     <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-checkstyle-plugin</artifactId>
+          <version>3.2.0</version>
+          <dependencies>
+              <dependency>
+                  <groupId>com.puppycrawl.tools</groupId>
+                  <artifactId>checkstyle</artifactId>
+                  <version>10.3.4</version>
+              </dependency>
+          </dependencies>
+          <configuration>
+              <configLocation>google_checks.xml</configLocation>
+              <encoding>UTF-8</encoding>
+              <consoleOutput>true</consoleOutput>
+              <failsOnError>true</failsOnError>
+              <linkXRef>false</linkXRef>
+          </configuration>
+          <executions>
+              <execution>
+              <id>checkstyle-check</id>
+              <phase>verify</phase>
+              <goals>
+                  <goal>check</goal>
+              </goals>
+              </execution>
+          </executions>
+      </plugin>
+
+      <!-- SpotBugs configuration to perform static analysis and identify potential bugs. -->
+      <plugin>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-maven-plugin</artifactId>
+            <version>4.8.6.4</version>
+            <configuration>
+                <xmlOutput>false</xmlOutput>
+                <htmlOutput>true</htmlOutput>
+                <excludeFilterFile>config/spotbugs/exclude.xml</excludeFilterFile>
+            </configuration>
+            <executions>
+                <execution>
+                <id>spotbugs-check</id>
+                <phase>verify</phase>
+                <goals>
+                    <goal>check</goal>
+                </goals>
+                </execution>
+            </executions>
+        </plugin>
     </plugins>
   </build>
-    
   
   <modules>
     <module>core</module>  
@@ -75,6 +133,4 @@
     <module>aggregate-report</module>
   </modules>
       
-
-
 </project>

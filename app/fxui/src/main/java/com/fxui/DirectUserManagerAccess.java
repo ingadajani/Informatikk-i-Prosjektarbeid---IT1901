@@ -10,52 +10,58 @@ public class DirectUserManagerAccess {
 
     private static DirectUserManagerAccess instance;
     
-    private static UserManager userManager;
+    private UserManager userManager;
 
-    private static AppPersistence appPersistence;
+    private AppPersistence appPersistence;
+    
+    private String username;
 
-    private static String username;
+    private WorkoutSession currentWorkoutSession;
 
-    private static WorkoutSession currentWorkoutSession;
+    private DirectUserManagerAccess() {}
 
-    private DirectUserManagerAccess(UserManager userManager, AppPersistence appPersistence) {
-        DirectUserManagerAccess.userManager = userManager;
-        DirectUserManagerAccess.appPersistence = appPersistence;
-    }
+    public static synchronized DirectUserManagerAccess getInstance() {
 
-    public static DirectUserManagerAccess getInstance(UserManager userManager, AppPersistence appPersistence) {
         if (instance == null) {
-            instance = new DirectUserManagerAccess(userManager, appPersistence);
+            instance = new DirectUserManagerAccess();
         }
 
         return instance;
     }
 
-    public static AppPersistence getPersistence() {
+    public AppPersistence getAppPersistence() {
         return appPersistence;
     }
 
-    public static UserManager getUserManager() {
+    public void setAppPersistence(AppPersistence appPersistence) {
+        this.appPersistence = appPersistence;
+    }
+
+    public UserManager getUserManager() {
         return userManager;
     }
 
-    public static String getUsername() {
-        return username;
+    public void setUserManager(UserManager userManager) {
+        this.userManager = userManager;
     }
 
-    public static void setUsername(String username) {
-        DirectUserManagerAccess.username = username;
+    public String getUsername() {
+        return this.username;
     }
 
-    public static void setCurrentWorkoutSession(WorkoutSession workoutSession) {
-        DirectUserManagerAccess.currentWorkoutSession = workoutSession;
+    public void setUsername(String username) {
+        this.username = username;
     }
-
-    public static WorkoutSession getCurrentWorkoutSession() {
+    
+    public WorkoutSession getCurrentWorkoutSession() {
         return currentWorkoutSession;
     }
 
-    public static void autoSaveUserManager() {
+     public void setCurrentWorkoutSession(WorkoutSession workoutSession) {
+        this.currentWorkoutSession = workoutSession;
+    }
+
+    public void autoSaveUserManager() {
         if (appPersistence != null) {
             try {
                 appPersistence.saveUserManager(userManager);

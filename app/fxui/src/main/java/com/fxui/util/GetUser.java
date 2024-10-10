@@ -8,10 +8,10 @@ import com.fxui.DirectUserManagerAccess;
 public class GetUser {
 
     public static User getUser() {
-        Optional<User> user = DirectUserManagerAccess.getUserManager()
+        Optional<User> user = DirectUserManagerAccess.getInstance().getUserManager()
             .getUsers()
             .stream().
-            filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getUsername()))
+            filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername()))
             .findFirst();
 
         if (!user.isPresent()) {

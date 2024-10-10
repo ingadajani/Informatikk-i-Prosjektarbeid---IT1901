@@ -1,6 +1,5 @@
 package com.fxui;
 
-import com.core.User;
 import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
@@ -49,12 +48,9 @@ public class WorkoutListController {
             WorkoutSession selectedWorkout = workoutListView.getSelectionModel().getSelectedItem();
             if (selectedWorkout != null) {
                 // Når man klikker på en tidligere workout så lager man en ny en:
-                User user = GetUser.getUser();
                 WorkoutSession newSession = new WorkoutSession(selectedWorkout);
 
-                user.addSession(newSession);
-
-                DirectUserManagerAccess.setCurrentWorkoutSession(newSession);
+                DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(newSession);
                 LoadPage.loadPage("newWorkout");
             }
         });        

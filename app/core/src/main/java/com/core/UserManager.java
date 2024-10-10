@@ -21,6 +21,12 @@ public class UserManager {
         loadExercises();
     }
 
+    // Copy constructor
+    public UserManager(UserManager userManager) {
+        this.userList = new ArrayList<>(userManager.userList); 
+        this.exerciseDatabase = new ArrayList<>(userManager.exerciseDatabase);
+    }
+
     private void loadExercises() {
 
         ObjectMapper objectMapper = new ObjectMapper();
@@ -30,6 +36,7 @@ public class UserManager {
             if (inputStream == null) {
                 throw new FileNotFoundException("Resource not found: com/json/defaultExercises.json");
             }
+            
         exerciseDatabase = objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
         } catch (IOException e) {
             e.printStackTrace();
@@ -38,7 +45,7 @@ public class UserManager {
     }
 
     public List<Exercise> getExerciseDatabase() {
-        return exerciseDatabase;
+        return new ArrayList<Exercise>(exerciseDatabase);
     }
 
     public User createNewUser(
@@ -70,6 +77,9 @@ public class UserManager {
      */
 
     public void addUser(User user) {
+        if (user == null) {
+            throw new IllegalArgumentException("User can not be null");
+        }
 
         UserComparator comparator = new UserComparator();
 
@@ -87,7 +97,7 @@ public class UserManager {
      */
 
     public void removeUser(User user) {
-        if (!userList.contains(user)) {
+        if (!userList.contains(user) || user == null) {
             throw new NoSuchElementException("No such user exists");
         }
 
