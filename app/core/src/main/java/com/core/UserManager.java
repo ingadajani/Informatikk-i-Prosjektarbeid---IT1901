@@ -1,5 +1,9 @@
 package com.core;
 
+import com.core.comparators.UserComparator;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.json.internal.AppModule;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -7,144 +11,148 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-import com.core.comparators.UserComparator;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.json.internal.AppModule;
-
+/**
+ * Class that manages all users.
+ */
 public class UserManager {
 
-    private List<User> userList = new ArrayList<>();
-    private List<Exercise> exerciseDatabase;
+  private List<User> userList = new ArrayList<>();
+  private List<Exercise> exerciseDatabase;
 
-    public UserManager() {
-        loadExercises();
+  public UserManager() {
+    loadExercises();
+  }
+
+  // Copy constructor
+  public UserManager(UserManager userManager) {
+    this.userList = new ArrayList<>(userManager.userList);
+    this.exerciseDatabase = new ArrayList<>(userManager.exerciseDatabase);
+  }
+
+  private void loadExercises() {
+
+    ObjectMapper objectMapper = new ObjectMapper();
+    objectMapper.registerModule(new AppModule());
+
+    try (InputStream inputStream = 
+          getClass().getResourceAsStream("/com/json/defaultExercises.json")) {
+      if (inputStream == null) {
+        throw new FileNotFoundException("Resource not found: com/json/defaultExercises.json");
+      }
+
+      exerciseDatabase = 
+        objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
+    } catch (IOException e) {
+      e.printStackTrace();
+      exerciseDatabase = new ArrayList<>(); // Initialize to an empty list on failure
+    }
+  }
+
+  public List<Exercise> getExerciseDatabase() {
+    return new ArrayList<Exercise>(exerciseDatabase);
+  }
+
+  /**
+   * Creates a new user.
+
+   * @param username username
+   * @param password password
+   * @param fullName fullname
+   * @param eMail email
+   * @return user object.
+   */
+  public User createNewUser(String username,
+          String password,
+          String fullName,
+          String eMail) {
+    User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
+
+    UserComparator userComparator = new UserComparator();
+
+    for (User userInList : userList) {
+      if (userComparator.compare(userInList, newUser) == 0) {
+        throw new IllegalArgumentException("A user with that name already exists!");
+      }
     }
 
-    // Copy constructor
-    public UserManager(UserManager userManager) {
-        this.userList = new ArrayList<>(userManager.userList); 
-        this.exerciseDatabase = new ArrayList<>(userManager.exerciseDatabase);
+    addUser(newUser);
+
+    return newUser;
+  }
+
+  /**
+   * Adds a user to the user manager.
+
+   * @param user user object.
+   * @throws IllegalArgumentException if user is null or if the user already exist.
+   */
+  public void addUser(User user) {
+    if (user == null) {
+      throw new IllegalArgumentException("User can not be null");
     }
 
-    private void loadExercises() {
+    UserComparator comparator = new UserComparator();
 
-        ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.registerModule(new AppModule());
-        
-        try (InputStream inputStream = getClass().getResourceAsStream("/com/json/defaultExercises.json")) {
-            if (inputStream == null) {
-                throw new FileNotFoundException("Resource not found: com/json/defaultExercises.json");
-            }
-            
-        exerciseDatabase = objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
-        } catch (IOException e) {
-            e.printStackTrace();
-            exerciseDatabase = new ArrayList<>(); // Initialize to an empty list on failure
-        }
+    for (User userInList : userList) {
+      if (comparator.compare(userInList, user) == 0) {
+        throw new IllegalArgumentException("Such a user already exists!");
+      }
+    }
+    userList.add(user);
+  }
+
+  /**
+   * Removes a user from the user manager.
+
+   * @param user user
+   * @throws NoSuchElementException if no such user exist.
+   */
+  public void removeUser(User user) {
+    if (!userList.contains(user) || user == null) {
+      throw new NoSuchElementException("No such user exists");
     }
 
-    public List<Exercise> getExerciseDatabase() {
-        return new ArrayList<Exercise>(exerciseDatabase);
+    userList.remove(user);
+  }
+
+  public List<User> getUsers() {
+    return userList;
+  }
+
+  /**
+   * Validates user login.
+   * Checks all users in the user manger for any that match both
+   * username and password.
+
+   * @param username username
+   * @param password password
+   * @return true if user is found and username and password is correct.
+   */
+  public boolean validateUser(String username, String password) {
+    boolean userValidated = false;
+    for (User user : userList) {
+      if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
+        userValidated = true;
+      }
     }
 
-    public User createNewUser(
-        String username, 
-        String password, 
-        String fullName, 
-        String eMail
-    ) {
-        User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
-        
-        UserComparator userComparator = new UserComparator();
+    return userValidated;
+  }
 
-        for (User userInList: userList) {
-            if (userComparator.compare(userInList, newUser) == 0) {
-                throw new IllegalArgumentException("A user with that name already exists!");
-            }
-        }
-
-        addUser(newUser);
-
-        return newUser;
+  @Override
+  public String toString() {
+    StringBuilder string = new StringBuilder();
+    string.append("users: [");
+    for (User user : userList) {
+      string.append(user + ", ");
     }
 
-    /**
-     * 
-     * @param user
-     * @throws IOException
-     * @throws IllegalArgumentException
-     */
-
-    public void addUser(User user) {
-        if (user == null) {
-            throw new IllegalArgumentException("User can not be null");
-        }
-
-        UserComparator comparator = new UserComparator();
-
-        for (User userInList: userList) {
-            if(comparator.compare(userInList, user) == 0) {
-                throw new IllegalArgumentException("Such a user already exists!");
-            }
-        }
-        userList.add(user);
+    if (!userList.isEmpty()) {
+      string.deleteCharAt(string.lastIndexOf(","));
+      string.deleteCharAt(string.lastIndexOf(" "));
     }
 
-    /**
-     * 
-     * @param user
-     */
-
-    public void removeUser(User user) {
-        if (!userList.contains(user) || user == null) {
-            throw new NoSuchElementException("No such user exists");
-        }
-
-        userList.remove(user);
-    }
-
-    /**
-     * 
-     * @return
-     */
-
-    public List<User> getUsers() {
-        return userList;
-    }
-
-    /**
-     * 
-     * @param username
-     * @param password
-     * @return
-     */
-
-    public boolean validateUser(String username, String password) {
-        boolean userValidated = false;
-        for (User user : userList) {
-            if (user.getUsername().equals(username) && user.getPassword().equals(password)) {
-                userValidated = true;
-            }
-        }
-
-        return userValidated;
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder string = new StringBuilder();
-        string.append("users: [");
-        for (User user : userList) {
-            string.append(user + ", ");
-        }
-
-        if (!userList.isEmpty()) {
-            string.deleteCharAt(string.lastIndexOf(","));
-            string.deleteCharAt(string.lastIndexOf(" "));
-        }
-        
-        string.append("]");
-        return string.toString();
-    }
+    string.append("]");
+    return string.toString();
+  }
 }

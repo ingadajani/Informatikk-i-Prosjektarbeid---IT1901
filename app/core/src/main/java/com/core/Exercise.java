@@ -5,66 +5,69 @@ import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
 
 /**
- * Exercise
- *
+ * Defines what an exercise should look like.
  */
-
 public class Exercise {
 
-    private String exerciseName;
-    private Purpose purpose;
-    private Mechanics mechanics;
-    private Force force;
+  private String exerciseName;
+  private Purpose purpose;
+  private Mechanics mechanics;
+  private Force force;
 
-    public Exercise(
-        String exerciseName, 
-        Purpose purpose, 
-        Mechanics mechanics, 
-        Force force
-    ) {
-        this.exerciseName = exerciseName;
-        this.purpose = purpose;
-        this.mechanics = mechanics;
-        this.force = force;
-    }
+  /**
+   * Constructor for a new exercise object.
 
-    public Exercise() {
-    }
+   * @param exerciseName name of exercise.
+   * @param purpose what muscle the exercise targets.
+   * @param mechanics If the exercise is isolating or compound.
+   * @param force If the exercise is push, pull or static.
+   */
+  public Exercise(String exerciseName, 
+      Purpose purpose, 
+      Mechanics mechanics, 
+      Force force) {
+    this.exerciseName = exerciseName;
+    this.purpose = purpose;
+    this.mechanics = mechanics;
+    this.force = force;
+  }
 
-    public void setExerciseName(String exerciseName) {
-        this.exerciseName = exerciseName;
-    }
+  public Exercise() {}
 
-    public void setPurpose(Purpose purpose) {
-        this.purpose = purpose;
-    }
+  public void setExerciseName(String exerciseName) {
+    this.exerciseName = exerciseName;
+  }
 
-    public void setMechanics(Mechanics mechanics) {
-        this.mechanics = mechanics;
-    }
+  public void setPurpose(Purpose purpose) {
+    this.purpose = purpose;
+  }
 
-    public void setForce(Force force) {
-        this.force = force;
-    }
+  public void setMechanics(Mechanics mechanics) {
+    this.mechanics = mechanics;
+  }
 
-    public String getExerciseName() {
-        return exerciseName;
-    }
+  public void setForce(Force force) {
+    this.force = force;
+  }
 
-    public String getMuscle() {
-        return purpose.name();
-    }
+  public String getExerciseName() {
+    return exerciseName;
+  }
 
-    public Purpose getPurpose() {
-        return purpose;
-    }
+  public String getMuscle() {
+    return purpose.name();
+  }
 
-    public Mechanics getMechanics() {
-        return mechanics;
-    }
+  public Purpose getPurpose() {
+    return purpose;
+  }
 
-    public Force getForce() {
-        return force;
-    }
+  public Mechanics getMechanics() {
+    return mechanics;
+  }
+
+  public Force getForce() {
+    return force;
+  }
 
 }

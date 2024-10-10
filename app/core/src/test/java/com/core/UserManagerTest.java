@@ -8,79 +8,85 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+/**
+ * Tests UserManager logic.
+ */
 public class UserManagerTest {
 
-    private static UserManager userManager;
-    private static User testingUser;
+  private static UserManager userManager;
+  private static User testingUser;
 
-    @BeforeAll
-    public static void setUp() {
-        userManager = new UserManager();
-        testingUser = userManager.createNewUser("tester", "Test123!", null, null);
+  @BeforeAll
+  public static void setUp() {
+    userManager = new UserManager();
+    testingUser = userManager.createNewUser("tester", "Test123!", null, null);
+  }
+
+  @Test
+  public void testUser() {
+    User user = new User();
+
+    try {
+      userManager.addUser(user);
+    } catch (IllegalArgumentException e) {
+      e.printStackTrace();
     }
 
-    @Test
-    public void testUser() {
-        User user = new User();
+    // After adding a user, the userList of userManager should have a size of 1.
+    // Since testing User is already added.
 
-        try {
-            userManager.addUser(user);
-        } catch (IllegalArgumentException e) {
-            e.printStackTrace();
-        }
+    assertEquals(2, userManager.getUsers().size());
 
-        // After adding a user, the userList of userManager should have a size of 1. Since testingUser is already added.
+    user.setUsername("test");
 
-        assertEquals(2, userManager.getUsers().size());
+    // Adding another user with the same username should throw an error, because usernames should be
+    // unique
 
-        user.setUsername("test");
+    assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
 
-        // Adding another user with the same username should throw an error, because usernames should be unique
+    // Now testing to remove the extra user:
 
-        assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
+    userManager.removeUser(user);
 
-        // Now testing to remove the extra user:
+    assertEquals(1, userManager.getUsers().size());
 
-        userManager.removeUser(user);
+    // Testing user verification:
 
-        assertEquals(1, userManager.getUsers().size());
+    User testUser = userManager.createNewUser("test1", "Test123!", null, null);
 
-        // Testing user verification:
+    // Attempting to login with wrong password gives false
 
-        User testUser = userManager.createNewUser("test1", "Test123!", null, null);
+    assertFalse(userManager.validateUser("test1", "Test"));
 
-        // Attempting to login with wrong password gives false
+    // Attempting to login with wrong username gives false
 
-        assertFalse(userManager.validateUser("test1", "Test"));
+    assertFalse(userManager.validateUser("test", "Test123!"));
 
-        // Attempting to login with wrong username gives false
+    // Correctly entering both username and password gives true:
 
-        assertFalse(userManager.validateUser("test", "Test123!"));
+    assertTrue(userManager.validateUser("test1", "Test123!"));
 
-        // Correctly entering both username and password gives true:
 
-        assertTrue(userManager.validateUser("test1", "Test123!"));
+    assertEquals("users: [tester, " + testUser.getUsername() + "]", userManager.toString());
 
-        assertEquals("users: [tester, "+ testUser.getUsername() +"]", userManager.toString());
+  }
 
-    }
+  @Test
+  public void ExerciseDatabase() {
 
-    @Test
-    public void ExerciseDatabase() {
+    // Each user automatically gets a database that consist of an existing database
 
-        // Each user automatically gets a database that consist of an existing database
+    assertEquals(17, testingUser.getExerciseDatabase().size());
 
-        assertEquals(17, testingUser.getExerciseDatabase().size());
+    // When adding an exercise to the database it should grow
 
-        // When adding an exercise to the database it should grow
+    testingUser.addExercise(new Exercise("test", null, null, null));
 
-        testingUser.addExercise(new Exercise("test", null, null, null));
+    assertEquals(18, testingUser.getExerciseDatabase().size());
 
-        assertEquals(18, testingUser.getExerciseDatabase().size());
+    // Attempting to add an existing exercise throws an error, they are compared by name
 
-        // Attempting to add an existing exercise throws an error, they are compared by name
-
-        assertThrows(IllegalArgumentException.class, () -> testingUser.addExercise(new Exercise("test", null, null, null)));
-    }
+    assertThrows(IllegalArgumentException.class, () -> testingUser.addExercise(new Exercise("test", null, null, null)));
+  }
 
 }

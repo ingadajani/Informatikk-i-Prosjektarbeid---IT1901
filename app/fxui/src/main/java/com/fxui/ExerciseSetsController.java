@@ -1,5 +1,8 @@
 package com.fxui;
 
+import com.core.WorkoutSet;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.beans.binding.Bindings;
@@ -13,112 +16,116 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
 
-import java.time.LocalTime;
-import java.time.format.*;
-import com.core.WorkoutSet;
-
+/**
+ * Controller for exercise sets page.
+ */
 public class ExerciseSetsController {
-    
 
-    @FXML
-    private ListView<WorkoutSet> warmupListView;
+  @FXML
+  private ListView<WorkoutSet> warmupListView;
 
-    @FXML
-    private ListView<WorkoutSet> worksetListView;
+  @FXML
+  private ListView<WorkoutSet> worksetListView;
 
-    @FXML
-    private Label exerciseLabel;
+  @FXML
+  private Label exerciseLabel;
 
-    @FXML
-    private Label clockLabel;
+  @FXML
+  private Label clockLabel;
 
-    private NewWorkoutController newWorkoutController;
+  private NewWorkoutController newWorkoutController;
 
-    private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+  private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    private LocalTime currentTime = LocalTime.of(0, 0, 0);
+  private LocalTime currentTime = LocalTime.of(0, 0, 0);
 
-    // DENNE initialiserer ListView elementene med selvdefinerte celler.
+  /**
+   * Initializes the exercise sets inside an exercise.
+   */
+  @FXML
+  public void initialize() {
 
-    public void initialize() {
+    warmupListView.prefHeightProperty().bind(Bindings.size(warmupListView.getItems()).multiply(60));
+    worksetListView.prefHeightProperty()
+        .bind(Bindings.size(worksetListView.getItems()).multiply(60));
 
-        warmupListView.prefHeightProperty().bind(Bindings.size(warmupListView.getItems()).multiply(60));
-        worksetListView.prefHeightProperty().bind(Bindings.size(worksetListView.getItems()).multiply(60));
+    // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+    warmupListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
+      @Override
+      public ListCell<WorkoutSet> call(ListView<WorkoutSet> listView) {
+        return new ExerciseRepsListCell();
+      }
+    });
 
-        warmupListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
-            @Override
-            public ListCell<WorkoutSet> call(ListView<WorkoutSet> listView) {
-                return new ExerciseRepsListCell();
-            }
-        });
+    // SLUTT PÅ GENERERT KODEBLOKK
 
-        // SLUTT PÅ GENERERT KODEBLOKK
+    // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
+    worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
+      @Override
+      public ListCell<WorkoutSet> call(ListView<WorkoutSet> listView) {
+        return new ExerciseRepsListCell();
+      }
+    });
 
-        worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
-            @Override
-            public ListCell<WorkoutSet> call(ListView<WorkoutSet> listView) {
-                return new ExerciseRepsListCell();
-            }
-        });
+    // SLUTT PÅ GENERERT KODEBLOKK
 
-        // SLUTT PÅ GENERERT KODEBLOKK
+    startClock();
+  }
 
-        startClock();
+  /**
+   * Completes the initialization process.
+   */
+  public void completeInitialization() {
+    if (newWorkoutController != null) {
+      worksetListView.setItems(getExerciseWorkoutSets());
+      warmupListView.setItems(getExerciseWarmupSets());
     }
+  }
 
-    public void completeInitialization() {
-        if (newWorkoutController != null) {
-            worksetListView.setItems(getExerciseWorkoutSets());
-            warmupListView.setItems(getExerciseWarmupSets());
-        }
-    }
+  @FXML
+  void handleAddWarmupSet() {
+    newWorkoutController.getSelectedExercise().addWarmupSet(new WorkoutSet());
+    warmupListView.setItems(getExerciseWarmupSets());
+  }
 
-    @FXML
-    void handleAddWarmupSet() {
-        newWorkoutController.getSelectedExercise().addWarmupSet(new WorkoutSet());
-        warmupListView.setItems(getExerciseWarmupSets());
-    }
+  @FXML
+  void handleAddWorkoutSet() {
+    newWorkoutController.getSelectedExercise().addWorkoutSet(new WorkoutSet());
+    worksetListView.setItems(getExerciseWorkoutSets());
+  }
 
-    @FXML
-    void handleAddWorkoutSet() {
-        newWorkoutController.getSelectedExercise().addWorkoutSet(new WorkoutSet());
-        worksetListView.setItems(getExerciseWorkoutSets());
-    }
+  @FXML
+  void handleReturnButton() {
 
+    Stage stage = (Stage) warmupListView.getScene().getWindow();
+    stage.close();
+  }
 
-    @FXML
-    void handleReturnButton() {
+  // METODER
 
-        Stage stage = (Stage) warmupListView.getScene().getWindow();
-        stage.close();
-    }
+  private void startClock() { // Denne metoden er lik som i [NewWorkoutController]
+    Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+      currentTime = currentTime.plusSeconds(1);
+      clockLabel.setText(currentTime.format(timeFormatter));
+    }));
 
-    
-    // METODER
-    
-    private void startClock() {  //Denne metoden er lik som i [NewWorkoutController]
-       Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-           currentTime = currentTime.plusSeconds(1);
-           clockLabel.setText(currentTime.format(timeFormatter));
-       }));
+    timeline.setCycleCount(Timeline.INDEFINITE);
+    timeline.play();
+  }
 
-       timeline.setCycleCount(Timeline.INDEFINITE);
-       timeline.play();
-   }
+  public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
+    this.newWorkoutController = newWorkoutController;
+  }
 
-    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
-        this.newWorkoutController = newWorkoutController;
-    }
+  private ObservableList<WorkoutSet> getExerciseWorkoutSets() {
+    return FXCollections
+        .observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
+  }
 
-    private ObservableList<WorkoutSet> getExerciseWorkoutSets() {
-        return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
-    }
-
-    private ObservableList<WorkoutSet> getExerciseWarmupSets() {
-        return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
-    }
+  private ObservableList<WorkoutSet> getExerciseWarmupSets() {
+    return FXCollections
+        .observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
+  }
 }

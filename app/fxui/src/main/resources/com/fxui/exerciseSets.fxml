@@ -12,7 +12,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox fx:id="exerciseSetPage" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.ExerciseSetsController">
+<VBox fx:id="exerciseSetPage" alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-background-color: #353535;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.ExerciseSetsController">
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
@@ -27,15 +27,15 @@
             <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
          </children>
       </HBox>
-      <Line endX="320.0" />
-      <Label fx:id="exerciseLabel" alignment="CENTER" prefWidth="320.0" text="EXERCISE" />
-      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" />
-      <Line endX="320.0" />
-      <ScrollPane hbarPolicy="NEVER" prefHeight="1000.0" prefWidth="320.0">
+      <Line endX="320.0" stroke="WHITE" />
+      <Label fx:id="exerciseLabel" alignment="CENTER" prefWidth="320.0" text="EXERCISE" textFill="WHITE" />
+      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" textFill="#e0cc17" />
+      <Line endX="320.0" stroke="WHITE" />
+      <ScrollPane hbarPolicy="NEVER" prefHeight="1000.0" prefWidth="320.0" style="-fx-background-color: #353535;">
          <content>
-            <VBox alignment="TOP_CENTER" prefHeight="478.0" prefWidth="320.0">
+            <VBox alignment="TOP_CENTER" prefHeight="478.0" prefWidth="320.0" style="-fx-background-color: #353535;">
                <children>
-                  <Label alignment="CENTER" prefWidth="320.0" text="OPPVARMING">
+                  <Label alignment="CENTER" prefWidth="320.0" text="OPPVARMING" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
@@ -44,14 +44,14 @@
                      </VBox.margin>
                   </Label>
                   <Button fx:id="addWarmupSetButton" mnemonicParsing="false" onAction="#handleAddWarmupSet" text="Add a set" />
-                  <ListView fx:id="warmupListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
-                  <Label alignment="CENTER" prefWidth="320.0" text="ARBEIDS-SETT">
+                  <ListView fx:id="warmupListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" style="-fx-background-color: #353535;" VBox.vgrow="ALWAYS" />
+                  <Label alignment="CENTER" prefWidth="320.0" stylesheets="@styles.css" text="ARBEIDS-SETT" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
                   <Button fx:id="addWorkoutSetButton" mnemonicParsing="false" onAction="#handleAddWorkoutSet" text="Add a set" />
-                  <ListView fx:id="worksetListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
+                  <ListView fx:id="worksetListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" style="-fx-background-color: #353535;" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>
          </content>
