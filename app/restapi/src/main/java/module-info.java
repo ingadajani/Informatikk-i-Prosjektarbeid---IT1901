@@ -1,5 +1,5 @@
 module com.rest {
-    requires com.core;
+    requires transitive com.core;
 
     exports com.rest;
 }

@@ -11,16 +11,16 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewWorkoutController">
+<VBox fx:id="newWorkoutPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-background-color: #353535;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewWorkoutController">
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Avslutt" underline="true">
+            <Hyperlink fx:id="workoutCloseButton" alignment="CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Cancel" textFill="WHITE" underline="true">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
             </Hyperlink>
-            <Label alignment="BOTTOM_CENTER" prefHeight="46.0" prefWidth="221.0" text="Reps &amp; Records">
+            <Label alignment="CENTER" prefHeight="46.0" prefWidth="221.0" text="Today's Workout" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
@@ -35,10 +35,10 @@
             </Hyperlink>
          </children>
       </HBox>
-      <Line endX="320.0" />
-      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" />
-      <Line endX="320.0" />
-      <Button mnemonicParsing="false" onAction="#handleAddExercise" prefHeight="26.0" prefWidth="335.0" text="+ Add exercise">
+      <Line endX="320.0" stroke="WHITE" />
+      <Label fx:id="clockLabel" alignment="CENTER" prefWidth="320.0" text="00:00:00" textFill="#e0cc17" />
+      <Line endX="320.0" stroke="WHITE" />
+      <Button fx:id="newExerciseButton" mnemonicParsing="false" onAction="#handleAddExercise" prefHeight="26.0" prefWidth="335.0" text="+ Add exercise">
          <VBox.margin>
             <Insets bottom="2.0" left="10.0" right="10.0" top="2.0" />
          </VBox.margin>
@@ -46,9 +46,9 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="496.0" prefWidth="320.0">
+      <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" prefHeight="496.0" prefWidth="320.0" style="-fx-background-color: #353535;">
          <content>
-            <ListView fx:id="exerciseListView" prefHeight="200.0" prefWidth="200.0" />
+            <ListView fx:id="exerciseListView" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #353535;" />
          </content>
       </ScrollPane>
    </children>

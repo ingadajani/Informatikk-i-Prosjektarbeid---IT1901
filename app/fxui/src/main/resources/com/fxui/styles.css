@@ -1,0 +1,35 @@
+@font-face {
+    font-family: 'Oswald';
+    src: url('fonts/Oswald-VariableFont_wght.ttf');
+  }
+
+.hyperlink {
+    -fx-font-family: "Oswald";
+    -fx-font-weight: 600;
+    -fx-border-color: transparent;
+}
+
+.label {
+    -fx-font-family: "Oswald";
+    -fx-font-weight: 700;
+}
+
+.button .text {
+    -fx-font-family: "Oswald";
+    -fx-font-weight: 700;
+}
+
+.tab {
+    -fx-font-family: "Oswald";
+    -fx-font-size: 16;
+}
+
+.list-view .list-cell:odd {
+    -fx-background-color: #6D6D6D;
+    -fx-pref-height: 60px;
+}
+
+.list-view .list-cell:even {
+    -fx-background-color: #8C8C8C;
+    -fx-pref-height: 60px;
+}

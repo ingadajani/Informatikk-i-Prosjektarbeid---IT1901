@@ -1,37 +1,50 @@
 package com.core;
 
 /**
- * WorkoutSet
- *
+ * WorkoutSet Class. A workout set has a setNumber, amount of kilos lifted and the amount of reps.
  */
-
 public class WorkoutSet {
 
-    private Exercise exercise;
-    private int kilosLifted;
-    private int reps;
+  private int setNumber = 0;
+  private int kilosLifted;
+  private int reps;
 
-    public WorkoutSet(Exercise e, int k, int r){
-        this.exercise = e;
-        this.kilosLifted = k;
-        this.reps = r;
-    }
+  public WorkoutSet(int kilosLifted, int reps) {
+    this.kilosLifted = kilosLifted;
+    this.reps = reps;
+  }
 
-    public void changeKg(int newKg){
-        this.kilosLifted = newKg;
-    }
-    public void changeReps(int newReps){
-        this.reps = newReps;
-    }
-    public Exercise getExercise(){
-        return this.exercise;
-    }
+  public WorkoutSet() {}
 
-    public int getKilos() {
-        return kilosLifted;
-    }
+  public void setSetNumber(int setNumber) {
+    this.setNumber = setNumber;
+  }
 
-    public int getReps() {
-        return reps;
-    }
+  public void setKilosLifted(int kilosLifted) {
+    this.kilosLifted = kilosLifted;
+  }
+
+  public void setReps(int reps) {
+    this.reps = reps;
+  }
+
+  public void changeKg(int newKg) {
+    this.kilosLifted = newKg;
+  }
+
+  public void changeReps(int newReps) {
+    this.reps = newReps;
+  }
+
+  public int getKilos() {
+    return kilosLifted;
+  }
+
+  public int getReps() {
+    return reps;
+  }
+
+  public int getSetNumber() {
+    return setNumber;
+  }
 }

@@ -1,0 +1,56 @@
+package com.fxui;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+
+/**
+ * Controller class for each component in a List View.
+ */
+public class WorkoutComponentController {
+
+  @FXML
+  private Label workoutNameLabel;
+
+  @FXML
+  private Label dateLabel;
+
+  @FXML
+  private Label hoursAndMinutesLabel;
+
+  @FXML
+  private Button removeButton;
+
+  @FXML
+  private Button infoButton;
+
+  // TODO: implementere metoden
+
+  @FXML
+  private void handleInfoButtonClick() {
+
+  }
+
+  // METODER
+
+  public Button getRemoveButton() {
+    return removeButton;
+  }
+
+  public void setWorkoutNameLabel(String workout) {
+    workoutNameLabel.setText(workout);
+  }
+
+  public void setDateLabel(String date) {
+    dateLabel.setText(date);
+  }
+
+  public void setHoursAndMinutesLabel(String hoursAndMinutes) {
+    hoursAndMinutesLabel.setText(hoursAndMinutes);
+  }
+
+  public void workoutListVersion() {
+    removeButton.setVisible(false);
+  }
+
+}

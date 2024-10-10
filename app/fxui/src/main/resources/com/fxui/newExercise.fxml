@@ -10,18 +10,18 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewExerciseController">
+<VBox fx:id="newExercisePage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.NewExerciseController">
    <children>
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Hyperlink onAction="#handleCloseButton" text="Lukk" underline="true" />
-            <Label fx:id="newExerciseLabel" text="Ny øvelse" />
+            <Hyperlink onAction="#handleCloseButton" text="Close" underline="true" />
+            <Label fx:id="newExerciseLabel" text="New Exercise" />
          </children>
       </HBox>
-      <Label text="Navn" />
-      <TextField fx:id="newExerciseName" promptText="Navngi denne øvelsen" />
-      <Label text="Mening" />
-      <Label text="Hvilken muskelgruppe utvikles?" />
+      <Label text="Name:" />
+      <TextField fx:id="newExerciseName" promptText="Name the Exercise" />
+      <Label text="Purpose:" />
+      <Label text="What musclegroup is used?" />
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <ToggleButton mnemonicParsing="false" selected="true" text="Legs">
@@ -35,8 +35,8 @@
             <ToggleButton mnemonicParsing="false" text="Back" toggleGroup="$group1" />
          </children>
       </HBox>
-      <Label text="Mekanikk" />
-      <Label prefHeight="45.0" prefWidth="320.0" text="Er dette en fler-leddet bevegelse eller en én-leddet isolerende bevegelse?" wrapText="true" />
+      <Label text="Mechanics:" />
+      <Label prefHeight="45.0" prefWidth="320.0" text="Is this a compounding or isolating movement?" wrapText="true" />
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <ToggleButton mnemonicParsing="false" selected="true" text="Compound">
@@ -47,8 +47,8 @@
             <ToggleButton mnemonicParsing="false" text="Isolating" toggleGroup="$group2" />
          </children>
       </HBox>
-      <Label text="Kraft" />
-      <Label text="Trekker eller drar du i denne øvelsen?" />
+      <Label text="Force:" />
+      <Label text="Are you pulling or pushing in this exercise?" />
       <HBox prefHeight="100.0" prefWidth="200.0">
          <children>
             <ToggleButton mnemonicParsing="false" selected="true" text="Push">
@@ -59,6 +59,6 @@
             <ToggleButton mnemonicParsing="false" text="Pull" toggleGroup="$group3" />
          </children>
       </HBox>
-      <Button mnemonicParsing="false" onAction="#handleSaveButton" text="Lagre" />
+      <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSaveButton" text="Save" />
    </children>
 </VBox>

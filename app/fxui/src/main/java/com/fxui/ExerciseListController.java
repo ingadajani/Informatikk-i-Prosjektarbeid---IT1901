@@ -1,12 +1,11 @@
 package com.fxui;
 
-import java.io.IOException;
-
 import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
-
+import com.core.WorkoutSessionExercise;
+import com.fxui.util.GetUser;
+import java.io.IOException;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -19,81 +18,93 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
-
+/**
+ * Controller for exercise database view.
+ */
 public class ExerciseListController {
-    
 
-    @FXML
-    private ListView<Exercise> exerciseListView;
+  @FXML
+  private ListView<Exercise> exerciseListView;
 
-    @FXML
-    private Button addNewExerciseButton;
+  @FXML
+  private Button addNewExerciseButton;
 
-    @FXML
-    private Hyperlink closeButton;
+  @FXML
+  private Hyperlink closeButton;
 
-    private NewWorkoutController newWorkoutController;
+  private NewWorkoutController newWorkoutController;
 
-    public void initialize() {
+  /**
+   * Initializes the ListView of the exercise database a user has.
+   */
+  @FXML
+  public void initialize() {
 
-         exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
-            @Override
-            public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(true);
-            }
-        });
-        // Må lage en metode for å laste inn alle øvelser i databasen
+    // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        // exerciseListView.setItems(ExerciseRepository.getAllExercises());
+    exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {
+      @Override
+      public ListCell<Exercise> call(ListView<Exercise> listView) {
+        return new ExerciseListCell<Exercise>(true);
+      }
+    });
 
+    // SLUTT PÅ GENERERT KODEBLOKK
 
-        exerciseListView.getItems().add(new Exercise("Navn", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-        exerciseListView.getItems().add(new Exercise("Squat", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
+    // Må lage en metode for å laste inn alle øvelser i databasen
 
-        // Denne legger celle-elementet til i workout listen.
-        exerciseListView.setOnMouseClicked(event -> {
-            Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
-            if (selectedExercise != null) {
-                newWorkoutController.addExerciseToWorkoutSession(selectedExercise);
-                closeWindow();
-            }
-        });
-    }
+    exerciseListView.setItems(getExerciseDatabase());
 
-    /*
-     * TODO:
-     * 
-     * Implementere de to metodene under.
-     */
-    
-    @FXML
-    void handleCloseButton() {
+    // Denne legger celle-elementet til i workout listen.
+    exerciseListView.setOnMouseClicked(event -> {
+      Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
+      if (selectedExercise != null) {
+        WorkoutSessionExercise exercise = new WorkoutSessionExercise(selectedExercise);
+        newWorkoutController.addExerciseToWorkoutSession(exercise);
         closeWindow();
-    }
-    
-    @FXML
-    void handleAddNewExercise() {
-        
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
-            Parent root = loader.load();
+      }
+    });
+  }
 
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.initModality(Modality.NONE);
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    
-    public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
-        this.newWorkoutController = newWorkoutController;
-    }
+  /*
+   * TODO:
+   * 
+   * Implementere de to metodene under.
+   */
 
+  @FXML
+  void handleCloseButton() {
+    closeWindow();
+  }
 
-    private void closeWindow() {
-        Stage stage = (Stage) exerciseListView.getScene().getWindow();
-        stage.close();
+  @FXML
+  void handleAddNewExercise() {
+
+    try {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
+      Parent root = loader.load();
+
+      Stage stage = new Stage();
+      stage.setScene(new Scene(root));
+      stage.initModality(Modality.NONE);
+      stage.show();
+    } catch (IOException e) {
+      e.printStackTrace();
     }
+  }
+
+  public void setNewWorkoutController(NewWorkoutController newWorkoutController) {
+    this.newWorkoutController = newWorkoutController;
+  }
+
+  private void closeWindow() {
+    Stage stage = (Stage) exerciseListView.getScene().getWindow();
+    stage.close();
+  }
+
+  // Method for loading all exercises:
+
+  private ObservableList<Exercise> getExerciseDatabase() {
+    return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
+  }
 }

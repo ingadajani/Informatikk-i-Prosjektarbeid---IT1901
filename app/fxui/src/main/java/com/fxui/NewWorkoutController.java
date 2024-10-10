@@ -1,13 +1,20 @@
 package com.fxui;
 
+import com.core.WorkoutSession;
+import com.core.WorkoutSessionExercise;
 import java.io.IOException;
-
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -16,146 +23,155 @@ import javafx.stage.Stage;
 import javafx.util.Callback;
 import javafx.util.Duration;
 
-import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-
-import com.core.Exercise;
-import com.core.enums.Force;
-import com.core.enums.Mechanics;
-import com.core.enums.Purpose;
-
+/**
+ * Controller for a new workout session.
+ */
 public class NewWorkoutController {
 
-    // FXML FIELDS
+  @FXML
+  private ListView<WorkoutSessionExercise> exerciseListView;
 
-    @FXML
-    private ListView<Exercise> exerciseListView;
+  @FXML
+  private Label clockLabel;
 
-    @FXML
-    private Label clockLabel;
+  @FXML
+  private Button newWorkoutButton;
 
-    private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
+  @FXML
+  private Hyperlink workoutCloseButton;
 
-    private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
+  private DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    // FXML METHODS
+  private LocalTime currentTimeTotal = LocalTime.of(0, 0, 0);
 
-    /*
-     * Denne metoden initialiserer ListView s.a man kan bruke egendefinerte FXML celler
-     * Når man trykker på en celle, åpnes et nytt vindu der man skal kunne skrive inn KILO og REPS per sett.
-     * SE [ExerciseSetsController]
-     */
+  private WorkoutSessionExercise selectedExercise;
 
-    @FXML
-    private void initialize() {
-        exerciseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() { // Linje 40-45 generert ved hjelp av ChatGPT for å kunne lage egendefinerte ListView Celler
-            @Override
-            public ListCell<Exercise> call(ListView<Exercise> listView) {
-                return new ExerciseListCell(false);
-            }
-        });
+  @FXML
+  private void initialize() {
 
-        startClock();
+    // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-        exerciseListView.getItems().add(new Exercise("Push-ups", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
-        exerciseListView.getItems().add(new Exercise("Jogging", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH));
+    exerciseListView.setCellFactory(new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
+      @Override
+      public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
+        return new ExerciseListCell<WorkoutSessionExercise>(false);
+      }
+    });
 
-        // DENNE KODEN ÅPNER NYTT VINDU MED SETS FOR ØVELSEN NÅR MAN TRYKKER PÅ CELLE-ELEMENTET
+    exerciseListView.setPlaceholder(new Label("Add a workout!"));
 
-        exerciseListView.setOnMouseClicked(event -> {
-            Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
-            if (selectedExercise != null) {
+    // SLUTT PÅ GENERERT KODEBLOKK
 
-                try {
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
-                    Parent root = loader.load();
+    exerciseListView.setItems(getWorkoutSessionExercises());
 
-                    ExerciseSetsController exerciseSetsController = loader.getController();
-                    exerciseSetsController.setNewWorkoutController(this);
+    startClock();
 
-                    Stage stage = new Stage();
-                    stage.setScene(new Scene(root));
-                    stage.initModality(Modality.NONE);
-                    stage.show();
-
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-    }
-
-    /*
-     * Åpner et nytt vindu med exercises,
-     * her skal alle exercises i databasen vises.
-     * Når man trykker på en øvelse i databasen, legges den til i nåværende økt
-     */
-
-    @FXML
-    private void handleAddExercise() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseList.fxml"));
-        Parent root = loader.load();
-
-        ExerciseListController exerciseListController = loader.getController();
-        exerciseListController.setNewWorkoutController(this);
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.show();
-
-    }
-
-    // TODO //
-
-    @FXML
-    void handleHelpClick() {
-
-    }
-
-    /* 
-     * void handleCloseButton() åpner et nytt vindu der brukeren må
-     * ta enda en avgjørelse på om man vil avslutte økten uten lagring, eller
-     * om man vil lagre økten og avslutte.
-     */
-
-    @FXML
-    void handleCloseButton() {
+    exerciseListView.setOnMouseClicked(event -> {
+      selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
+      if (selectedExercise != null) {
 
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
-            Parent root = loader.load();
+          FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
+          Parent root = loader.load();
 
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.show();
+          ExerciseSetsController exerciseSetsController = loader.getController();
+          exerciseSetsController.setNewWorkoutController(this);
+          exerciseSetsController.completeInitialization();
+
+          Stage stage = new Stage();
+          stage.setScene(new Scene(root));
+          stage.initModality(Modality.NONE);
+          stage.show();
 
         } catch (IOException e) {
-            e.printStackTrace();
+          e.printStackTrace();
         }
+      }
+    });
+
+  }
+
+  @FXML
+  private void handleAddExercise() throws IOException {
+
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseList.fxml"));
+    Parent root = loader.load();
+
+    ExerciseListController exerciseListController = loader.getController();
+    exerciseListController.setNewWorkoutController(this);
+
+    Stage stage = new Stage();
+    stage.setScene(new Scene(root));
+    stage.show();
+
+  }
+
+  // TODO //
+
+  @FXML
+  void handleHelpClick() {
+
+  }
+
+  @FXML
+  void handleCloseButton() {
+
+    try {
+      FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
+      Parent root = loader.load();
+
+      CloseOverlayController controller = loader.getController();
+      controller.setSessionDurationTime(this.currentTimeTotal);
+
+      Stage stage = new Stage();
+      stage.setScene(new Scene(root));
+      stage.show();
+
+    } catch (IOException e) {
+      e.printStackTrace();
     }
+  }
 
-    // METODER
+  /**
+   * Adds a exercise to the current workout session.
+   * 
+   * @param exercise a workout session exercise.
+   */
+  public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
+    WorkoutSession session = DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
+    session.addExerciseToWorkout(exercise);
 
-    public void addExerciseToWorkoutSession(Exercise exercise) {
-        exerciseListView.getItems().add(exercise);
-    }
+    refreshListView();
+  }
 
-    // Kode som inkrementerer med 1 hvert sekund, og oppdaterer "clockLabel"
-    // kontinuerlig (Klokke)
+  public WorkoutSessionExercise getSelectedExercise() {
+    return selectedExercise;
+  }
 
-    /*
-     * TODO:
-     * 
-     * Må kunne lagre endelig klokkeslett når brukeren lukker og lagrer økten sin.
-     */
+  public void refreshListView() {
+    exerciseListView.setItems(getWorkoutSessionExercises());
+  }
 
-    private void startClock() { // DENNE ER GENERERT VED HJELP AV CHATGPT
-        Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
-            currentTimeTotal = currentTimeTotal.plusSeconds(1);
-            clockLabel.setText(currentTimeTotal.format(timeFormatter));
-        }));
+  /**
+   * Starts a workout session clock. Tracks the amount of time a user works out in a session.
+   */
+  private void startClock() { // DENNE ER GENERERT VED HJELP AV CHATGPT
+    Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+      currentTimeTotal = currentTimeTotal.plusSeconds(1);
+      clockLabel.setText(currentTimeTotal.format(timeFormatter));
+    }));
 
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
-    }
+    timeline.setCycleCount(Timeline.INDEFINITE);
+    timeline.play();
+  }
+
+  /**
+   * Converts List to ObservableList.
+   * 
+   * @return a list of workout session exercises, that javafx understands.
+   */
+  private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
+    return FXCollections
+        .observableArrayList(DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList());
+  }
 }

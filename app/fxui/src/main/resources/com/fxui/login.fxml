@@ -1,23 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.LoginController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.LoginController">
    <children>
       <Label alignment="BOTTOM_CENTER" prefHeight="160.0" prefWidth="320.0" text="Reps &amp; Records" textAlignment="CENTER">
          <font>
             <Font name="System Bold" size="36.0" />
          </font>
       </Label>
-      <Label alignment="BOTTOM_LEFT" prefHeight="50.0" prefWidth="320.0" text="Brukernavn">
+      <Label alignment="BOTTOM_LEFT" prefHeight="50.0" prefWidth="320.0" text="Username">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
@@ -25,12 +26,15 @@
             <Insets left="30.0" />
          </padding>
       </Label>
-      <TextField fx:id="usernameTextField" prefHeight="75.0" prefWidth="280.0" promptText="Skriv brukernavn her">
+      <TextField fx:id="usernameTextField" prefHeight="75.0" prefWidth="280.0" promptText="Type your username here">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="5.0" />
          </VBox.margin>
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor>
       </TextField>
-      <Label alignment="BOTTOM_LEFT" prefHeight="39.0" prefWidth="320.0" text="Passord">
+      <Label alignment="BOTTOM_LEFT" prefHeight="39.0" prefWidth="320.0" text="Password">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
@@ -38,34 +42,49 @@
             <Insets left="30.0" />
          </padding>
       </Label>
-      <PasswordField prefHeight="75.0" prefWidth="280.0" promptText="Skriv passordet ditt her">
+      <PasswordField fx:id="passwordField" prefHeight="75.0" prefWidth="280.0" promptText="Type you password here">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="5.0" />
          </VBox.margin>
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor>
       </PasswordField>
-      <Hyperlink prefHeight="24.0" prefWidth="366.0" text="Glemt Passord?">
+      <Hyperlink prefHeight="24.0" prefWidth="366.0" style="-fx-text-fill: #173CFF;" text="Forgot your password?" underline="true">
          <padding>
             <Insets left="30.0" />
          </padding>
          <VBox.margin>
             <Insets top="5.0" />
          </VBox.margin>
+         <font>
+            <Font size="14.0" />
+         </font>
       </Hyperlink>
-      <Hyperlink onAction="#handleNewUser" prefHeight="24.0" prefWidth="358.0" text="Opprett Ny Bruker">
+      <Hyperlink fx:id="newUserButton" onAction="#handleNewUser" prefHeight="24.0" prefWidth="358.0" style="-fx-text-fill: #173CFF;" text="Make a new account" underline="true">
          <padding>
             <Insets left="30.0" />
          </padding>
          <VBox.margin>
             <Insets top="10.0" />
          </VBox.margin>
+         <font>
+            <Font size="14.0" />
+         </font>
       </Hyperlink>
-      <Button mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="75.0" prefWidth="280.0" text="LOGG INN">
+      <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="75.0" prefWidth="280.0" style="-fx-background-color: #34CD43;" stylesheets="@styles.css" text="Log in">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="10.0" />
          </VBox.margin>
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
+         <effect>
+            <DropShadow height="10.0" offsetY="3.0" radius="4.325" width="9.3" />
+         </effect>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
    </children>
 </VBox>

@@ -1,59 +1,128 @@
 package com.core;
 
-import java.util.*;
-import com.core.enums.*;
+import com.core.enums.Intensity;
+import com.core.enums.Type;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
 
+/**
+ * Workout Session class.
+ * Defines what a workout session should look like.
+ */
 public class WorkoutSession {
-    private String name;
-    private Type type;
-    private Intensity intensity;
+  private String name;
+  private Type type;
+  private Intensity intensity;
+  private LocalDateTime date;
+  private LocalTime sessionDurationTime = LocalTime.of(0, 0, 0);
 
-    private HashMap<Exercise, ArrayList<WorkoutSet>> workoutSession;
-    
-    public WorkoutSession(String n, Type t, Intensity i){
-        this.name = n;
-        this.type = t;
-        this.intensity = i;
-        this.workoutSession = new HashMap<Exercise, ArrayList<WorkoutSet>>();
+  private List<WorkoutSessionExercise> exerciseList = new ArrayList<>();
+
+  /**
+   * Constructor for a new Workout Session.
+
+   * @param name workout name
+   * @param type type of workout
+   * @param intensity intensity of workout
+   * @param date the current date.
+   */
+  public WorkoutSession(String name, 
+      Type type, 
+      Intensity intensity, 
+      LocalDateTime date) {
+    this.name = name;
+    this.type = type;
+    this.intensity = intensity;
+    this.date = date.truncatedTo(ChronoUnit.MINUTES);
+  }
+
+  /**
+   * Defensive copy constructor for WorkoutSession.
+
+   * @param workoutSession workout session object.
+   */
+  public WorkoutSession(WorkoutSession workoutSession) {
+    this.name = workoutSession.name;
+    this.type = workoutSession.type;
+    this.intensity = workoutSession.intensity;
+    this.date = LocalDateTime.now().truncatedTo(ChronoUnit.MINUTES);
+
+    this.exerciseList = new ArrayList<>();
+    for (WorkoutSessionExercise exercise : workoutSession.exerciseList) {
+      WorkoutSessionExercise copyExercise = new WorkoutSessionExercise(exercise);
+      exerciseList.add(copyExercise);
+    }
+  }
+
+  public WorkoutSession() {}
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public void setType(Type type) {
+    this.type = type;
+  }
+
+  public void setIntensity(Intensity intensity) {
+    this.intensity = intensity;
+  }
+
+  public void setExerciseList(List<WorkoutSessionExercise> exerciseList) {
+    this.exerciseList = exerciseList;
+  }
+
+  public void setDate(LocalDateTime date) {
+    this.date = date.truncatedTo(ChronoUnit.MINUTES);
+  }
+
+  public void setDurationTime(LocalTime duration) {
+    this.sessionDurationTime = duration;
+  }
+
+  public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
+    exerciseList.add(exercise);
+  }
+
+  /**
+   * Removes an exercise from the workout session.
+
+   * @param exercise exercise
+   * @throws NoSuchElementException if no such exercise exists.
+   */
+  public void removeExerciseFromWorkout(WorkoutSessionExercise exercise) {
+    if (!exerciseList.contains(exercise)) {
+      throw new NoSuchElementException("No such element");
     }
 
-    public void addWorkoutSet(WorkoutSet wset){
-        if (workoutSession.isEmpty()||(!this.workoutSession.keySet().contains(wset.getExercise()))){
-            ArrayList<WorkoutSet> workoutsets = new ArrayList<>();
-            workoutsets.add(wset);
-            this.workoutSession.put(wset.getExercise(), workoutsets);
-        }else{
-            ArrayList<WorkoutSet> ex = this.workoutSession.get(wset.getExercise());
-            ex.add(wset);
-            workoutSession.put(wset.getExercise(),ex);
-        }
-    }
-    public void removeWorkoutSet(WorkoutSet wset){
-        try{
-            workoutSession.remove(wset.getExercise());
-        }catch (NullPointerException e){
-            
-        }
-    }
-    public String getName(){
-        return this.name;
-    }
-    public HashMap<Exercise, ArrayList<WorkoutSet>> getWorkoutSession(){
-        return this.workoutSession;
-    }
-    //Hvis man ønsker å endre noen av øvelsene underveis
+    exerciseList.remove(exercise);
+  }
 
-    public List<WorkoutSet> getSets(Exercise ex){
-        try{
-            return  this.workoutSession.get(ex);
-        }catch (NullPointerException e){
-            throw new NullPointerException();
-        }
-    }
-    public Type getType(){
-        return this.type;
-    }
-    public Intensity getIntensity(){
-        return this.intensity;
-    }
+  public List<WorkoutSessionExercise> getExerciseList() {
+    return new ArrayList<>(exerciseList);
+  }
+
+  public String getName() {
+    return this.name;
+  }
+
+  public Type getType() {
+    return this.type;
+  }
+
+  public Intensity getIntensity() {
+    return this.intensity;
+  }
+
+  public LocalDateTime getDate() {
+    return this.date;
+  }
+
+  public LocalTime getDurationTime() {
+    return this.sessionDurationTime;
+  }
 }

@@ -1,8 +1,11 @@
 module com.fxui {
-    requires javafx.controls;
+    requires transitive javafx.controls;
     requires javafx.fxml;
-    requires com.core;
+    requires javafx.base;
+    requires transitive com.core;
+    requires com.rest;
+    
+    opens com.fxui to javafx.fxml, javafx.graphics, org.testfx, org.junit.jupiter.api;
 
-    opens com.fxui to javafx.fxml;
     exports com.fxui;
 }
