@@ -51,29 +51,33 @@ public class NewUserController {
   @FXML
   void handleCreateNewUser() {
 
+    boolean allGood = true;
+
     if (!EmailValidation.validateEmail(eMailField.getText())) {
-      DisplayErrorMessage.showError("Email must start with a letter",
-          "Email Validatior Error",
-          "Invalid Email");
+      DisplayErrorMessage.showError("Email must start with a letter", "Email Validatior Error", "Invalid Email");
+      allGood = false;
     }
 
     if (!PasswordValidation.validatePassword(passwordField.getText())) {
       DisplayErrorMessage.showError(
-          "Password must be at least 8 characters long, "
-              + "contain at least one uppercase letter, "
+          "Password must be at least 8 characters long, " + "contain at least one uppercase letter, "
               + "one lowercase letter, one digit, and one special character.",
           "Password Validation Error", "Invalid Password");
+      allGood = false;
     }
 
     if (!passwordField.getText().equals(confirmPasswordField.getText())) {
-      DisplayErrorMessage.showError("Passwordfields must be equal", "Password Validation Error",
-          "Invalid Password");
+      DisplayErrorMessage.showError("Passwordfields must be equal", "Password Validation Error", "Invalid Password");
+      allGood = false;
     }
 
     if (!newUserTerms.isSelected()) {
-      DisplayErrorMessage.showError("You must agree to our terms and services",
-          "Terms and Services Error", "Unchecked box");
-    } else {
+      DisplayErrorMessage.showError("You must agree to our terms and services", "Terms and Services Error",
+          "Unchecked box");
+      allGood = false;
+    }
+
+    if (allGood) {
 
       String eMail = eMailField.getText();
       String userName = userNameField.getText();
@@ -81,8 +85,7 @@ public class NewUserController {
       String password = passwordField.getText();
 
       if (eMail.isBlank() || userName.isBlank() || fullName.isBlank()) {
-        DisplayErrorMessage.showError("Please fill in all the fields", "Form Validation Error",
-            "Empty Fields");
+        DisplayErrorMessage.showError("Please fill in all the fields", "Form Validation Error", "Empty Fields");
       } else {
 
         DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();

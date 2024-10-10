@@ -46,8 +46,7 @@ public class LoginTest {
     mainApp.start(stage);
 
     Optional<User> user = DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
-        .filter(u -> u.getUsername().equals("tester"))
-        .findFirst();
+        .filter(u -> u.getUsername().equals("tester")).findFirst();
 
     if (user.isPresent()) {
       DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get());
@@ -59,8 +58,7 @@ public class LoginTest {
   @Test
   void testWrongCredentials(FxRobot robot) {
 
-    robot.clickOn("#usernameTextField").write("Wrong")
-        .clickOn("#passwordField").write("Wrong123!");
+    robot.clickOn("#usernameTextField").write("Wrong").clickOn("#passwordField").write("Wrong123!");
 
     // No such user should be in the database, so login button should display an
     // error message.
@@ -84,20 +82,15 @@ public class LoginTest {
   void handleCorrectCredentials(FxRobot robot) {
     robot.clickOn("#usernameTextField").write("Test");
 
-    Assertions.assertThat(robot.lookup("#usernameTextField")
-        .queryAs(TextField.class).getText()).isEqualTo("Test");
+    Assertions.assertThat(robot.lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
 
     robot.clickOn("#passwordField").write("Test123!");
 
-    Assertions.assertThat(robot.lookup("#passwordField")
-        .queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
+    Assertions.assertThat(robot.lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
 
     robot.clickOn("#loginButton");
 
-    boolean isValid = DirectUserManagerAccess
-        .getInstance()
-        .getUserManager()
-        .validateUser("Test", "Test123!");
+    boolean isValid = DirectUserManagerAccess.getInstance().getUserManager().validateUser("Test", "Test123!");
 
     System.out.println("ValidateUser result: " + isValid);
     System.out.println(DirectUserManagerAccess.getInstance().getUserManager());
@@ -126,24 +119,16 @@ public class LoginTest {
 
     robot.clickOn("#newUserButton");
 
-    // New scroll-pane form should open
     Assertions.assertThat(robot.lookup("#newUser")).isNotNull();
 
-    robot.clickOn("#fullNameField").write("Test Testing")
-        .clickOn("#eMailField").write("Test@Test.com")
-        .clickOn("#userNameField").write("tester")
-        .clickOn("#passwordField").write("Test123!");
+    robot.clickOn("#fullNameField").write("Test Testing").clickOn("#eMailField").write("Test@Test.com")
+        .clickOn("#userNameField").write("tester").clickOn("#passwordField").write("Test123!");
 
-    robot.clickOn(".scroll-bar:vertical"); // Click on the vertical scrollbar
-    robot.drag(".scroll-bar:vertical").dropBy(0, 200); // Drag it down
-    robot.sleep(500)
-        .clickOn("#confirmPasswordField").write("Test123!");
+    robot.clickOn(".scroll-bar:vertical");
+    robot.drag(".scroll-bar:vertical").dropBy(0, 200);
+    robot.sleep(100).clickOn("#confirmPasswordField").write("Test123!");
 
-    // Another delay before clicking new user button
-    robot.sleep(1000);
-
-    robot.clickOn("#newUserTerms")
-        .clickOn("#newUserButton");
+    robot.clickOn("#newUserTerms").clickOn("#newUserButton");
   }
 
 }

@@ -51,13 +51,12 @@ public class NewWorkoutController {
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-    exerciseListView.setCellFactory(
-        new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
-          @Override
-          public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
-            return new ExerciseListCell<WorkoutSessionExercise>(false);
-          }
-        });
+    exerciseListView.setCellFactory(new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
+      @Override
+      public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
+        return new ExerciseListCell<WorkoutSessionExercise>(false);
+      }
+    });
 
     exerciseListView.setPlaceholder(new Label("Add a workout!"));
 
@@ -135,7 +134,7 @@ public class NewWorkoutController {
 
   /**
    * Adds a exercise to the current workout session.
-
+   * 
    * @param exercise a workout session exercise.
    */
   public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
@@ -154,8 +153,7 @@ public class NewWorkoutController {
   }
 
   /**
-   * Starts a workout session clock.
-   * Tracks the amount of time a user works out in a session.
+   * Starts a workout session clock. Tracks the amount of time a user works out in a session.
    */
   private void startClock() { // DENNE ER GENERERT VED HJELP AV CHATGPT
     Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
@@ -169,11 +167,11 @@ public class NewWorkoutController {
 
   /**
    * Converts List to ObservableList.
-
+   * 
    * @return a list of workout session exercises, that javafx understands.
    */
   private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
-    return FXCollections.observableArrayList(
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList());
+    return FXCollections
+        .observableArrayList(DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList());
   }
 }

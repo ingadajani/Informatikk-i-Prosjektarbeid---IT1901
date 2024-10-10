@@ -55,13 +55,10 @@ public class NewWorkoutTest {
 
   @Test
   void testAddNewWorkout(FxRobot robot) {
-    robot.sleep(100);
     robot.clickOn("#newExerciseButton");
-    robot.sleep(100);
 
-    ListView<Exercise> exerciseDatabaseListView = 
-        robot.lookup("#exerciseListPage").lookup("#exerciseListView")
-        .queryListView();
+    ListView<Exercise> exerciseDatabaseListView =
+        robot.lookup("#exerciseListPage").lookup("#exerciseListView").queryListView();
 
     int itemCount = exerciseDatabaseListView.getItems().size();
     assertNotEquals(0, itemCount);
@@ -79,25 +76,20 @@ public class NewWorkoutTest {
         robot.clickOn(exerciseToFind);
         found = true;
       } catch (FxRobotException e) {
-        robot.clickOn(".scroll-bar:vertical"); // Click on the vertical scrollbar
-        robot.drag(".scroll-bar:vertical").dropBy(0, 200); // Drag it down
-        robot.sleep(500);
+        robot.clickOn(".scroll-bar:vertical");
+        robot.drag(".scroll-bar:vertical").dropBy(0, 150);
+        robot.sleep(100);
       }
     }
 
-    robot.sleep(500);
-
     System.out.println(
-        DirectUserManagerAccess.getInstance()
-        .getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
+        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
 
-    Assertions.assertThat(
-      robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
-          .isEqualTo(1);
+    Assertions.assertThat(robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
+        .isEqualTo(1);
 
-    ListView<WorkoutSessionExercise> exerciseListView = 
-        robot.lookup("#newWorkoutPage").lookup("#exerciseListView")
-        .queryListView();
+    ListView<WorkoutSessionExercise> exerciseListView =
+        robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView();
 
     robot.clickOn(exerciseListView.getItems().get(0).getExerciseName());
 
@@ -107,15 +99,13 @@ public class NewWorkoutTest {
 
     robot.clickOn("#addWarmupSetButton");
 
-    Assertions.assertThat(
-      robot.lookup("#exerciseSetPage").lookup("#warmupListView").queryListView().getItems().size())
-          .isEqualTo(1);
+    Assertions.assertThat(robot.lookup("#exerciseSetPage").lookup("#warmupListView").queryListView().getItems().size())
+        .isEqualTo(1);
 
     robot.clickOn("#addWorkoutSetButton");
 
-    Assertions.assertThat(
-      robot.lookup("#exerciseSetPage").lookup("#worksetListView").queryListView().getItems().size())
-          .isEqualTo(1);
+    Assertions.assertThat(robot.lookup("#exerciseSetPage").lookup("#worksetListView").queryListView().getItems().size())
+        .isEqualTo(1);
 
   }
 
