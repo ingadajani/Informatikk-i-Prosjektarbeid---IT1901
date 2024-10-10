@@ -35,13 +35,16 @@ public class RepsAndRecordsUI extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 
-        if (DirectUserManagerAccess.getUserManager() == null ||
-            DirectUserManagerAccess.getPersistence() == null) {
+        DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
+
+        if (holder.getUserManager() == null ||
+            holder.getAppPersistence() == null) {
 
             this.appPersistence = new AppPersistence();
             appPersistence.setSaveFile("users.json");
 
-            DirectUserManagerAccess.getInstance(getInitialUserManager(), appPersistence);
+            holder.setAppPersistence(appPersistence);
+            holder.setUserManager(getInitialUserManager());
 
         }
 
@@ -51,13 +54,14 @@ public class RepsAndRecordsUI extends Application {
         //     DirectUserManagerAccess.autoSaveUserManager();
         // }));
 
-
-        scene = new Scene(loadFXML("login"), 320, 568);
-
-        scene.getStylesheets().add(RepsAndRecordsUI.class.getResource("styles.css").toExternalForm());
-
-        stage.setScene(scene);
+        initScene(stage);
         stage.show();
+    }
+
+    private void initScene(Stage stage) throws IOException {
+        scene = new Scene(loadFXML("login"), 320, 568);
+        scene.getStylesheets().add(RepsAndRecordsUI.class.getResource("styles.css").toExternalForm());
+        stage.setScene(scene);
     }
 
     // Bruker denne metoden for å bytte mellom scene's
@@ -66,13 +70,15 @@ public class RepsAndRecordsUI extends Application {
         scene.setRoot(loadFXML(fxml));
     }
 
-    public static Parent loadFXML(String fxml) throws IOException {
+    private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(RepsAndRecordsUI.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
     }
 
     public static void setUpTest(AppPersistence appPersistence, UserManager userManager) {
-        DirectUserManagerAccess.getInstance(userManager, appPersistence);
+        DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
+        holder.setAppPersistence(appPersistence);
+        holder.setUserManager(userManager);
     }
 
     private UserManager getInitialUserManager() {

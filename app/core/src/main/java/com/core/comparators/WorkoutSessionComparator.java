@@ -1,11 +1,12 @@
 package com.core.comparators;
 
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 
 import com.core.WorkoutSession;
 
-public class WorkoutSessionComparator implements Comparator<WorkoutSession> {
+public class WorkoutSessionComparator implements Comparator<WorkoutSession>, Serializable {
 
     @Override
     public int compare(WorkoutSession o1, WorkoutSession o2) {

@@ -15,6 +15,7 @@ import org.testfx.service.query.EmptyNodeQueryException;
 
 import com.core.User;
 import com.core.UserManager;
+import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 
 import javafx.geometry.VerticalDirection;
@@ -35,8 +36,6 @@ public class LoginTest {
     @Start
     private void start(Stage stage) throws Exception {
 
-        System.out.println("Robot: " + System.getProperty("testfx.robot"));
-
         AppPersistence appPersistence = new AppPersistence();
         Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
         appPersistence.setTestFile(testFilePath);
@@ -47,16 +46,18 @@ public class LoginTest {
 
         
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
+
         mainApp.start(stage);
 
-
-        Optional<User> user = DirectUserManagerAccess.getUserManager().getUsers().stream()
+        Optional<User> user = DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
                                                                 .filter(u -> u.getUsername().equals("tester"))
                                                                     .findFirst();
 
         if (user.isPresent()) {
-            DirectUserManagerAccess.getUserManager().removeUser(user.get());
-        }                                                        
+            DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get());
+        }
+        
+        LoadPage.loadPage("login");
     }
     
     @Test
@@ -94,9 +95,9 @@ public class LoginTest {
 
         robot.clickOn("#loginButton");
 
-        boolean isValid = DirectUserManagerAccess.getUserManager().validateUser("Test", "Test123!");
+        boolean isValid = DirectUserManagerAccess.getInstance().getUserManager().validateUser("Test", "Test123!");
         System.out.println("ValidateUser result: " + isValid);
-        System.out.println(DirectUserManagerAccess.getUserManager());
+        System.out.println(DirectUserManagerAccess.getInstance().getUserManager());
 
         Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
 

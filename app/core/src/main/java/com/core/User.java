@@ -38,6 +38,15 @@ public class User {
     public User() {
     }
 
+    public User(User user) {
+        this.username = user.username;
+        this.password = user.password;
+        this.eMail = user.eMail;
+        this.fullName = user.fullName;
+        this.workoutList = new ArrayList<WorkoutSession>(user.workoutList);
+        this.exerciseDatabase = new ArrayList<Exercise>(user.exerciseDatabase);
+    }
+
     public void setExercises(List<Exercise> exerciseDatabase) {
         this.exerciseDatabase = exerciseDatabase;
     }

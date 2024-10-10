@@ -74,7 +74,7 @@ public class NewExerciseController {
 
         User user = GetUser.getUser();
         user.addExercise(exercise);
-        DirectUserManagerAccess.autoSaveUserManager();
+        DirectUserManagerAccess.getInstance().autoSaveUserManager();
         controller.getExerciseDatabaseListView().setItems(getExerciseDatabase());
         closeWindow();
     }

@@ -54,7 +54,7 @@ public class WorkoutListController {
 
                 user.addSession(newSession);
 
-                DirectUserManagerAccess.setCurrentWorkoutSession(newSession);
+                DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(newSession);
                 LoadPage.loadPage("newWorkout");
             }
         });        

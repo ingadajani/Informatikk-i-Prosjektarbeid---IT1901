@@ -32,7 +32,7 @@ public class CloseOverlayController {
     void handleCloseAndSaveButton() {
 
         try {
-            DirectUserManagerAccess.autoSaveUserManager();
+            DirectUserManagerAccess.getInstance().autoSaveUserManager();
             RepsAndRecordsUI.setRoot("mainPage");
             closeWindow();
         } catch (IOException e) {

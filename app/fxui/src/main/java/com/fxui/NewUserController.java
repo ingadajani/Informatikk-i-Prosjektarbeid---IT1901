@@ -3,6 +3,7 @@ package com.fxui;
 import java.io.IOException;
 
 import com.core.PasswordValidation;
+import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
 
@@ -91,11 +92,15 @@ public class NewUserController {
                 "Empty Fields");
             } else {
 
-                DirectUserManagerAccess.getUserManager().createNewUser(userName, password, fullName, eMail);
+                DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
 
-                DirectUserManagerAccess.autoSaveUserManager();
+                UserManager newUserManager = holder.getUserManager();
+                newUserManager.createNewUser(userName, password, fullName, eMail);
+                holder.setUserManager(newUserManager);
 
-                DirectUserManagerAccess.setUsername(userName);
+                holder.autoSaveUserManager();
+
+                holder.setUsername(userName);
 
                 System.out.println("User successfully created");
 

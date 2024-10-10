@@ -41,15 +41,14 @@ public class NewWorkoutTest {
 
         UserManager userManager = appPersistence.loadUserManager();
 
-        
         RepsAndRecordsUI.setUpTest(appPersistence, userManager);
         
         RepsAndRecordsUI mainApp = new RepsAndRecordsUI();
         mainApp.start(stage);
         
-        DirectUserManagerAccess.setUsername("Test");
+        DirectUserManagerAccess.getInstance().setUsername("Test");
 
-        DirectUserManagerAccess.setCurrentWorkoutSession(new WorkoutSession());
+        DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(new WorkoutSession());
         
         LoadPage.loadPage("newWorkout");
     }
@@ -85,6 +84,8 @@ public class NewWorkoutTest {
         }
 
         robot.sleep(500);
+
+        System.out.println(DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
 
         Assertions.assertThat(robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size()).isEqualTo(1);
 

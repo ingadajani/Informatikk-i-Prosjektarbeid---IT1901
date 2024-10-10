@@ -64,7 +64,7 @@ public class NewWorkoutDataController {
                                                                             LocalDateTime.now());
             user.addSession(newWorkoutSession);
 
-            DirectUserManagerAccess.setCurrentWorkoutSession(newWorkoutSession);
+            DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(newWorkoutSession);
 
             LoadPage.loadPage("newWorkout");
         } else {

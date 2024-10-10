@@ -32,6 +32,7 @@ public class AppPersistence {
     public AppPersistence(AppPersistence appPersistence) {
         this.mapper = new ObjectMapper();
         this.mapper.registerModule(new AppModule());
+        this.mapper.registerModule(new JavaTimeModule());
         this.mapper.enable(SerializationFeature.INDENT_OUTPUT);
         this.filePath = appPersistence.filePath;
     }
