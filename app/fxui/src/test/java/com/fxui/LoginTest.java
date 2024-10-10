@@ -18,7 +18,6 @@ import com.core.UserManager;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 
-import javafx.geometry.VerticalDirection;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -120,23 +119,30 @@ public class LoginTest {
 
 
     @Test
-    void testHandleNewUser(FxRobot robot) {
-
+    void testHandleNewUser(FxRobot robot) throws InterruptedException {
+    
         robot.clickOn("#newUserButton");
-
+    
         // New scroll-pane form should open
-
         Assertions.assertThat(robot.lookup("#newUser")).isNotNull();
-
-
+    
         robot.clickOn("#fullNameField").write("Test Testing")
-        .clickOn("#eMailField").write("Test@Test.com")
-        .clickOn("#userNameField").write("tester")
-        .clickOn("#passwordField").write("Test123!")
-        .scroll(8, VerticalDirection.DOWN)
-        .clickOn("#confirmPasswordField").write("Test123!")
-        .clickOn("#newUserTerms")
-        .clickOn("#newUserButton");
+            .clickOn("#eMailField").write("Test@Test.com")
+            .clickOn("#userNameField").write("tester")
+            .clickOn("#passwordField").write("Test123!");
+    
+        
+    
+            robot.clickOn(".scroll-bar:vertical");  // Click on the vertical scrollbar
+            robot.drag(".scroll-bar:vertical").dropBy(0, 200);  // Drag it down
+            robot.sleep(500)
+            .clickOn("#confirmPasswordField").write("Test123!");
+    
+        // Another delay before clicking new user button
+        robot.sleep(1000);
+    
+        robot.clickOn("#newUserTerms")
+            .clickOn("#newUserButton");
     }
     
 }
