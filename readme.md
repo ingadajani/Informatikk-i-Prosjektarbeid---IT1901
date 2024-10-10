@@ -1,6 +1,6 @@
 # Group gr2425 repository
 
-[Open in Eclipse Che](https://gitlab.stud.idi.ntnu.no/api/v4/projects/it1901%2Fgroups-2024%2Fgr2425%2Fgr2425/repository/files/devfile.yaml/raw?ref=HEAD&private_token=REMOVED)
+[Open in Eclipse Che](https://che.stud.ntnu.no/#https://gitlab.stud.idi.ntnu.no/it1901/groups-2024/gr2425/gr2425?new)
 
 This project is for group 25 in the course IT1901 fall 2024. The project is an application named **Reps&Records** with a purpose of keeping track of progression of gym sessions.
 
