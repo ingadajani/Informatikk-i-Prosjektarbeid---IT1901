@@ -5,7 +5,7 @@ package com.core;
  */
 public class EmailValidation {
 
-  private static final String EMAIL_PATTERN = "^[a-z]([a-z0-9][a-zA-Z0-9]*)?$";
+  private static final String EMAIL_PATTERN = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
 
   /*
    * PASSWORD REQUIREMENTS:

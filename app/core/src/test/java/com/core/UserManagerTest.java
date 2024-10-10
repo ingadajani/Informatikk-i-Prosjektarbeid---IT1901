@@ -32,9 +32,9 @@ public class UserManagerTest {
       e.printStackTrace();
     }
 
-    // After adding a user, the userList of userManager should have a size of 1. 
+    // After adding a user, the userList of userManager should have a size of 1.
     // Since testing User is already added.
-    
+
     assertEquals(2, userManager.getUsers().size());
 
     user.setUsername("test");
@@ -42,8 +42,7 @@ public class UserManagerTest {
     // Adding another user with the same username should throw an error, because usernames should be
     // unique
 
-    assertThrows(IllegalArgumentException.class, 
-        () -> userManager.addUser(new User("test", null, null, null, null)));
+    assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
 
     // Now testing to remove the extra user:
 
@@ -52,21 +51,22 @@ public class UserManagerTest {
     assertEquals(1, userManager.getUsers().size());
 
     // Testing user verification:
+
+    User testUser = userManager.createNewUser("test1", "Test123!", null, null);
+
     // Attempting to login with wrong password gives false
-    
+
     assertFalse(userManager.validateUser("test1", "Test"));
-    
+
     // Attempting to login with wrong username gives false
-    
+
     assertFalse(userManager.validateUser("test", "Test123!"));
-    
+
     // Correctly entering both username and password gives true:
-    
+
     assertTrue(userManager.validateUser("test1", "Test123!"));
 
-    User testUser = 
-        userManager.createNewUser("test1", "Test123!", null, null);
-    
+
     assertEquals("users: [tester, " + testUser.getUsername() + "]", userManager.toString());
 
   }
@@ -86,8 +86,7 @@ public class UserManagerTest {
 
     // Attempting to add an existing exercise throws an error, they are compared by name
 
-    assertThrows(IllegalArgumentException.class, 
-        () -> testingUser.addExercise(new Exercise("test", null, null, null)));
+    assertThrows(IllegalArgumentException.class, () -> testingUser.addExercise(new Exercise("test", null, null, null)));
   }
 
 }
