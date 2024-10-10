@@ -1,6 +1,17 @@
 # Reps&Records imporovements #
 
-#TODO: Add documentation about improvements in application (technical)
+Since the first release, the team has implemented the following features:
+
+- Complete JSON Serialization and Deserialization of all core objects.
+- Functioning persistence coupled with FXML GUI.
+- Finished implementing all core logic.
+- Updated the FXML GUI to look more modern.
+- Added all user story issues as functioning features in the app, such as:
+      - Creating a new workout
+      - Repeating an old workout (Automatically remove workout sets, but keep the exercises)
+      - Creating a new user
+      - Log into already made user
+      - Add new exercises to the personal exercise database.
 
 # Team development
 
