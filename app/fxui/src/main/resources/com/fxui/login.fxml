@@ -17,7 +17,7 @@
             <Font name="System Bold" size="36.0" />
          </font>
       </Label>
-      <Label alignment="BOTTOM_LEFT" prefHeight="50.0" prefWidth="320.0" text="Brukernavn">
+      <Label alignment="BOTTOM_LEFT" prefHeight="50.0" prefWidth="320.0" text="Username">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
@@ -25,12 +25,12 @@
             <Insets left="30.0" />
          </padding>
       </Label>
-      <TextField fx:id="usernameTextField" prefHeight="75.0" prefWidth="280.0" promptText="Skriv brukernavn her">
+      <TextField fx:id="usernameTextField" prefHeight="75.0" prefWidth="280.0" promptText="Type your username here">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="5.0" />
          </VBox.margin>
       </TextField>
-      <Label alignment="BOTTOM_LEFT" prefHeight="39.0" prefWidth="320.0" text="Passord">
+      <Label alignment="BOTTOM_LEFT" prefHeight="39.0" prefWidth="320.0" text="Password">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>
@@ -38,12 +38,12 @@
             <Insets left="30.0" />
          </padding>
       </Label>
-      <PasswordField fx:id="passwordField" prefHeight="75.0" prefWidth="280.0" promptText="Skriv passordet ditt her">
+      <PasswordField fx:id="passwordField" prefHeight="75.0" prefWidth="280.0" promptText="Type you password here">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="5.0" />
          </VBox.margin>
       </PasswordField>
-      <Hyperlink prefHeight="24.0" prefWidth="366.0" style="-fx-text-fill: #173CFF;" text="Glemt Passord?" underline="true">
+      <Hyperlink prefHeight="24.0" prefWidth="366.0" style="-fx-text-fill: #173CFF;" text="Forgot you password?" underline="true">
          <padding>
             <Insets left="30.0" />
          </padding>
@@ -54,7 +54,7 @@
             <Font size="14.0" />
          </font>
       </Hyperlink>
-      <Hyperlink fx:id="newUserButton" onAction="#handleNewUser" prefHeight="24.0" prefWidth="358.0" style="-fx-text-fill: #173CFF;" text="Opprett Ny Bruker" underline="true">
+      <Hyperlink fx:id="newUserButton" onAction="#handleNewUser" prefHeight="24.0" prefWidth="358.0" style="-fx-text-fill: #173CFF;" text="Make new account" underline="true">
          <padding>
             <Insets left="30.0" />
          </padding>
@@ -65,7 +65,7 @@
             <Font size="14.0" />
          </font>
       </Hyperlink>
-      <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="75.0" prefWidth="280.0" style="-fx-background-color: #34CD43;" stylesheets="@styles.css" text="LOGG INN">
+      <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButton" prefHeight="75.0" prefWidth="280.0" style="-fx-background-color: #34CD43;" stylesheets="@styles.css" text="Log in">
          <VBox.margin>
             <Insets left="20.0" right="20.0" top="10.0" />
          </VBox.margin>

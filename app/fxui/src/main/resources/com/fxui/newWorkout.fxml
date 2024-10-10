@@ -15,7 +15,7 @@
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink fx:id="workoutCloseButton" alignment="CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Avslutt" textFill="WHITE" underline="true">
+            <Hyperlink fx:id="workoutCloseButton" alignment="CENTER" onAction="#handleCloseButton" prefHeight="46.0" prefWidth="62.0" text="Cancel" textFill="WHITE" underline="true">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
