@@ -1,10 +1,9 @@
 package com.fxui;
 
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
-
 import java.nio.file.Path;
 import java.util.Random;
 
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -13,6 +12,7 @@ import org.testfx.api.FxRobotException;
 import org.testfx.assertions.api.Assertions;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
+
 import com.core.Exercise;
 import com.core.UserManager;
 import com.core.WorkoutSession;
@@ -20,7 +20,6 @@ import com.core.WorkoutSessionExercise;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 
-import javafx.geometry.VerticalDirection;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 
@@ -78,8 +77,9 @@ public class NewWorkoutTest {
                 robot.clickOn(exerciseToFind);
                 found = true;
             } catch (FxRobotException e) {
-                robot.scroll(VerticalDirection.DOWN);
-                scrollAmount++;
+                robot.clickOn(".scroll-bar:vertical");  // Click on the vertical scrollbar
+                robot.drag(".scroll-bar:vertical").dropBy(0, 200);  // Drag it down
+                robot.sleep(500);
             }
         }
 
