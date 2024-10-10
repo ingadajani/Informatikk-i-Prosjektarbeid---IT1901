@@ -16,7 +16,7 @@
    <children>
       <HBox alignment="BOTTOM_CENTER" prefHeight="70.0" prefWidth="320.0">
          <children>
-            <Hyperlink fx:id="returnButton" alignment="BOTTOM_LEFT" onAction="#handleReturnButton" prefHeight="70.0" prefWidth="275.0" text="Tilbake" underline="true">
+            <Hyperlink fx:id="returnButton" alignment="BOTTOM_LEFT" onAction="#handleReturnButton" prefHeight="70.0" prefWidth="275.0" text="Go back" underline="true">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>
@@ -43,14 +43,14 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Label>
-                  <Button fx:id="addWarmupSetButton" mnemonicParsing="false" onAction="#handleAddWarmupSet" text="Legg til sett" />
+                  <Button fx:id="addWarmupSetButton" mnemonicParsing="false" onAction="#handleAddWarmupSet" text="Add a set" />
                   <ListView fx:id="warmupListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
                   <Label alignment="CENTER" prefWidth="320.0" text="ARBEIDS-SETT">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
                   </Label>
-                  <Button fx:id="addWorkoutSetButton" mnemonicParsing="false" onAction="#handleAddWorkoutSet" text="Legg til sett" />
+                  <Button fx:id="addWorkoutSetButton" mnemonicParsing="false" onAction="#handleAddWorkoutSet" text="Add a set" />
                   <ListView fx:id="worksetListView" fixedCellSize="60.0" maxWidth="320.0" prefHeight="220.0" prefWidth="320.0" VBox.vgrow="ALWAYS" />
                </children>
             </VBox>

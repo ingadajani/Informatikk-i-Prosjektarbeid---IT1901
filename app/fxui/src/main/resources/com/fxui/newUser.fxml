@@ -15,7 +15,7 @@
    <content>
       <VBox prefHeight="790.0" prefWidth="320.0">
          <children>
-            <Hyperlink onAction="#handleReturnButton" prefHeight="29.0" prefWidth="325.0" text="Tilbake" underline="true">
+            <Hyperlink onAction="#handleReturnButton" prefHeight="29.0" prefWidth="325.0" text="Go back" underline="true">
                <font>
                   <Font size="20.0" />
                </font>
@@ -26,12 +26,12 @@
                   <Insets left="10.0" top="10.0" />
                </padding>
             </Hyperlink>
-            <Label alignment="BOTTOM_CENTER" prefHeight="78.0" prefWidth="320.0" text="NY BRUKER">
+            <Label alignment="BOTTOM_CENTER" prefHeight="78.0" prefWidth="320.0" text="NEW USER">
                <font>
                   <Font name="System Bold" size="36.0" />
                </font>
             </Label>
-            <Label prefHeight="18.0" prefWidth="400.0" text="Fullt Navn">
+            <Label prefHeight="18.0" prefWidth="400.0" text="Full Name">
                <VBox.margin>
                   <Insets left="30.0" top="20.0" />
                </VBox.margin>
@@ -39,12 +39,12 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <TextField fx:id="fullNameField" prefHeight="55.0" promptText="Skriv inn fullt navn">
+            <TextField fx:id="fullNameField" prefHeight="55.0" promptText="Write your full name">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="5.0" />
                </VBox.margin>
             </TextField>
-            <Label prefHeight="18.0" prefWidth="400.0" text="E-Post">
+            <Label prefHeight="18.0" prefWidth="400.0" text="EMail">
                <VBox.margin>
                   <Insets left="30.0" top="20.0" />
                </VBox.margin>
@@ -52,12 +52,12 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <TextField fx:id="eMailField" prefHeight="55.0" promptText="Skriv inn E-Post">
+            <TextField fx:id="eMailField" prefHeight="55.0" promptText="Write your eMail">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="5.0" />
                </VBox.margin>
             </TextField>
-            <Label prefHeight="18.0" prefWidth="400.0" text="Brukernavn">
+            <Label prefHeight="18.0" prefWidth="400.0" text="Username">
                <VBox.margin>
                   <Insets left="30.0" top="20.0" />
                </VBox.margin>
@@ -65,12 +65,12 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <TextField fx:id="userNameField" prefHeight="55.0" promptText="Skriv inn brukernavn">
+            <TextField fx:id="userNameField" prefHeight="55.0" promptText="Write your username">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="5.0" />
                </VBox.margin>
             </TextField>
-            <Label prefHeight="18.0" prefWidth="400.0" text="Passord">
+            <Label prefHeight="18.0" prefWidth="400.0" text="Password">
                <VBox.margin>
                   <Insets left="30.0" top="20.0" />
                </VBox.margin>
@@ -78,12 +78,12 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <PasswordField fx:id="passwordField" prefHeight="55.0" promptText="Skriv inn passord">
+            <PasswordField fx:id="passwordField" prefHeight="55.0" promptText="Write your password">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="5.0" />
                </VBox.margin>
             </PasswordField>
-            <Label prefHeight="18.0" prefWidth="400.0" text="Bekreft Passord">
+            <Label prefHeight="18.0" prefWidth="400.0" text="Confirm Password">
                <VBox.margin>
                   <Insets left="30.0" top="20.0" />
                </VBox.margin>
@@ -91,7 +91,7 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Label>
-            <PasswordField fx:id="confirmPasswordField" prefHeight="55.0" promptText="Bekreft passordet ditt">
+            <PasswordField fx:id="confirmPasswordField" prefHeight="55.0" promptText="Confirm your password">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="5.0" />
                </VBox.margin>
@@ -101,12 +101,12 @@
                   <Insets left="30.0" />
                </padding>
             </Label>
-            <CheckBox fx:id="newUserTerms" mnemonicParsing="false" prefHeight="18.0" prefWidth="387.0" text="Jeg godtar vilkårene og betingelsene">
+            <CheckBox fx:id="newUserTerms" mnemonicParsing="false" prefHeight="18.0" prefWidth="387.0" text="I agree to the terms and conditions">
                <VBox.margin>
                   <Insets bottom="20.0" left="35.0" top="20.0" />
                </VBox.margin>
             </CheckBox>
-            <Button fx:id="newUserButton" mnemonicParsing="false" onAction="#handleCreateNewUser" prefHeight="75.0" prefWidth="478.0" text="OPPRETT NY BRUKER">
+            <Button fx:id="newUserButton" mnemonicParsing="false" onAction="#handleCreateNewUser" prefHeight="75.0" prefWidth="478.0" text="CREATE NEW USER">
                <VBox.margin>
                   <Insets left="20.0" right="20.0" top="10.0" />
                </VBox.margin>

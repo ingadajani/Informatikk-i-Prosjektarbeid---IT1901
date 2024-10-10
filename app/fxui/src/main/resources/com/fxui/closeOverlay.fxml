@@ -10,14 +10,14 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="180.0" prefWidth="200.0" style="-fx-background-color: #8C8C8C;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.CloseOverlayController">
    <children>
-      <Label alignment="CENTER" prefHeight="68.0" prefWidth="200.0" text="SIKKER PÅ AT DU VIL AVSLUTTE?">
+      <Label alignment="CENTER" prefHeight="68.0" prefWidth="200.0" text="ARE YOU SURE YOU WANT TO CLOSE?">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleCloseButton" prefHeight="50.0" prefWidth="98.0" style="-fx-background-color: #FF6B6B;" text="Avslutt">
+            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#handleCloseButton" prefHeight="50.0" prefWidth="98.0" style="-fx-background-color: #FF6B6B;" text="Finish">
                <HBox.margin>
                   <Insets left="5.0" right="5.0" />
                </HBox.margin>
@@ -25,7 +25,7 @@
                   <Font name="System Bold" size="12.0" />
                </font>
             </Button>
-            <Button fx:id="closeAndSaveButton" mnemonicParsing="false" onAction="#handleCloseAndSaveButton" prefHeight="50.0" prefWidth="96.0" style="-fx-background-color: #34CD43;" text="Avslutt &amp; Lagre" textAlignment="CENTER" wrapText="true">
+            <Button fx:id="closeAndSaveButton" mnemonicParsing="false" onAction="#handleCloseAndSaveButton" prefHeight="50.0" prefWidth="96.0" style="-fx-background-color: #34CD43;" text="Finish &amp; Save" textAlignment="CENTER" wrapText="true">
                <HBox.margin>
                   <Insets left="5.0" right="5.0" />
                </HBox.margin>
