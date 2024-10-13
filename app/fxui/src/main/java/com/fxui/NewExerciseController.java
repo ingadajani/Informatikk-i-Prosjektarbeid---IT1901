@@ -37,7 +37,9 @@ public class NewExerciseController {
   @FXML
   private ToggleGroup group3;
 
-  private MainPageController controller;
+  private MainPageController mainPageController;
+
+  private ExerciseListController exerciseListController;
 
   @FXML
   private void initialize() {
@@ -65,17 +67,23 @@ public class NewExerciseController {
   void handleSaveButton() {
     List<String> exerciseInfo = getExerciseInformation();
 
-    System.out.println(exerciseInfo);
-
-    Exercise exercise = new Exercise(exerciseInfo.get(0),
-        Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase()),
-        Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase()),
-        Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase()));
+    Exercise exercise =
+        new Exercise(exerciseInfo.get(0), Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase()),
+            Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase()),
+            Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase()));
 
     User user = GetUser.getUser();
     user.addExercise(exercise);
     DirectUserManagerAccess.getInstance().autoSaveUserManager();
-    controller.getExerciseDatabaseListView().setItems(getExerciseDatabase());
+
+    if (mainPageController != null) {
+      mainPageController.getExerciseDatabaseListView().setItems(getExerciseDatabase());
+    }
+
+    if (exerciseListController != null) {
+      exerciseListController.getExerciseListView().setItems(getExerciseDatabase());
+    }
+
     closeWindow();
   }
 
@@ -88,7 +96,7 @@ public class NewExerciseController {
 
   /**
    * Collects the user data from the GUI and converts to data.
-
+   * 
    * @return exercise information.
    */
   public List<String> getExerciseInformation() {
@@ -99,8 +107,7 @@ public class NewExerciseController {
     ToggleButton buttonGroupTwo = (ToggleButton) group2.getSelectedToggle();
     ToggleButton buttonGroupThree = (ToggleButton) group3.getSelectedToggle();
 
-    if (newExerciseName != null && buttonGroupOne != null && buttonGroupTwo != null
-        && buttonGroupThree != null) {
+    if (newExerciseName != null && buttonGroupOne != null && buttonGroupTwo != null && buttonGroupThree != null) {
       exerciseData.add(newExerciseName.getText());
       exerciseData.add(buttonGroupOne.getText());
       exerciseData.add(buttonGroupTwo.getText());
@@ -109,22 +116,23 @@ public class NewExerciseController {
       System.out.println("No button is selected");
     }
 
-    System.out.println(exerciseData);
-
     return exerciseData;
   }
 
   /**
-   * Method that converts a List to ObservableList.
-   * Needed for JavaFX ListView.
-
+   * Method that converts a List to ObservableList. Needed for JavaFX ListView.
+   * 
    * @return exercise database.
    */
   private ObservableList<Exercise> getExerciseDatabase() {
     return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
   }
 
-  public void setMainPageController(MainPageController controller) {
-    this.controller = controller;
+  public void setMainPageController(MainPageController mainPageController) {
+    this.mainPageController = mainPageController;
+  }
+
+  public void setExerciseListController(ExerciseListController exerciseListController) {
+    this.exerciseListController = exerciseListController;
   }
 }

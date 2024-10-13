@@ -10,6 +10,7 @@ import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
 import java.util.Random;
+import javafx.scene.Node;
 import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
@@ -76,8 +77,10 @@ public class NewWorkoutTest {
         robot.clickOn(exerciseToFind);
         found = true;
       } catch (FxRobotException e) {
-        robot.clickOn(".scroll-bar:vertical");
-        robot.drag(".scroll-bar:vertical").dropBy(0, 150);
+        robot.sleep(100);
+        Node thumb = robot.lookup("#exerciseListView").lookup(".scroll-bar:vertical").match(node -> node.isVisible())
+            .lookup(".thumb").query();
+        robot.clickOn(thumb).drag(thumb).dropBy(0, 150);
         robot.sleep(100);
       }
     }

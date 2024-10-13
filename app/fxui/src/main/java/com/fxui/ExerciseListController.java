@@ -84,6 +84,9 @@ public class ExerciseListController {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
       Parent root = loader.load();
 
+      NewExerciseController controller = loader.getController();
+      controller.setExerciseListController(this);
+
       Stage stage = new Stage();
       stage.setScene(new Scene(root));
       stage.initModality(Modality.NONE);
@@ -106,5 +109,9 @@ public class ExerciseListController {
 
   private ObservableList<Exercise> getExerciseDatabase() {
     return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
+  }
+
+  public ListView<Exercise> getExerciseListView() {
+    return exerciseListView;
   }
 }

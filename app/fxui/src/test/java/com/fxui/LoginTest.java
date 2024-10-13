@@ -6,6 +6,7 @@ import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
 import java.util.Optional;
+import javafx.scene.Node;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -124,8 +125,8 @@ public class LoginTest {
     robot.clickOn("#fullNameField").write("Test Testing").clickOn("#eMailField").write("Test@Test.com")
         .clickOn("#userNameField").write("tester").clickOn("#passwordField").write("Test123!");
 
-    robot.clickOn(".scroll-bar:vertical");
-    robot.drag(".scroll-bar:vertical").dropBy(0, 200);
+    Node thumb = robot.lookup(".scroll-bar:vertical .thumb").query();
+    robot.clickOn(thumb).drag(thumb).dropBy(0, 200);
     robot.sleep(100).clickOn("#confirmPasswordField").write("Test123!");
 
     robot.clickOn("#newUserTerms").clickOn("#newUserButton");

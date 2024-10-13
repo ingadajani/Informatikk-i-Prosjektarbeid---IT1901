@@ -21,6 +21,7 @@ public class CloseOverlayController {
 
   @FXML
   void handleCloseButton() {
+    closeWindow();
     LoadPage.loadPage("mainPage");
   }
 
