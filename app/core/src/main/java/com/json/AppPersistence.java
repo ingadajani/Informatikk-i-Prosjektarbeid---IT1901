@@ -79,6 +79,15 @@ public class AppPersistence {
   }
 
   /**
+   * Gets the objectmapper so the JSON object will be available for other classes
+   * 
+   * @return ObjectMapper
+   */
+  public ObjectMapper getObjectMapper() {
+    return this.mapper;
+  }
+
+  /**
    * Saves the user manager to file.
 
    * @param userManager UserManager.
