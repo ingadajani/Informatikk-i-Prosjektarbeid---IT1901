@@ -1,6 +1,7 @@
 package com.restserver;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
 
@@ -30,26 +32,47 @@ public class UserController {
   }
 
   @GetMapping
-  public ResponseEntity<List<User>> getAllUsers() {
-    List<User> users = getUserManager().getUsers();
-    return new ResponseEntity<>(users, HttpStatus.OK);
+  public ResponseEntity<List<String>> getAllUsernames() {
+    List<String> usernames = userService.getAllUsernames();
+    return new ResponseEntity<>(usernames, HttpStatus.OK);
   }
 
   @GetMapping("/{username}")
   public ResponseEntity<User> getUserByUsername(@PathVariable String username) {
-    User user = userService.getUserByUsername(username);
-    return new ResponseEntity<>(user, HttpStatus.OK);
+    try {
+      User user = userService.getUserByUsername(username);
+      return new ResponseEntity<>(user, HttpStatus.OK);
+    } catch (NoSuchElementException e) {
+      return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+  }
+
+  // Get all exercises of a user
+  @GetMapping("/{username}/exercises")
+  public ResponseEntity<List<Exercise>> getExercisesByUsername(@PathVariable String username) {
+    List<Exercise> exercises = userService.getExercisesByUsername(username);
+    return new ResponseEntity<>(exercises, HttpStatus.OK);
   }
 
   @PostMapping
   public ResponseEntity<User> createUser(@RequestBody User user) {
     User createdUser = userService.createUser(user);
+    autoSaveUserManager();
     return new ResponseEntity<>(createdUser, HttpStatus.CREATED);
+  }
+
+  // Create an exercise for a user
+  @PostMapping("/{username}/exercises")
+  public ResponseEntity<Exercise> createExercise(@PathVariable String username, @RequestBody Exercise exercise) {
+    Exercise createdExercise = userService.addExerciseToUser(username, exercise);
+    autoSaveUserManager();
+    return new ResponseEntity<>(createdExercise, HttpStatus.CREATED);
   }
 
   @DeleteMapping("/{username}")
   public ResponseEntity<Void> deleteUser(@PathVariable String username) {
     boolean isDeleted = getUserManager().removeUser(username);
+    autoSaveUserManager();
     return isDeleted ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
   }
 

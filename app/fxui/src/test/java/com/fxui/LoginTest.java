@@ -50,7 +50,7 @@ public class LoginTest {
         .filter(u -> u.getUsername().equals("tester")).findFirst();
 
     if (user.isPresent()) {
-      DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get());
+      DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get().getUsername());
     }
 
     LoadPage.loadPage("login");

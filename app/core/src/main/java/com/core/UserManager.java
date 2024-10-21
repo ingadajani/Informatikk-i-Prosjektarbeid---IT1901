@@ -97,16 +97,6 @@ public class UserManager {
     userList.add(user);
   }
 
-  public User getUserByUsername(String username) {
-
-    Optional<User> user = userList.stream().filter((u) -> u.getUsername().equals(username)).findAny();
-    if (!user.isPresent()) {
-      throw new NullPointerException("No such user exists");
-    }
-
-    return user.get();
-  }
-
   /**
    * Removes a user from the user manager.
    * 

@@ -46,7 +46,7 @@ public class UserManagerTest {
 
     // Now testing to remove the extra user:
 
-    userManager.removeUser(user);
+    userManager.removeUser(user.getUsername());
 
     assertEquals(1, userManager.getUsers().size());
 

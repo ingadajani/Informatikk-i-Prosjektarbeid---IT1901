@@ -1,8 +1,11 @@
 package com.restserver;
 
 import java.io.IOException;
-import java.util.Optional;
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
+import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
 import com.json.AppPersistence;
@@ -31,6 +34,14 @@ public class UserService {
     return userManager;
   }
 
+  public List<String> getAllUsernames() {
+    return userManager.getUsers().stream().map(User::getUsername).collect(Collectors.toList());
+  }
+
+  public void addUser(User user) {
+    userManager.addUser(user);
+  }
+
   public void setUserManager(UserManager userManager) {
     this.userManager = userManager;
   }
@@ -41,12 +52,21 @@ public class UserService {
 
   public User getUserByUsername(String username) {
 
-    Optional<User> user = userManager.getUsers().stream().filter((u) -> u.getUsername().equals(username)).findAny();
-    if (!user.isPresent()) {
-      throw new NullPointerException("No such user exists");
-    }
+    return userManager.getUsers().stream().filter((u) -> u.getUsername().equals(username)).findAny()
+        .orElseThrow(() -> new NoSuchElementException());
+  }
 
-    return user.get();
+  public List<Exercise> getExercisesByUsername(String username) {
+    User user = userManager.getUsers().stream().filter((u) -> u.getUsername().equals(username)).findAny()
+        .orElseThrow(() -> new NoSuchElementException());
+    return user.getExerciseDatabase();
+  }
+
+  public Exercise addExerciseToUser(String username, Exercise exercise) {
+    User user = userManager.getUsers().stream().filter((u) -> u.getUsername().equals(username)).findAny()
+        .orElseThrow(() -> new NoSuchElementException());
+    user.addExercise(exercise);
+    return exercise;
   }
 
   public void autoSaveUserManager() {
