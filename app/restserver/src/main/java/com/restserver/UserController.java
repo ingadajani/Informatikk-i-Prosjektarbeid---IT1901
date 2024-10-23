@@ -42,6 +42,7 @@ public class UserController {
     try {
       User user = userService.getUserByUsername(username);
       return new ResponseEntity<>(user, HttpStatus.OK);
+
     } catch (NoSuchElementException e) {
       return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
@@ -75,7 +76,5 @@ public class UserController {
     autoSaveUserManager();
     return isDeleted ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
   }
-
-
 
 }
