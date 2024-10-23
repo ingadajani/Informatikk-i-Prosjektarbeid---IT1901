@@ -160,6 +160,5 @@ public class UserTestData {
     }
 
     User user = userTestData.sendGetRequest("Test");
-    System.out.println(user);
   }
 }
