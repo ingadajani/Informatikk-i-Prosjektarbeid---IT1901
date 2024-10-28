@@ -37,12 +37,12 @@ public class MainPageTest extends ApplicationTest {
     RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
     mainApp.start(stage);
 
-    DirectUserManagerAccess.getInstance().setUsername("Test");
+    UserManagerAccessProvider.getInstance().setUsername("Test");
 
     // Resetting the exercise database for the user between tests
-    DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername())).findFirst().get()
-        .setExercises(DirectUserManagerAccess.getInstance().getUserManager().getExerciseDatabase());
+    UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
+        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
+        .setExercises(UserManagerAccessProvider.getInstance().getUserManager().getExerciseDatabase());
 
     LoadPage.loadPage("mainPage");
   }

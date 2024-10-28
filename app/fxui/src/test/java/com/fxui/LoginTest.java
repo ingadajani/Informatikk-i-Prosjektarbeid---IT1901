@@ -43,11 +43,11 @@ public class LoginTest extends ApplicationTest {
 
     mainApp.start(stage);
 
-    Optional<User> user = DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
+    Optional<User> user = UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
         .filter(u -> u.getUsername().equals("tester")).findFirst();
 
     if (user.isPresent()) {
-      DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get().getUsername());
+      UserManagerAccessProvider.getInstance().getUserManager().removeUser(user.get().getUsername());
     }
 
     LoadPage.loadPage("login");
@@ -88,10 +88,10 @@ public class LoginTest extends ApplicationTest {
 
     clickOn("#loginButton");
 
-    boolean isValid = DirectUserManagerAccess.getInstance().getUserManager().validateUser("Test", "Test123!");
+    boolean isValid = UserManagerAccessProvider.getInstance().getUserManager().validateUser("Test", "Test123!");
 
     System.out.println("ValidateUser result: " + isValid);
-    System.out.println(DirectUserManagerAccess.getInstance().getUserManager());
+    System.out.println(UserManagerAccessProvider.getInstance().getUserManager());
 
     Assertions.assertThat(lookup("#mainPage")).isNotNull();
 

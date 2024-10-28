@@ -29,23 +29,22 @@ public class WorkoutListController {
   private Hyperlink closeButton;
 
   /**
-   * Initializes the WorkoutListController.
-   * Sets up the list view and handles clicking events in the list view.
+   * Initializes the WorkoutListController. Sets up the list view and handles clicking events in the
+   * list view.
    * 
    */
   @FXML
   public void initialize() {
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-    workoutListView
-        .setCellFactory(new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
+    workoutListView.setCellFactory(new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
 
-          @Override
-            public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
-            return new WorkoutListCell(false);
-          }
+      @Override
+      public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
+        return new WorkoutListCell(false);
+      }
 
-        });
+    });
 
     // SLUTT PÅ GENERERT KODEBLOKK
 
@@ -58,13 +57,10 @@ public class WorkoutListController {
 
       if (selectedWorkout != null) {
         WorkoutSession newSession = new WorkoutSession(selectedWorkout);
-        DirectUserManagerAccess
-          .getInstance()
-            .setCurrentWorkoutSession(newSession);
-        LoadPage
-          .loadPage("newWorkout");
+        UserManagerAccessProvider.getInstance().setCurrentWorkoutSession(newSession);
+        LoadPage.loadPage("newWorkout");
       }
-    });        
+    });
   }
 
 
@@ -73,20 +69,17 @@ public class WorkoutListController {
    */
   @FXML
   void handleCloseButton() {
-    LoadPage
-    .loadPage("mainPage");  
+    LoadPage.loadPage("mainPage");
   }
 
   /**
    * Method that converts a List to ObservableList.
    * 
-
+   * 
    * @return an observable list containing the user's workout sessions.
    */
   private ObservableList<WorkoutSession> getSessions() {
-    return
-    FXCollections
-    .observableArrayList(GetUser.getUser().getSessions());
+    return FXCollections.observableArrayList(GetUser.getUser().getSessions());
   }
 }
 

@@ -2,6 +2,7 @@ package com.fxui;
 
 import com.core.Exercise;
 import com.fxui.util.GetUser;
+import com.fxui.util.LoadPage;
 import java.io.IOException;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -61,9 +62,8 @@ public class MainPageController {
   /*
    * TODO:
    * 
-   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og
-   * PROFIL Disse må da
-   * også ha egne klasser og core-logikk samt lagringslogikk
+   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og PROFIL Disse må da også
+   * ha egne klasser og core-logikk samt lagringslogikk
    */
 
   @FXML
@@ -77,34 +77,23 @@ public class MainPageController {
 
   @FXML
   void handleNewWorkoutButton() {
-    try {
-      RepsAndRecordsUi.setRoot("newWorkoutData");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+    LoadPage.loadPage("newWorkoutData");
   }
 
   /**
-   * Button that opens a new instance where the user has the option of repeating a
-   * previously saved
+   * Button that opens a new instance where the user has the option of repeating a previously saved
    * exercise.
    */
 
   @FXML
   void handleRepeatWorkoutButton() {
-    try {
-
-      RepsAndRecordsUi.setRoot("workoutList");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-
+    LoadPage.loadPage("workoutList");
   }
 
   /**
-   * Method that converts a list to ObservableList so JavaFX understands how to
-   * add and remove from the exercise ListView.
-
+   * Method that converts a list to ObservableList so JavaFX understands how to add and remove from
+   * the exercise ListView.
+   * 
    * @return a list of exercises, that javafx can understand.
    */
   private ObservableList<Exercise> getExerciseDatabase() {

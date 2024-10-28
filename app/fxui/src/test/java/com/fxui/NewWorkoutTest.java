@@ -44,9 +44,9 @@ public class NewWorkoutTest extends ApplicationTest {
     RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
     mainApp.start(stage);
 
-    DirectUserManagerAccess.getInstance().setUsername("Test");
+    UserManagerAccessProvider.getInstance().setUsername("Test");
 
-    DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(new WorkoutSession());
+    UserManagerAccessProvider.getInstance().setCurrentWorkoutSession(new WorkoutSession());
 
     LoadPage.loadPage("newWorkout");
   }
@@ -83,7 +83,7 @@ public class NewWorkoutTest extends ApplicationTest {
     }
 
     System.out.println(
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
 
     Assertions.assertThat(lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
         .isEqualTo(1);

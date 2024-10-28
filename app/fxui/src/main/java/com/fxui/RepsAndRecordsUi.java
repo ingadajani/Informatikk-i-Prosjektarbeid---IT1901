@@ -36,7 +36,14 @@ public class RepsAndRecordsUi extends Application {
   @Override
   public void start(Stage stage) throws IOException {
 
-    DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
+    UserManagerAccess holder;
+
+    try {
+      holder = UserManagerAccessProvider.getInstance();
+    } catch (IllegalStateException e) {
+      UserManagerAccessProvider.setInstance(new DirectUserManagerAccess());
+      holder = UserManagerAccessProvider.getInstance();
+    }
 
     if (holder.getUserManager() == null || holder.getAppPersistence() == null) {
 
@@ -82,7 +89,8 @@ public class RepsAndRecordsUi extends Application {
    * @param userManager the provided user manager.
    */
   public static void setUpTest(AppPersistence appPersistence, UserManager userManager) {
-    DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
+    UserManagerAccessProvider.setInstance(new DirectUserManagerAccess());
+    UserManagerAccess holder = UserManagerAccessProvider.getInstance();
     holder.setAppPersistence(appPersistence);
     holder.setUserManager(userManager);
   }

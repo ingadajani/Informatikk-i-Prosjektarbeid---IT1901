@@ -1,7 +1,9 @@
 package com.fxui;
 
+import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
+import com.json.AppPersistence;
 
 public interface UserManagerAccess {
 
@@ -17,7 +19,11 @@ public interface UserManagerAccess {
 
   public void setCurrentWorkoutSession(WorkoutSession workoutSession);
 
-  void autoSaveUserManager();
+  public void autoSaveUserManager();
 
+  public AppPersistence getAppPersistence();
 
+  public User createUser(User user);
+
+  public void setAppPersistence(AppPersistence appPersistence);
 }

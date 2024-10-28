@@ -41,11 +41,11 @@ public class NewWorkoutDataTest extends ApplicationTest {
     RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
     mainApp.start(stage);
 
-    DirectUserManagerAccess.getInstance().setUsername("Test");
+    UserManagerAccessProvider.getInstance().setUsername("Test");
 
     // Resetting the workout session list for each test
-    DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername())).findFirst().get()
+    UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
+        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
         .setWorkoutList(new ArrayList<>());
 
     LoadPage.loadPage("newWorkoutData");
@@ -79,9 +79,9 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
     clickOn("#closeAndSaveButton");
 
-    assertEquals("New Test Workout", DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getName());
-    assertEquals(Type.STRENGTH, DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getType());
-    assertEquals(Intensity.HIGH, DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getIntensity());
+    assertEquals("New Test Workout", UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
+    assertEquals(Type.STRENGTH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
+    assertEquals(Intensity.HIGH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
 
   }
 
