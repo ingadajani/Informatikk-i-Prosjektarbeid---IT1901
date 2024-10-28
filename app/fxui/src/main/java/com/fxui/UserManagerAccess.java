@@ -2,17 +2,8 @@ package com.fxui;
 
 import com.core.UserManager;
 import com.core.WorkoutSession;
-import com.json.AppPersistence;
 
-/**
- * Class that centralizes access to a UserManager Makes it easier to support transparent use of a
- * REST API.
- */
 public interface UserManagerAccess {
-
-  public AppPersistence getAppPersistence();
-
-  public void setAppPersistence(AppPersistence appPersistence);
 
   public UserManager getUserManager();
 
@@ -23,5 +14,10 @@ public interface UserManagerAccess {
   public void setUsername(String username);
 
   public WorkoutSession getCurrentWorkoutSession();
-  
+
+  public void setCurrentWorkoutSession(WorkoutSession workoutSession);
+
+  void autoSaveUserManager();
+
+
 }
