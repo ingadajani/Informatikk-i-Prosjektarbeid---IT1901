@@ -20,7 +20,9 @@ cache:
 test:
   stage: test
   script:
-    - "cd app; mvn clean verify $MAVEN_CLI_OPTS"
+    - "cd app/core; mvn clean test $MAVEN_CLI_OPTS"
+    - "cd app/fxui; mvn clean test $MAVEN_CLI_OPTS"
+    - "cd app/restserver; mvn clean verify $MAVEN_CLI_OPTS"
 
 build:
   stage: build
