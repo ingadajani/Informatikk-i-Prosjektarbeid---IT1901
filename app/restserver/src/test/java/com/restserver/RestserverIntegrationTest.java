@@ -1,10 +1,10 @@
-package com.restserver.restserver;
+package com.restserver;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class RestserverApplicationTest {
+class RestserverIntegrationTest {
 
   @Test
   void contextLoads() {}

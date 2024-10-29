@@ -1,4 +1,4 @@
-module name {
+module com.restserver {
   requires java.naming;
 
   requires spring.core;
@@ -8,6 +8,8 @@ module name {
   requires spring.boot.autoconfigure;
 
   requires spring.web;
+
+  requires lombok;
 
   requires com.fasterxml.jackson.databind;
 
