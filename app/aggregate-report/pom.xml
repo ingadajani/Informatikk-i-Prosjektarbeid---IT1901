@@ -25,6 +25,11 @@
         <artifactId>fxui</artifactId>
         <version>${project.parent.version}</version>
     </dependency>
+    <dependency>
+        <groupId>com.restserver</groupId>
+        <artifactId>restserver</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </dependency>
   </dependencies>
 
   <build>

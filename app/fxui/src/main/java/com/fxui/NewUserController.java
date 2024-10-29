@@ -3,7 +3,6 @@ package com.fxui;
 import com.core.EmailValidation;
 import com.core.PasswordValidation;
 import com.core.User;
-import com.core.UserManager;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
 import java.io.IOException;

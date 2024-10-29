@@ -11,8 +11,7 @@ import com.core.UserManager;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.json.internal.AppModule;
+import com.json.AppPersistence;
 
 @Component
 public class DataInitialier implements CommandLineRunner {
@@ -34,9 +33,8 @@ public class DataInitialier implements CommandLineRunner {
   }
 
   private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
-    ObjectMapper objectMapper = new ObjectMapper();
-    objectMapper.registerModule(new AppModule());
-    objectMapper.registerModule(new JavaTimeModule());
+    AppPersistence appPersistence = new AppPersistence();
+    ObjectMapper objectMapper = appPersistence.getObjectMapper();
     return objectMapper.readValue(content, UserManager.class);
   }
 }

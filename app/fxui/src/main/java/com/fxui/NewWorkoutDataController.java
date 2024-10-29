@@ -5,7 +5,6 @@ import com.core.enums.Intensity;
 import com.core.enums.Type;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,11 +55,7 @@ public class NewWorkoutDataController {
 
   @FXML
   void handleReturnButton() {
-    try {
-      RepsAndRecordsUi.setRoot("mainPage");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+    LoadPage.loadPage("mainPage");
   }
 
   /**

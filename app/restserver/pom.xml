@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.restserver</groupId>
 	<artifactId>restserver</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0-SNAPSHOT</version>
 	<name>restserver</name>
 	<description>REST Server for Reps And Records</description>
 
@@ -63,6 +63,26 @@
 					</excludes>
 				</configuration>
 			</plugin>
+      <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.2.5</version>
+          <configuration>
+              <argLine>
+                ${jaCoCoArgLine}
+              </argLine>
+              <includes>
+                  <include>**/*Test.java</include>
+              </includes>
+          </configuration>
+      </plugin>
+      <plugin>
+          <groupId>org.jacoco</groupId>
+          <artifactId>jacoco-maven-plugin</artifactId>
+          <configuration>
+              <propertyName>jaCoCoArgLine</propertyName>
+          </configuration>
+      </plugin>
 		</plugins>
 	</build>
 
