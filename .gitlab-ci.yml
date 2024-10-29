@@ -6,7 +6,7 @@ before_script:
 
 variables:
   MAVEN_OPTS: "-Djava.awt.headless=true -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-  MAVEN_CLI_OPTS: "--batch-mode -Pheadless -DskipUiTests=true"
+  MAVEN_CLI_OPTS: "--batch-mode -DskipUiTests=true"
 
 stages:
   - test
