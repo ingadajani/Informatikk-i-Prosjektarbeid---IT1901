@@ -24,6 +24,10 @@
     -fx-font-size: 16;
 }
 
+.tab-pane .tab-header-area {
+  -fx-alignment: center;
+}
+
 .list-view .list-cell:odd {
     -fx-background-color: #6D6D6D;
     -fx-pref-height: 60px;
