@@ -127,6 +127,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
                 <configuration>
+                    <skipTests>${skipUiTests}</skipTests>
                     <systemPropertyVariables>
                         <headless>${headlessTests}</headless>
                     </systemPropertyVariables>

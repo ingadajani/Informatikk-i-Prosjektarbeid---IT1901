@@ -2,13 +2,11 @@ image: eclipse-temurin:21-jdk
 
 before_script:
   - apt-get update && apt-get install -y maven
-  - export DISPLAY=:99.0
-  - Xvfb :99 -screen 0 1024x768x16 &
 
 
 variables:
   MAVEN_OPTS: "-Djava.awt.headless=true -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
-  MAVEN_CLI_OPTS: "--batch-mode -P headless -DskipUiTests=true"
+  MAVEN_CLI_OPTS: "--batch-mode -Pheadless -DskipUiTests=true"
 
 stages:
   - test
@@ -22,7 +20,7 @@ cache:
 test:
   stage: test
   script:
-    - "cd app; xvfb-run -a mvn clean test $MAVEN_CLI_OPTS"
+    - "cd app; mvn clean test $MAVEN_CLI_OPTS"
 
 build:
   stage: build
