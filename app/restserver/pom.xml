@@ -76,12 +76,13 @@
         </execution>
               </executions>
           <configuration>
-              <argLine>
-              ${jaCoCoArgLine}
-              </argLine>
-              <includes>
-                  <include>**/*IntegrationTest.java</include>
-              </includes>
+			<skipTests>${skipUiTests}</skipTests>
+			<argLine>
+			${jaCoCoArgLine}
+			</argLine>
+			<includes>
+				<include>**/*IntegrationTest.java</include>
+			</includes>
           </configuration>
       </plugin>
       <plugin>
