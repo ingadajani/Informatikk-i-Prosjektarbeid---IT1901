@@ -1,4 +1,8 @@
-image: maven:3.8-openjdk-21
+image: openjdk:21
+
+before_script:
+  - apt-get update && apt-get install -y maven
+
 
 variables:
   MAVEN_OPTS: "-Djava.awt.headless=true -Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
