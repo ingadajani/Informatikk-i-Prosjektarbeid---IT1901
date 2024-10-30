@@ -3,7 +3,10 @@ package com.core;
 import com.core.comparators.ExerciseComparator;
 import com.core.comparators.WorkoutSessionComparator;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.time.LocalDateTime;
+
 
 /**
  * User Class. A user has a username and password. A user also has an email and a full name. A user
@@ -55,6 +58,23 @@ public class User {
     this.fullName = user.fullName;
     this.workoutList = new ArrayList<WorkoutSession>(user.workoutList);
     this.exerciseDatabase = new ArrayList<Exercise>(user.exerciseDatabase);
+  }
+
+  public HashMap<LocalDateTime, Integer> getLast30DaysWorkouts(){
+    HashMap<LocalDateTime, Integer> workoutData = new HashMap<>();
+    LocalDateTime today = LocalDateTime.now();
+
+    for (int i = 0; i < 30; i++){
+      LocalDateTime date = today.minusDays(i);
+      workoutData.put(date,0);
+    }
+    for (WorkoutSession session : this.workoutList){
+      LocalDateTime sessionDate = session.getDate();
+      if (workoutData.containsKey(sessionDate)){
+        workoutData.put(sessionDate, workoutData.get(sessionDate)+ (int) session.getDuration().toMinutes());
+      }
+    }
+    return workoutData;
   }
 
   public void setExercises(List<Exercise> exerciseDatabase) {
