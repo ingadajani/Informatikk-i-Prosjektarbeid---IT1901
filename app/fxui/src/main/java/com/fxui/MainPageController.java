@@ -3,12 +3,18 @@ package com.fxui;
 import com.core.Exercise;
 import com.fxui.util.GetUser;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.util.HashMap;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.scene.Parent; 
 import javafx.scene.Scene;
+import javafx.scene.chart.BarChart;
+import javafx.scene.chart.NumberAxis;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
@@ -39,6 +45,17 @@ public class MainPageController {
   private Tab exerciseTab;
 
   @FXML
+  private BarChart<Number, Number> barChart;
+
+  @FXML
+  private NumberAxis xAxis;
+
+  @FXML
+  private NumberAxis yAxis;
+
+  
+
+  @FXML
   void initialize() {
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
@@ -56,6 +73,29 @@ public class MainPageController {
 
     exerciseDatabaseListView.setItems(getExerciseDatabase());
 
+    xAxis.setLabel("Dager");
+    yAxis.setLabel("Minutter");
+
+    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
+
+    XYChart.Series<Number, Number> series = new XYChart.Series<>();
+      for (int i = 0; i < 30; i++){
+          LocalDateTime date = LocalDateTime.now().minusDays(i);
+          int duration = workoutData.get(date);
+          series.getData().add(new XYChart.Data<>(30-i, duration));
+      }
+      barChart.getData().add(series);  
+    }
+  
+  public void updateChart(){
+    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      XYChart.Series<Number, Number> series = new XYChart.Series<>();
+
+    for (int i = 0; i < 30; i++){
+        LocalDateTime date = LocalDateTime.now().minusDays(i);
+        int duration = workoutData.get(date);          
+        series.getData().add(new XYChart.Data<>(30-i, duration));
+      }
+      barChart.getData().add(series);
   }
 
   /*
