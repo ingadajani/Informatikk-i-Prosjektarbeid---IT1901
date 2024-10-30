@@ -2,6 +2,8 @@ package com.core;
 
 import com.core.enums.Intensity;
 import com.core.enums.Type;
+
+import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
@@ -124,5 +126,14 @@ public class WorkoutSession {
 
   public LocalTime getDurationTime() {
     return this.sessionDurationTime;
+  }
+  public Duration getDuration(){
+    LocalTime startTime = LocalTime.of(0, 0, 0);
+    LocalTime nowTime = sessionDurationTime;
+
+    Duration duration = Duration.between(startTime, nowTime);
+
+    return duration;
+
   }
 }

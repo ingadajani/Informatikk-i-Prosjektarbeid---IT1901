@@ -33,5 +33,16 @@ public class WorkoutChartController {
         }
         barChart.getData().add(series);
     }
-    
+    public void updateChart(){
+        HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
+        XYChart.Series<Number, Number> series = new XYChart.Series<>();
+
+        for (int i = 0; i < 30; i++){
+            LocalDateTime date = LocalDateTime.now().minusDays(i);
+            int duration = workoutData.get(date);
+            series.getData().add(new XYChart.Data<>(30-i, duration));
+        }
+        barChart.getData().add(series);
+
+    }
 }
