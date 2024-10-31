@@ -3,7 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.Group?>
-<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
@@ -50,14 +50,14 @@
                            <children>
                               <Group>
                                  <children>
-                                    <BarChart fx:id="barChart" prefHeight="329.0" prefWidth="316.0">
-                                      <xAxis>
-                                        <CategoryAxis side="BOTTOM" />
-                                      </xAxis>
-                                      <yAxis>
-                                        <NumberAxis side="LEFT" />
-                                      </yAxis>
-                                    </BarChart>
+                                    <LineChart fx:id="lineChart" prefHeight="329.0" prefWidth="316.0">
+                                       <xAxis>
+                                          <CategoryAxis fx:id="xAxis" />
+                                       </xAxis>
+                                       <yAxis>
+                                          <NumberAxis fx:id="yAxis" />
+                                       </yAxis>
+                                    </LineChart>
                                  </children>
                               </Group>
                               <Line endX="320.0" />

@@ -13,6 +13,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent; 
 import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
+import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
@@ -45,10 +46,10 @@ public class MainPageController {
   private Tab exerciseTab;
 
   @FXML
-  private BarChart<Number, Number> barChart;
+  private BarChart<String, Number> barChart;
 
   @FXML
-  private NumberAxis xAxis;
+  private CategoryAxis xAxis;
 
   @FXML
   private NumberAxis yAxis;
@@ -73,29 +74,33 @@ public class MainPageController {
 
     exerciseDatabaseListView.setItems(getExerciseDatabase());
 
+    this.xAxis = new CategoryAxis();
+    this.yAxis = new NumberAxis();
     xAxis.setLabel("Dager");
     yAxis.setLabel("Minutter");
+    this.barChart = new BarChart<>(xAxis, yAxis);
 
     HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
 
-    XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    XYChart.Series<String, Number> series = new XYChart.Series<>();
       for (int i = 0; i < 30; i++){
           LocalDateTime date = LocalDateTime.now().minusDays(i);
-          int duration = workoutData.get(date);
-          series.getData().add(new XYChart.Data<>(30-i, duration));
+          int duration = workoutData.getOrDefault(date,0);
+          series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
       }
       barChart.getData().add(series);  
     }
   
   public void updateChart(){
     HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      
-    XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    XYChart.Series<String, Number> series = new XYChart.Series<>();
 
     for (int i = 0; i < 30; i++){
         LocalDateTime date = LocalDateTime.now().minusDays(i);
-        int duration = workoutData.get(date);          
-        series.getData().add(new XYChart.Data<>(30-i, duration));
+        int duration = workoutData.getOrDefault(date,0);          
+        series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
       }
+      barChart.getData().clear(); // Tømmer eksisterende data før ny plotting
       barChart.getData().add(series);
   }
 
@@ -158,8 +163,8 @@ public class MainPageController {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
       Parent root = loader.load();
 
-      NewExerciseController controller = loader.getController();
-      controller.setMainPageController(this);
+      //NewExerciseController controller = loader.getController();
+      //controller.setMainPageController(this);
 
       Stage stage = new Stage();
       stage.setScene(new Scene(root));
