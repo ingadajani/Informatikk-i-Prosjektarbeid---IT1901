@@ -23,6 +23,8 @@ public class User {
 
   private List<Exercise> exerciseDatabase = new ArrayList<>();
 
+  private List<WorkoutObserver> observers = new ArrayList<>();
+
   /**
    * Constructor initialization of a user object.
 
@@ -152,6 +154,17 @@ public class User {
     }
 
     workoutList.add(wsession);
+    notifyObservers(wsession);
+  }
+
+  public void addObserver(WorkoutObserver observer){
+    observers.add(observer);
+  }
+  
+  private void notifyObservers(WorkoutSession session){
+    for (WorkoutObserver observer : observers){
+      observer.onWorkoutAdded(session);
+    }
   }
 
   public void setWorkoutList(List<WorkoutSession> workoutList) {

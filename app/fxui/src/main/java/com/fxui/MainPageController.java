@@ -1,11 +1,12 @@
 package com.fxui;
 
+import com.core.WorkoutObserver;
 import com.core.Exercise;
+import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -28,7 +29,7 @@ import javafx.util.Callback;
 /**
  * Controller for the GUI main page.
  */
-public class MainPageController {
+public class MainPageController implements WorkoutObserver{
 
   @FXML
   private Button newWorkoutButton;
@@ -54,8 +55,6 @@ public class MainPageController {
   @FXML
   private NumberAxis yAxis;
 
-  
-
   @FXML
   void initialize() {
 
@@ -72,8 +71,6 @@ public class MainPageController {
 
     // Må lage en metode for å laste inn alle øvelser i databasen
 
-    exerciseDatabaseListView.setItems(getExerciseDatabase());
-
     this.xAxis = new CategoryAxis();
     this.yAxis = new NumberAxis();
     xAxis.setLabel("Dager");
@@ -83,12 +80,15 @@ public class MainPageController {
     HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
 
     XYChart.Series<String, Number> series = new XYChart.Series<>();
-      for (int i = 0; i < 30; i++){
-          LocalDateTime date = LocalDateTime.now().minusDays(i);
-          int duration = workoutData.getOrDefault(date,0);
-          series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
-      }
-      barChart.getData().add(series);  
+    for (int i = 0; i < 30; i++){
+      LocalDateTime date = LocalDateTime.now().minusDays(i);
+      int duration = workoutData.getOrDefault(date,0);
+      series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
+    }
+    barChart.getData().add(series);  
+
+    exerciseDatabaseListView.setItems(getExerciseDatabase());
+
     }
   
   public void updateChart(){
@@ -139,7 +139,6 @@ public class MainPageController {
   @FXML
   void handleRepeatWorkoutButton() {
     try {
-
       RepsAndRecordsUi.setRoot("workoutList");
     } catch (IOException e) {
       e.printStackTrace();
@@ -163,8 +162,9 @@ public class MainPageController {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("newExercise.fxml"));
       Parent root = loader.load();
 
-      //NewExerciseController controller = loader.getController();
-      //controller.setMainPageController(this);
+      NewExerciseController controller = loader.getController();
+      controller.setMainPageController(this);
+
 
       Stage stage = new Stage();
       stage.setScene(new Scene(root));
@@ -177,5 +177,10 @@ public class MainPageController {
 
   public ListView<Exercise> getExerciseDatabaseListView() {
     return exerciseDatabaseListView;
+  }
+
+  @Override
+  public void onWorkoutAdded(WorkoutSession session) {
+    updateChart();
   }
 }
