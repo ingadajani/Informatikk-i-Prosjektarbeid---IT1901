@@ -88,7 +88,8 @@ public class MainPageController {
     }
   
   public void updateChart(){
-    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      
+    XYChart.Series<Number, Number> series = new XYChart.Series<>();
 
     for (int i = 0; i < 30; i++){
         LocalDateTime date = LocalDateTime.now().minusDays(i);

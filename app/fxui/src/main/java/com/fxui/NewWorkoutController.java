@@ -117,11 +117,17 @@ public class NewWorkoutController {
   void handleCloseButton() {
 
     try {
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
-      Parent root = loader.load();
+      FXMLLoader closeLoader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
+      Parent root = closeLoader.load();
 
-      CloseOverlayController controller = loader.getController();
+      CloseOverlayController controller = closeLoader.getController();
       controller.setSessionDurationTime(this.currentTimeTotal);
+
+      FXMLLoader mainPageLoader = new FXMLLoader(getClass().getResource("mainPage.fxml"));
+      MainPageController mainPageController = mainPageLoader.getController();
+
+      mainPageController.updateChart();
+      
 
       Stage stage = new Stage();
       stage.setScene(new Scene(root));
