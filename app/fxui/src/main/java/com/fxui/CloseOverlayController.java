@@ -34,6 +34,8 @@ public class CloseOverlayController {
 
     currentSession.setDurationTime(duration);
 
+    //need to access mainPageController in order to call .updateChart()
+
     user.addSession(currentSession);
 
     DirectUserManagerAccess.getInstance().autoSaveUserManager();

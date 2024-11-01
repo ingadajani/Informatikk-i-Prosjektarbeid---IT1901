@@ -90,7 +90,9 @@ public class MainPageController implements WorkoutObserver{
     exerciseDatabaseListView.setItems(getExerciseDatabase());
 
     }
-  
+  /**
+   * Method to update chart whenever a workout session is completed.
+   */
   public void updateChart(){
     HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      
     XYChart.Series<String, Number> series = new XYChart.Series<>();
