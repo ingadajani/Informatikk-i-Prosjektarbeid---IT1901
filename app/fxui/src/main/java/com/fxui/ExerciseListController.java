@@ -49,6 +49,9 @@ public class ExerciseListController {
       }
     });
 
+    exerciseListView.setMaxWidth(320);
+    exerciseListView.setPrefWidth(320);
+
     // SLUTT PÅ GENERERT KODEBLOKK
 
     // Må lage en metode for å laste inn alle øvelser i databasen
@@ -65,12 +68,6 @@ public class ExerciseListController {
       }
     });
   }
-
-  /*
-   * TODO:
-   * 
-   * Implementere de to metodene under.
-   */
 
   @FXML
   void handleCloseButton() {

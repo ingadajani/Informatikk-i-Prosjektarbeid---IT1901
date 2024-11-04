@@ -30,13 +30,13 @@ public class CloseOverlayController {
 
     User user = GetUser.getUser();
 
-    WorkoutSession currentSession = DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
+    WorkoutSession currentSession = UserManagerAccessProvider.getInstance().getCurrentWorkoutSession();
 
     currentSession.setDurationTime(duration);
 
     user.addSession(currentSession);
 
-    DirectUserManagerAccess.getInstance().autoSaveUserManager();
+    UserManagerAccessProvider.getInstance().autoSaveUserManager();
 
     closeWindow();
 

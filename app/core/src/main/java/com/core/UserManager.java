@@ -10,6 +10,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 /**
  * Class that manages all users.
@@ -34,14 +35,12 @@ public class UserManager {
     ObjectMapper objectMapper = new ObjectMapper();
     objectMapper.registerModule(new AppModule());
 
-    try (InputStream inputStream = 
-          getClass().getResourceAsStream("/com/json/defaultExercises.json")) {
+    try (InputStream inputStream = getClass().getResourceAsStream("/com/json/defaultExercises.json")) {
       if (inputStream == null) {
         throw new FileNotFoundException("Resource not found: com/json/defaultExercises.json");
       }
 
-      exerciseDatabase = 
-        objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
+      exerciseDatabase = objectMapper.readValue(inputStream, new TypeReference<List<Exercise>>() {});
     } catch (IOException e) {
       e.printStackTrace();
       exerciseDatabase = new ArrayList<>(); // Initialize to an empty list on failure
@@ -54,17 +53,14 @@ public class UserManager {
 
   /**
    * Creates a new user.
-
+   * 
    * @param username username
    * @param password password
    * @param fullName fullname
    * @param eMail email
    * @return user object.
    */
-  public User createNewUser(String username,
-          String password,
-          String fullName,
-          String eMail) {
+  public User createNewUser(String username, String password, String fullName, String eMail) {
     User newUser = new User(username, password, fullName, eMail, new ArrayList<>(exerciseDatabase));
 
     UserComparator userComparator = new UserComparator();
@@ -82,7 +78,7 @@ public class UserManager {
 
   /**
    * Adds a user to the user manager.
-
+   * 
    * @param user user object.
    * @throws IllegalArgumentException if user is null or if the user already exist.
    */
@@ -103,16 +99,21 @@ public class UserManager {
 
   /**
    * Removes a user from the user manager.
-
-   * @param user user
+   * 
+   * @param username user
    * @throws NoSuchElementException if no such user exist.
    */
-  public void removeUser(User user) {
-    if (!userList.contains(user) || user == null) {
-      throw new NoSuchElementException("No such user exists");
+  public boolean removeUser(String username) {
+    boolean isDeleted = false;
+
+    Optional<User> user = userList.stream().filter((u) -> u.getUsername().equals(username)).findAny();
+
+    if (user.isPresent()) {
+      userList.remove(user.get());
+      isDeleted = true;
     }
 
-    userList.remove(user);
+    return isDeleted;
   }
 
   public List<User> getUsers() {
@@ -120,10 +121,9 @@ public class UserManager {
   }
 
   /**
-   * Validates user login.
-   * Checks all users in the user manger for any that match both
-   * username and password.
-
+   * Validates user login. Checks all users in the user manger for any that match both username and
+   * password.
+   * 
    * @param username username
    * @param password password
    * @return true if user is found and username and password is correct.

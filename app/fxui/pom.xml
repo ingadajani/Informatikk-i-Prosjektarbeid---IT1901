@@ -35,19 +35,28 @@
                 </dependency>
             </dependencies>
         </profile>
+        <profile>
+            <id>remoteapp</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.openjfx</groupId>
+                        <artifactId>javafx-maven-plugin</artifactId>
+                        <version>0.0.6</version>
+                        <configuration>                    
+                            <mainClass>com.fxui/com.fxui.RepsAndRecordsUiRemote</mainClass>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
     </profiles>
 
 
     <dependencies>
-
         <dependency>
             <groupId>com.core</groupId>
             <artifactId>core</artifactId>
-            <version>1.0-SNAPSHOT</version>
-        </dependency>
-        <dependency>
-            <groupId>com.rest</groupId>
-            <artifactId>restapi</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
 
@@ -143,17 +152,18 @@
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.6</version>
-                <executions>
-                    <execution>
-                        <!-- Default configuration for running -->
-                        <!-- Usage: mvn clean javafx:run -->
-                        <id>default-cli</id>
-                        <configuration>
-                            <mainClass>com.fxui.RepsAndRecordsUi</mainClass>
-                        </configuration>
-                    </execution>
-                </executions>
+                <configuration>
+                    <mainClass>com.fxui/com.fxui.RepsAndRecordsUi</mainClass>
+                    <compress>2</compress>
+                    <noHeaderFiles>true</noHeaderFiles>
+                    <stripDebug>true</stripDebug>
+                    <noManPages>true</noManPages>
+                    <launcher>repsandrecordsfx</launcher>
+                    <jlinkImageName>repsandrecordsfx</jlinkImageName>
+                    <jlinkZipName>repsandrecordsfx</jlinkZipName>
+                </configuration>
             </plugin>
+
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>

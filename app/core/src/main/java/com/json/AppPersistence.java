@@ -3,6 +3,7 @@ package com.json;
 import com.core.UserManager;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.json.internal.AppModule;
 import java.io.FileReader;
@@ -33,7 +34,7 @@ public class AppPersistence {
 
   /**
    * Defensive copy constructor for AppPersistence.
-
+   * 
    * @param appPersistence persistence.
    */
   public AppPersistence(AppPersistence appPersistence) {
@@ -42,6 +43,10 @@ public class AppPersistence {
     this.mapper.registerModule(new JavaTimeModule());
     this.mapper.enable(SerializationFeature.INDENT_OUTPUT);
     this.filePath = appPersistence.filePath;
+  }
+
+  public static SimpleModule createJacksonModule() {
+    return new AppModule();
   }
 
   private Path filePath = null;
@@ -60,7 +65,7 @@ public class AppPersistence {
 
   /**
    * Loads the saved user manager into memory.
-
+   * 
    * @return UserManager.
    * @throws IOException if something is wrong with the Reader.
    * @throws IllegalStateException if the file path is not set.
@@ -79,8 +84,17 @@ public class AppPersistence {
   }
 
   /**
-   * Saves the user manager to file.
+   * Gets the objectmapper so the JSON object will be available for other classes
+   * 
+   * @return ObjectMapper
+   */
+  public ObjectMapper getObjectMapper() {
+    return this.mapper;
+  }
 
+  /**
+   * Saves the user manager to file.
+   * 
    * @param userManager UserManager.
    * @throws IOException if something goes wrong with the writer.
    * @throws IllegalStateException if the file path is not set.

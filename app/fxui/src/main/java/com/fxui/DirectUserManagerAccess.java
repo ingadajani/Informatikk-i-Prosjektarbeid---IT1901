@@ -1,5 +1,6 @@
 package com.fxui;
 
+import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
 import com.json.AppPersistence;
@@ -8,9 +9,7 @@ import java.io.IOException;
 /**
  * Singleton Pattern that allow all classes in the folder to access information.
  */
-public class DirectUserManagerAccess {
-
-  private static DirectUserManagerAccess instance;
+public class DirectUserManagerAccess implements UserManagerAccess {
 
   private UserManager userManager;
 
@@ -20,25 +19,7 @@ public class DirectUserManagerAccess {
 
   private WorkoutSession currentWorkoutSession;
 
-  private DirectUserManagerAccess() {
-  }
-
-  /**
-   * Creates and returns a singleton pattern instance.
-   * This instance holds accessible information about:
-   * UserManager, AppPersistence, the current WorkoutSession and
-   * the current username.
-
-   * @return Singleton instance of DirectUserManagerAccess.
-   */
-  public static synchronized DirectUserManagerAccess getInstance() {
-
-    if (instance == null) {
-      instance = new DirectUserManagerAccess();
-    }
-
-    return instance;
-  }
+  public DirectUserManagerAccess() {}
 
   public AppPersistence getAppPersistence() {
     return appPersistence;
@@ -54,6 +35,12 @@ public class DirectUserManagerAccess {
 
   public void setUserManager(UserManager userManager) {
     this.userManager = userManager;
+  }
+
+  public User createUser(User user) {
+    userManager.addUser(user);
+    autoSaveUserManager();
+    return user;
   }
 
   public String getUsername() {

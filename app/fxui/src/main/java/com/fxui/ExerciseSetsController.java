@@ -46,8 +46,7 @@ public class ExerciseSetsController {
   public void initialize() {
 
     warmupListView.prefHeightProperty().bind(Bindings.size(warmupListView.getItems()).multiply(60));
-    worksetListView.prefHeightProperty()
-        .bind(Bindings.size(worksetListView.getItems()).multiply(60));
+    worksetListView.prefHeightProperty().bind(Bindings.size(worksetListView.getItems()).multiply(60));
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -60,6 +59,9 @@ public class ExerciseSetsController {
 
     // SLUTT PÅ GENERERT KODEBLOKK
 
+    warmupListView.setMaxWidth(320);
+    warmupListView.setPrefWidth(320);
+
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
     worksetListView.setCellFactory(new Callback<ListView<WorkoutSet>, ListCell<WorkoutSet>>() {
@@ -70,6 +72,9 @@ public class ExerciseSetsController {
     });
 
     // SLUTT PÅ GENERERT KODEBLOKK
+
+    worksetListView.setMaxWidth(320);
+    worksetListView.setPrefWidth(320);
 
     startClock();
   }
@@ -120,12 +125,10 @@ public class ExerciseSetsController {
   }
 
   private ObservableList<WorkoutSet> getExerciseWorkoutSets() {
-    return FXCollections
-        .observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
+    return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
   }
 
   private ObservableList<WorkoutSet> getExerciseWarmupSets() {
-    return FXCollections
-        .observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
+    return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
   }
 }

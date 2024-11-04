@@ -13,18 +13,14 @@ import javafx.scene.control.DialogPane;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.testfx.api.FxRobot;
 import org.testfx.assertions.api.Assertions;
-import org.testfx.framework.junit5.ApplicationExtension;
+import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.framework.junit5.Start;
 
 /**
- * Test class for a new workout.
- * Only Meta Data.
+ * Test class for a new workout. Only Meta Data.
  */
-@ExtendWith(ApplicationExtension.class)
-public class NewWorkoutDataTest {
+public class NewWorkoutDataTest extends ApplicationTest {
 
   @BeforeAll
   public static void setupHeadless() {
@@ -32,7 +28,7 @@ public class NewWorkoutDataTest {
   }
 
   @Start
-  private void start(Stage stage) throws Exception {
+  public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
     Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
@@ -45,59 +41,55 @@ public class NewWorkoutDataTest {
     RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
     mainApp.start(stage);
 
-    DirectUserManagerAccess.getInstance().setUsername("Test");
+    UserManagerAccessProvider.getInstance().setUsername("Test");
 
     // Resetting the workout session list for each test
-    DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(DirectUserManagerAccess.getInstance().getUsername()))
-        .findFirst().get()
+    UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
+        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
         .setWorkoutList(new ArrayList<>());
 
     LoadPage.loadPage("newWorkoutData");
   }
 
   @Test
-  void testEmptyFields(FxRobot robot) {
-    robot.clickOn("#finishedButton");
+  void testEmptyFields() {
+    clickOn("#finishedButton");
 
     // Should open an error display:
 
-    DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+    DialogPane dialogPane = lookup(".dialog-pane").queryAs(DialogPane.class);
 
     Assertions.assertThat(dialogPane).isNotNull();
   }
 
   @Test
-  void testFilledFields(FxRobot robot) {
-    robot.clickOn("#newWorkoutName");
-    robot.write("New Test Workout");
+  void testFilledFields() {
+    clickOn("#newWorkoutName");
+    write("New Test Workout");
 
-    robot.clickOn("STRENGTH");
+    clickOn("STRENGTH");
 
-    robot.clickOn("HIGH");
+    clickOn("HIGH");
 
-    robot.clickOn("#finishedButton");
+    clickOn("#finishedButton");
 
-    Assertions.assertThat(robot.lookup("#newWorkoutPage")).isNotNull();
+    Assertions.assertThat(lookup("#newWorkoutPage")).isNotNull();
 
-    robot.clickOn("#workoutCloseButton");
+    clickOn("#workoutCloseButton");
 
-    robot.clickOn("#closeAndSaveButton");
+    clickOn("#closeAndSaveButton");
 
-    assertEquals("New Test Workout",
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getName());
-    assertEquals(Type.STRENGTH,
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getType());
-    assertEquals(Intensity.HIGH,
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getIntensity());
+    assertEquals("New Test Workout", UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
+    assertEquals(Type.STRENGTH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
+    assertEquals(Intensity.HIGH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
 
   }
 
   @Test
-  void testReturnbutton(FxRobot robot) {
-    robot.clickOn("#returnButton");
+  void testReturnbutton() {
+    clickOn("#returnButton");
 
-    Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
+    Assertions.assertThat(lookup("#mainPage")).isNotNull();
   }
 
 }

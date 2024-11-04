@@ -15,18 +15,15 @@ import javafx.scene.control.ListView;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.testfx.api.FxRobot;
 import org.testfx.api.FxRobotException;
 import org.testfx.assertions.api.Assertions;
-import org.testfx.framework.junit5.ApplicationExtension;
+import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.framework.junit5.Start;
 
 /**
  * Test class for a new workout session.
  */
-@ExtendWith(ApplicationExtension.class)
-public class NewWorkoutTest {
+public class NewWorkoutTest extends ApplicationTest {
 
   @BeforeAll
   public static void setupHeadless() {
@@ -34,7 +31,7 @@ public class NewWorkoutTest {
   }
 
   @Start
-  private void start(Stage stage) throws Exception {
+  public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
     Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
@@ -47,24 +44,24 @@ public class NewWorkoutTest {
     RepsAndRecordsUi mainApp = new RepsAndRecordsUi();
     mainApp.start(stage);
 
-    DirectUserManagerAccess.getInstance().setUsername("Test");
+    UserManagerAccessProvider.getInstance().setUsername("Test");
 
-    DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(new WorkoutSession());
+    UserManagerAccessProvider.getInstance().setCurrentWorkoutSession(new WorkoutSession());
 
     LoadPage.loadPage("newWorkout");
   }
 
   @Test
-  void testAddNewWorkout(FxRobot robot) {
-    robot.clickOn("#newExerciseButton");
+  void testAddNewWorkout() {
+    clickOn("#newExerciseButton");
 
     ListView<Exercise> exerciseDatabaseListView =
-        robot.lookup("#exerciseListPage").lookup("#exerciseListView").queryListView();
+        lookup("#exerciseListPage").lookup("#exerciseListView").queryListView();
 
     int itemCount = exerciseDatabaseListView.getItems().size();
     assertNotEquals(0, itemCount);
 
-    robot.moveTo(exerciseDatabaseListView);
+    moveTo(exerciseDatabaseListView);
     Random random = new Random();
     int randomIndex = random.nextInt(itemCount);
 
@@ -74,40 +71,40 @@ public class NewWorkoutTest {
 
     while (!found && scrollAmount < itemCount) {
       try {
-        robot.clickOn(exerciseToFind);
+        clickOn(exerciseToFind);
         found = true;
       } catch (FxRobotException e) {
-        robot.sleep(100);
-        Node thumb = robot.lookup("#exerciseListView").lookup(".scroll-bar:vertical").match(node -> node.isVisible())
+        sleep(100);
+        Node thumb = lookup("#exerciseListView").lookup(".scroll-bar:vertical").match(node -> node.isVisible())
             .lookup(".thumb").query();
-        robot.clickOn(thumb).drag(thumb).dropBy(0, 150);
-        robot.sleep(100);
+        clickOn(thumb).drag(thumb).dropBy(0, 100);
+        sleep(100);
       }
     }
 
     System.out.println(
-        DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
 
-    Assertions.assertThat(robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
+    Assertions.assertThat(lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
         .isEqualTo(1);
 
     ListView<WorkoutSessionExercise> exerciseListView =
-        robot.lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView();
+        lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView();
 
-    robot.clickOn(exerciseListView.getItems().get(0).getExerciseName());
+    clickOn(exerciseListView.getItems().get(0).getExerciseName());
 
     // Should open the workout set window
 
-    Assertions.assertThat(robot.listWindows().size()).isEqualTo(2);
+    Assertions.assertThat(listWindows().size()).isEqualTo(2);
 
-    robot.clickOn("#addWarmupSetButton");
+    clickOn("#addWarmupSetButton");
 
-    Assertions.assertThat(robot.lookup("#exerciseSetPage").lookup("#warmupListView").queryListView().getItems().size())
+    Assertions.assertThat(lookup("#exerciseSetPage").lookup("#warmupListView").queryListView().getItems().size())
         .isEqualTo(1);
 
-    robot.clickOn("#addWorkoutSetButton");
+    clickOn("#addWorkoutSetButton");
 
-    Assertions.assertThat(robot.lookup("#exerciseSetPage").lookup("#worksetListView").queryListView().getItems().size())
+    Assertions.assertThat(lookup("#exerciseSetPage").lookup("#worksetListView").queryListView().getItems().size())
         .isEqualTo(1);
 
   }

@@ -129,7 +129,7 @@
   <modules>
     <module>core</module>  
     <module>fxui</module>
-    <module>restapi</module>
+    <module>restserver</module>
     <module>aggregate-report</module>
   </modules>
       
