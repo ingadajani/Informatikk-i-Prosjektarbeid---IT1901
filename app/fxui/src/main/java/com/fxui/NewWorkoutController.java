@@ -100,8 +100,11 @@ public class NewWorkoutController {
     ExerciseListController exerciseListController = loader.getController();
     exerciseListController.setNewWorkoutController(this);
 
+    Scene scene = new Scene(root);
+    scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+
     Stage stage = new Stage();
-    stage.setScene(new Scene(root));
+    stage.setScene(scene);
     stage.show();
 
   }

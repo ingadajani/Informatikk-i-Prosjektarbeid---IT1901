@@ -8,14 +8,14 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="300.0" style="-fx-background-color: #353535;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.WorkoutComponentController">
+<HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="320.0" styleClass="list-cell-class" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.WorkoutComponentController">
    <children>
       <Line endY="60.0" stroke="#34cd43" strokeWidth="4.0" />
-      <VBox prefHeight="60.0" prefWidth="226.0">
+      <VBox prefHeight="60.0" prefWidth="242.0">
          <children>
             <HBox prefHeight="46.0" prefWidth="226.0">
                <children>
-                  <Label fx:id="dateLabel" prefHeight="30.0" prefWidth="114.0" text="Placeholder" textFill="WHITE">
+                  <Label fx:id="dateLabel" prefHeight="30.0" prefWidth="137.0" text="Placeholder" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="16.0" />
                      </font>
