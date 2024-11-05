@@ -19,7 +19,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-padding: 0;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
+<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-padding: 0;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
    <center>
       <TabPane prefHeight="568.0" prefWidth="320.0" side="BOTTOM" style="-fx-padding: 0;" stylesheets="@styles.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -50,12 +50,7 @@
                            <children>
                               <Group>
                                  <children>
-                                    <Label alignment="TOP_LEFT" prefHeight="30.0" prefWidth="200.0" text="Siste 30 dager" textFill="WHITE">
-                                       <font>
-                                          <Font name="System Bold" size="14.0" />
-                                       </font>
-                                    </Label>
-                                    <AnchorPane stylesheets="@styles2.css">
+                                    <AnchorPane layoutY="14.0" stylesheets="@styles2.css">
                                        <BarChart fx:id="barChart" legendVisible="false" prefHeight="329.0" prefWidth="316.0">
                                        <xAxis>
                                           <CategoryAxis side="BOTTOM" fx:id="xAxis" /> 
@@ -97,6 +92,11 @@
                               <Line endX="320.0" />
                            </children>
                         </VBox>
+                        <Label alignment="CENTER" contentDisplay="TOP" layoutX="116.0" layoutY="48.0" prefHeight="23.0" prefWidth="89.0" text="Siste 30 dager" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
                      </children>
                   </AnchorPane>
             </content>
