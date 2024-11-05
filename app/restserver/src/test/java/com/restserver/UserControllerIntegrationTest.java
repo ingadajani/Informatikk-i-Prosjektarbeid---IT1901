@@ -33,7 +33,7 @@ public class UserControllerIntegrationTest {
   private UserService userService;
 
   @BeforeEach
-  public void setUp() {
+  public void setUp() throws Exception {
     AppPersistence appPersistence = new AppPersistence();
     objectMapper = appPersistence.getObjectMapper();
   }
