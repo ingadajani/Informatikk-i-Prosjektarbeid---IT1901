@@ -29,13 +29,9 @@ public class LoginController {
       if (!UserManagerAccessProvider.getInstance().getUserManager().validateUser(username, password)) {
         DisplayErrorMessage.showError("Enter your username and password", "Field Validation Error",
             "Invalid username or Password");
-        System.out.println("melding 2");
-
       } else {
         UserManagerAccessProvider.getInstance().setUsername(username);
         LoadPage.loadPage("mainPage");
-        System.out.println("melding 3");
-
       }
     }
   }

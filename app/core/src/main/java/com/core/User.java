@@ -23,8 +23,6 @@ public class User {
 
   private List<Exercise> exerciseDatabase = new ArrayList<>();
 
-  private List<WorkoutObserver> observers = new ArrayList<>();
-
   /**
    * Constructor initialization of a user object.
    * 
@@ -58,6 +56,12 @@ public class User {
     this.exerciseDatabase = new ArrayList<Exercise>(user.exerciseDatabase);
   }
 
+  /**
+   * Collects workout data for last 30 days, makes and returns HashMap with date as key and workout
+   * duration as value.
+   * 
+   * @return workoutData object
+   */
   public HashMap<LocalDate, Integer> getLast30DaysWorkouts() {
     HashMap<LocalDate, Integer> workoutData = new HashMap<>();
     LocalDate today = LocalDate.now();
@@ -152,18 +156,9 @@ public class User {
     }
 
     workoutList.add(wsession);
-    notifyObservers(wsession);
   }
 
-  public void addObserver(WorkoutObserver observer) {
-    observers.add(observer);
-  }
 
-  private void notifyObservers(WorkoutSession session) {
-    for (WorkoutObserver observer : observers) {
-      observer.onWorkoutAdded(session);
-    }
-  }
 
   public void setWorkoutList(List<WorkoutSession> workoutList) {
     this.workoutList = workoutList;

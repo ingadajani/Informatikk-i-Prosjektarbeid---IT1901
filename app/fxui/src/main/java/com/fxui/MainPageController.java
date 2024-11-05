@@ -1,8 +1,6 @@
 package com.fxui;
 
-import com.core.WorkoutObserver;
 import com.core.Exercise;
-import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
 import java.io.IOException;
@@ -31,7 +29,7 @@ import javafx.util.Callback;
 /**
  * Controller for the GUI main page.
  */
-public class MainPageController implements WorkoutObserver {
+public class MainPageController {
 
   @FXML
   private Button newWorkoutButton;
@@ -71,12 +69,7 @@ public class MainPageController implements WorkoutObserver {
 
     // SLUTT PÅ GENERERT KODEBLOKK
 
-    // Må lage en metode for å laste inn alle øvelser i databasen
-
     HashMap<LocalDate, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
-
-    System.out.println(workoutData);
-
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
     for (int i = 0; i < 30; i++) {
@@ -86,9 +79,7 @@ public class MainPageController implements WorkoutObserver {
     }
 
     barChart.getData().clear();
-
     barChart.getData().add(series);
-
     exerciseDatabaseListView.setItems(getExerciseDatabase());
 
   }
@@ -105,7 +96,7 @@ public class MainPageController implements WorkoutObserver {
       int duration = workoutData.getOrDefault(date, 0);
       series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
     }
-    barChart.getData().clear(); // Tømmer eksisterende data før ny plotting
+    barChart.getData().clear();
     barChart.getData().add(series);
   }
 
@@ -143,6 +134,12 @@ public class MainPageController implements WorkoutObserver {
     return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());
   }
 
+  /**
+   * Button that opens list of exercises where the user has the option of adding exercise to workout
+   * session.
+   * 
+   * @throws IOException
+   */
   @FXML
   private void handleAddNewExercise() throws IOException {
     try {
@@ -164,10 +161,5 @@ public class MainPageController implements WorkoutObserver {
 
   public ListView<Exercise> getExerciseDatabaseListView() {
     return exerciseDatabaseListView;
-  }
-
-  @Override
-  public void onWorkoutAdded(WorkoutSession session) {
-    updateChart();
   }
 }
