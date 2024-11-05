@@ -11,7 +11,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent; 
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
@@ -29,7 +29,7 @@ import javafx.util.Callback;
 /**
  * Controller for the GUI main page.
  */
-public class MainPageController implements WorkoutObserver{
+public class MainPageController implements WorkoutObserver {
 
   @FXML
   private Button newWorkoutButton;
@@ -71,47 +71,54 @@ public class MainPageController implements WorkoutObserver{
 
     // Må lage en metode for å laste inn alle øvelser i databasen
 
-    this.xAxis = new CategoryAxis();
-    this.yAxis = new NumberAxis();
-    xAxis.setLabel("Dager");
-    yAxis.setLabel("Minutter");
-    this.barChart = new BarChart<>(xAxis, yAxis);
+    // this.xAxis = new CategoryAxis();
+    // this.yAxis = new NumberAxis();
+    // xAxis.setLabel("Dager");
+    // yAxis.setLabel("Minutter");
+    // this.barChart = new BarChart<>(xAxis, yAxis);
+
+    xAxis.setLabel("Days");
+    yAxis.setLabel("Minutes");
 
     HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
 
     XYChart.Series<String, Number> series = new XYChart.Series<>();
-    for (int i = 0; i < 30; i++){
+
+    for (int i = 0; i < 30; i++) {
       LocalDateTime date = LocalDateTime.now().minusDays(i);
-      int duration = workoutData.getOrDefault(date,0);
+      int duration = workoutData.getOrDefault(date, 0);
       series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
     }
-    barChart.getData().add(series);  
+
+    barChart.getData().clear();
+
+    barChart.getData().add(series);
 
     exerciseDatabaseListView.setItems(getExerciseDatabase());
 
-    }
+  }
+
   /**
    * Method to update chart whenever a workout session is completed.
    */
-  public void updateChart(){
-    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();      
+  public void updateChart() {
+    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
-    for (int i = 0; i < 30; i++){
-        LocalDateTime date = LocalDateTime.now().minusDays(i);
-        int duration = workoutData.getOrDefault(date,0);          
-        series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
-      }
-      barChart.getData().clear(); // Tømmer eksisterende data før ny plotting
-      barChart.getData().add(series);
+    for (int i = 0; i < 30; i++) {
+      LocalDateTime date = LocalDateTime.now().minusDays(i);
+      int duration = workoutData.getOrDefault(date, 0);
+      series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
+    }
+    barChart.getData().clear(); // Tømmer eksisterende data før ny plotting
+    barChart.getData().add(series);
   }
 
   /*
    * TODO:
    * 
-   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og
-   * PROFIL Disse må da
-   * også ha egne klasser og core-logikk samt lagringslogikk
+   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og PROFIL Disse må da også
+   * ha egne klasser og core-logikk samt lagringslogikk
    */
 
   @FXML
@@ -133,8 +140,7 @@ public class MainPageController implements WorkoutObserver{
   }
 
   /**
-   * Button that opens a new instance where the user has the option of repeating a
-   * previously saved
+   * Button that opens a new instance where the user has the option of repeating a previously saved
    * exercise.
    */
 
@@ -149,9 +155,9 @@ public class MainPageController implements WorkoutObserver{
   }
 
   /**
-   * Method that converts a list to ObservableList so JavaFX understands how to
-   * add and remove from the exercise ListView.
-
+   * Method that converts a list to ObservableList so JavaFX understands how to add and remove from
+   * the exercise ListView.
+   * 
    * @return a list of exercises, that javafx can understand.
    */
   private ObservableList<Exercise> getExerciseDatabase() {
