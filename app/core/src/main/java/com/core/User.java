@@ -22,18 +22,14 @@ public class User {
 
   /**
    * Constructor initialization of a user object.
-
+   * 
    * @param username username.
    * @param password password.
    * @param fullName fullname.
    * @param eMail email address,
    * @param exerciseDatabase exercise database.
    */
-  public User(String username,
-        String password,
-        String fullName,
-        String eMail,
-        List<Exercise> exerciseDatabase) {
+  public User(String username, String password, String fullName, String eMail, List<Exercise> exerciseDatabase) {
     this.username = username;
     this.password = password;
     this.eMail = eMail;
@@ -45,7 +41,7 @@ public class User {
 
   /**
    * Defensive copy constructor for User.
-
+   * 
    * @param user a user object.
    */
   public User(User user) {
@@ -66,9 +62,8 @@ public class User {
   }
 
   /**
-   * Sets a user's password.
-   * Password must be a valid password to be set.
-
+   * Sets a user's password. Password must be a valid password to be set.
+   * 
    * @param password valid password.
    */
   public void setPassword(String password) {
@@ -81,7 +76,7 @@ public class User {
 
   /**
    * Setter method for eMail field.
-
+   * 
    * @param eMail eMail.
    */
   public void setEMail(String eMail) {
@@ -98,7 +93,7 @@ public class User {
 
   /**
    * Method that adds exercises to a users exercise database.
-
+   * 
    * @param exercise is an exercise object.
    * @throws IllegalArgumentException if the exercise already exists in the database
    * 
@@ -118,7 +113,7 @@ public class User {
 
   /**
    * Method that adds Workout Sessions to the users database.
-
+   * 
    * @param wsession workout session.
    * @throws IllegalArgumentException if an existing workout session has the same name
    */
@@ -140,7 +135,7 @@ public class User {
 
   /**
    * Removes a workoutsession from the user's workout list.
-
+   * 
    * @param wsession workout session
    */
   public void removeWorkout(WorkoutSession wsession) {

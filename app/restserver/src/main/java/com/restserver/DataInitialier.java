@@ -8,6 +8,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -21,8 +22,8 @@ import com.json.AppPersistence;
 @Profile("!test")
 public class DataInitialier implements CommandLineRunner {
 
-    @Autowired
-    private UserService userService;
+  @Autowired
+  private UserService userService;
 
   @Override
   public void run(String... args) throws Exception {
@@ -43,9 +44,9 @@ public class DataInitialier implements CommandLineRunner {
     userManager.getUsers().forEach(userService::addUser);
   }
 
-    private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
-        AppPersistence appPersistence = new AppPersistence();
-        ObjectMapper objectMapper = appPersistence.getObjectMapper();
-        return objectMapper.readValue(content, UserManager.class);
-    }
+  private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
+    AppPersistence appPersistence = new AppPersistence();
+    ObjectMapper objectMapper = appPersistence.getObjectMapper();
+    return objectMapper.readValue(content, UserManager.class);
+  }
 }
