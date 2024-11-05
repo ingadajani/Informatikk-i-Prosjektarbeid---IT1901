@@ -109,8 +109,6 @@ public class NewWorkoutController {
 
   }
 
-  // TODO //
-
   @FXML
   void handleHelpClick() {
 

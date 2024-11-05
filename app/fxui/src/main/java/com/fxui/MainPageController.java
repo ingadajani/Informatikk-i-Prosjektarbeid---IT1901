@@ -59,13 +59,6 @@ public class MainPageController {
 
   }
 
-  /*
-   * TODO:
-   * 
-   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og PROFIL Disse må da også
-   * ha egne klasser og core-logikk samt lagringslogikk
-   */
-
   @FXML
   void handleHelpClick() {
 
