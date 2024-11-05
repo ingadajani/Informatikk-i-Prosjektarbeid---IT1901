@@ -6,6 +6,7 @@ import com.fxui.util.LoadPage;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -55,6 +56,9 @@ public class MainPageController {
   @FXML
   private NumberAxis yAxis;
 
+  private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MM-dd");
+
+
   @FXML
   void initialize() {
 
@@ -77,8 +81,11 @@ public class MainPageController {
 
     for (int i = 29; i >= 0; i--) {
       LocalDate date = LocalDate.now().minusDays(i);
+
+      String formattedDate = dateFormatter.format(date);
+
       int duration = workoutData.get(date);
-      series.getData().add(new XYChart.Data<>(date.toString(), duration));
+      series.getData().add(new XYChart.Data<>(formattedDate, duration));
     }
 
     barChart.getData().clear();
@@ -96,8 +103,12 @@ public class MainPageController {
 
     for (int i = 29; i >= 0; i--) {
       LocalDateTime date = LocalDateTime.now().minusDays(i);
+
+      String formattedDate = dateFormatter.format(date);
+
+
       int duration = workoutData.getOrDefault(date, 0);
-      series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
+      series.getData().add(new XYChart.Data<>(formattedDate, duration));
     }
     barChart.getData().clear();
     barChart.getData().add(series);
