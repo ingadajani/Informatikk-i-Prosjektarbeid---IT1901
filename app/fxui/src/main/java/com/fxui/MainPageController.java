@@ -72,7 +72,7 @@ public class MainPageController {
     HashMap<LocalDate, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
-    for (int i = 0; i < 30; i++) {
+    for (int i = 29; i >= 0; i--) {
       LocalDate date = LocalDate.now().minusDays(i);
       int duration = workoutData.get(date);
       series.getData().add(new XYChart.Data<>(date.toString(), duration));
@@ -91,7 +91,7 @@ public class MainPageController {
     HashMap<LocalDate, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
-    for (int i = 0; i < 30; i++) {
+    for (int i = 29; i >= 0; i--) {
       LocalDateTime date = LocalDateTime.now().minusDays(i);
       int duration = workoutData.getOrDefault(date, 0);
       series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
