@@ -76,7 +76,7 @@
         </execution>
               </executions>
           <configuration>
-              <skip>${skipUiTests}</skip>
+              <skipITs>${skipUiTests}</skipITs>
               <argLine>
               ${jaCoCoArgLine}
               </argLine>
