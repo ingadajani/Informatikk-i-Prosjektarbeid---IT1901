@@ -4,9 +4,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
+
 import com.core.UserManager;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -14,27 +17,28 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.json.AppPersistence;
 
 @Component
+@Profile("!test")
 public class DataInitialier implements CommandLineRunner {
 
-  @Autowired
-  private UserService userService;
+    @Autowired
+    private UserService userService;
 
-  @Override
-  public void run(String... args) throws Exception {
-    Path filePath = Paths.get(System.getProperty("user.home"), "restserver-users.json");
+    @Override
+    public void run(String... args) throws Exception {
+        Path filePath = Paths.get(System.getProperty("user.home"), "restserver-users.json");
 
-    List<String> lines = Files.readAllLines(filePath);
+        List<String> lines = Files.readAllLines(filePath);
 
-    String content = String.join("", lines);
+        String content = String.join("", lines);
 
-    UserManager userManager = parseJsonToUsers(content);
+        UserManager userManager = parseJsonToUsers(content);
 
-    userManager.getUsers().forEach(userService::addUser);
-  }
+        userManager.getUsers().forEach(userService::addUser);
+    }
 
-  private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
-    AppPersistence appPersistence = new AppPersistence();
-    ObjectMapper objectMapper = appPersistence.getObjectMapper();
-    return objectMapper.readValue(content, UserManager.class);
-  }
+    private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
+        AppPersistence appPersistence = new AppPersistence();
+        ObjectMapper objectMapper = appPersistence.getObjectMapper();
+        return objectMapper.readValue(content, UserManager.class);
+    }
 }
