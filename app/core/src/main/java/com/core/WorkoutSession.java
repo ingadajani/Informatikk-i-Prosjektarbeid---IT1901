@@ -12,8 +12,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 
 /**
- * Workout Session class.
- * Defines what a workout session should look like.
+ * Workout Session class. Defines what a workout session should look like.
  */
 public class WorkoutSession {
   private String name;
@@ -26,16 +25,13 @@ public class WorkoutSession {
 
   /**
    * Constructor for a new Workout Session.
-
+   * 
    * @param name workout name
    * @param type type of workout
    * @param intensity intensity of workout
    * @param date the current date.
    */
-  public WorkoutSession(String name, 
-      Type type, 
-      Intensity intensity, 
-      LocalDateTime date) {
+  public WorkoutSession(String name, Type type, Intensity intensity, LocalDateTime date) {
     this.name = name;
     this.type = type;
     this.intensity = intensity;
@@ -44,7 +40,7 @@ public class WorkoutSession {
 
   /**
    * Defensive copy constructor for WorkoutSession.
-
+   * 
    * @param workoutSession workout session object.
    */
   public WorkoutSession(WorkoutSession workoutSession) {
@@ -92,7 +88,7 @@ public class WorkoutSession {
 
   /**
    * Removes an exercise from the workout session.
-
+   * 
    * @param exercise exercise
    * @throws NoSuchElementException if no such exercise exists.
    */
@@ -127,7 +123,8 @@ public class WorkoutSession {
   public LocalTime getDurationTime() {
     return this.sessionDurationTime;
   }
-  public Duration getDuration(){
+
+  public Duration getDuration() {
     LocalTime startTime = LocalTime.of(0, 0, 0);
     LocalTime nowTime = sessionDurationTime;
 

@@ -6,6 +6,7 @@ import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
 import com.fxui.util.LoadPage;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import javafx.collections.FXCollections;
@@ -72,23 +73,16 @@ public class MainPageController implements WorkoutObserver {
 
     // Må lage en metode for å laste inn alle øvelser i databasen
 
-    // this.xAxis = new CategoryAxis();
-    // this.yAxis = new NumberAxis();
-    // xAxis.setLabel("Dager");
-    // yAxis.setLabel("Minutter");
-    // this.barChart = new BarChart<>(xAxis, yAxis);
+    HashMap<LocalDate, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
 
-    xAxis.setLabel("Days");
-    yAxis.setLabel("Minutes");
-
-    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
+    System.out.println(workoutData);
 
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
     for (int i = 0; i < 30; i++) {
-      LocalDateTime date = LocalDateTime.now().minusDays(i);
-      int duration = workoutData.getOrDefault(date, 0);
-      series.getData().add(new XYChart.Data<>(date.toLocalDate().toString(), duration));
+      LocalDate date = LocalDate.now().minusDays(i);
+      int duration = workoutData.get(date);
+      series.getData().add(new XYChart.Data<>(date.toString(), duration));
     }
 
     barChart.getData().clear();
@@ -103,7 +97,7 @@ public class MainPageController implements WorkoutObserver {
    * Method to update chart whenever a workout session is completed.
    */
   public void updateChart() {
-    HashMap<LocalDateTime, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
+    HashMap<LocalDate, Integer> workoutData = GetUser.getUser().getLast30DaysWorkouts();
     XYChart.Series<String, Number> series = new XYChart.Series<>();
 
     for (int i = 0; i < 30; i++) {
