@@ -58,6 +58,9 @@ public class MainPageController {
   @FXML
   void initialize() {
 
+    xAxis.setLabel("Datoer");
+    yAxis.setLabel("Varighet (minutter)");
+
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
     exerciseDatabaseListView.setCellFactory(new Callback<ListView<Exercise>, ListCell<Exercise>>() {

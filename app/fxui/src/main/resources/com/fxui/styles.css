@@ -1,3 +1,14 @@
+#xAxis{
+  -fx-text-fill: white; 
+}
+#yAxis{
+  -fx-text-fill: white; 
+}
+
+.bar-chart .chart-title {
+  -fx-text-fill: white;  
+}
+
 @font-face {
     font-family: 'Oswald';
     src: url('fonts/Oswald-VariableFont_wght.ttf');

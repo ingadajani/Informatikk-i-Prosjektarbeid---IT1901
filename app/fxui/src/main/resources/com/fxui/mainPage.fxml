@@ -50,14 +50,21 @@
                            <children>
                               <Group>
                                  <children>
-                                    <BarChart fx:id="barChart" legendVisible="false" prefHeight="329.0" prefWidth="316.0">
-                                      <xAxis>
-                                       <CategoryAxis side="BOTTOM" fx:id="xAxis" /> 
-                                      </xAxis>
-                                      <yAxis>
-                                       <NumberAxis fx:id="yAxis" side="LEFT" /> 
-                                      </yAxis>
-                                    </BarChart>
+                                    <Label alignment="TOP_LEFT" prefHeight="30.0" prefWidth="200.0" text="Siste 30 dager" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold" size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <AnchorPane stylesheets="@styles2.css">
+                                       <BarChart fx:id="barChart" legendVisible="false" prefHeight="329.0" prefWidth="316.0">
+                                       <xAxis>
+                                          <CategoryAxis side="BOTTOM" fx:id="xAxis" /> 
+                                       </xAxis>
+                                       <yAxis>
+                                          <NumberAxis fx:id="yAxis" side="LEFT" /> 
+                                       </yAxis>
+                                       </BarChart>
+                                    </AnchorPane>
                                  </children>
                               </Group>
                               <Line endX="320.0" />
