@@ -5,10 +5,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
+
 import com.core.UserManager;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonMappingException;
@@ -16,10 +18,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.json.AppPersistence;
 
 @Component
+@Profile("!test")
 public class DataInitialier implements CommandLineRunner {
 
-  @Autowired
-  private UserService userService;
+    @Autowired
+    private UserService userService;
 
   @Override
   public void run(String... args) throws Exception {
@@ -40,9 +43,9 @@ public class DataInitialier implements CommandLineRunner {
     userManager.getUsers().forEach(userService::addUser);
   }
 
-  private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
-    AppPersistence appPersistence = new AppPersistence();
-    ObjectMapper objectMapper = appPersistence.getObjectMapper();
-    return objectMapper.readValue(content, UserManager.class);
-  }
+    private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
+        AppPersistence appPersistence = new AppPersistence();
+        ObjectMapper objectMapper = appPersistence.getObjectMapper();
+        return objectMapper.readValue(content, UserManager.class);
+    }
 }
