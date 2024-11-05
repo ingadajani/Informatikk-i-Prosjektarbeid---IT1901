@@ -3,7 +3,6 @@ package com.fxui;
 import java.io.IOException;
 import java.net.URI;
 import java.util.ArrayList;
-import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -29,7 +28,7 @@ public class RemoteUserManagerAccessIntegrationTest {
     @BeforeEach
     public void setUp() throws IOException {
         mockWebServer = new MockWebServer();
-        mockWebServer.start(8081);
+        mockWebServer.start();
 
         // Set up AppPersistence and ObjectMapper
         AppPersistence appPersistence = new AppPersistence();
@@ -52,12 +51,10 @@ public class RemoteUserManagerAccessIntegrationTest {
         User mockUser = new User("testuser", "Passord!123", "Test User", "test@example.com", new ArrayList<>());
         String mockUserJson = objectMapper.writeValueAsString(mockUser);
 
-        // Enqueue a mock response with a timeout
         mockWebServer.enqueue(new MockResponse()
                 .setResponseCode(200)
                 .setBody(mockUserJson)
-                .addHeader("Content-Type", "application/json")
-                .setBodyDelay(1, TimeUnit.SECONDS)); // Add a delay to simulate network latency
+                .addHeader("Content-Type", "application/json"));
 
         // Call the method and verify
         User fetchedUser = remoteUserManagerAccess.getUserByUsername("testuser");
@@ -70,12 +67,10 @@ public class RemoteUserManagerAccessIntegrationTest {
         User newUser = new User("newuser", "newpassword123!", "New User", "new@example.com", new ArrayList<>());
         String newUserJson = objectMapper.writeValueAsString(newUser);
 
-        // Enqueue a mock response for user creation with a timeout
         mockWebServer.enqueue(new MockResponse()
                 .setResponseCode(201)
                 .setBody(newUserJson)
-                .addHeader("Content-Type", "application/json")
-                .setBodyDelay(1, TimeUnit.SECONDS)); // Add a delay to simulate network latency
+                .addHeader("Content-Type", "application/json"));
 
         // Call the createUser method and verify
         User createdUser = remoteUserManagerAccess.createUser(newUser);
@@ -91,12 +86,10 @@ public class RemoteUserManagerAccessIntegrationTest {
         // Serialize the mock UserManager to JSON
         String jsonResponse = objectMapper.writeValueAsString(mockUserManager);
 
-        // Enqueue a mock response for the getUserManager() request with a timeout
         mockWebServer.enqueue(new MockResponse()
                 .setResponseCode(200)
                 .setBody(jsonResponse)
-                .addHeader("Content-Type", "application/json")
-                .setBodyDelay(1, TimeUnit.SECONDS)); // Add a delay to simulate network latency
+                .addHeader("Content-Type", "application/json"));
 
         // Call the getUserManager method
         UserManager userManager = remoteUserManagerAccess.getUserManager();
