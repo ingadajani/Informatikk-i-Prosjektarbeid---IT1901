@@ -13,6 +13,12 @@
 
   <name>aggregate-report</name>
 
+  <properties>
+      <jacoco-maven-plugin.version>0.8.8</jacoco-maven-plugin.version>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <maven.compiler.source>21</maven.compiler.source>
+      <maven.compiler.target>21</maven.compiler.target>
+  </properties>
 
   <dependencies>
     <dependency>
@@ -60,9 +66,6 @@
   </build>
 
 
-    <properties>
-        <jacoco-maven-plugin.version>0.8.8</jacoco-maven-plugin.version>
-    </properties>
 
 
 </project>
