@@ -68,6 +68,7 @@ public class UserService {
         User user = userManager.getUsers().stream().filter((u) -> u.getUsername().equals(username)).findAny()
                 .orElseThrow(() -> new NoSuchElementException());
         user.addExercise(exercise);
+        System.out.println("##############################Added Exercise: " + exercise);  // Debug line
         return exercise;
     }
 
