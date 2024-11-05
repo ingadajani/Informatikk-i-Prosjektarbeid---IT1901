@@ -16,7 +16,7 @@ cache:
 test:
   stage: test
   script:
-    - "cd app; mvn clean test $MAVEN_CLI_OPTS"
+    - "cd app; mvn clean verify $MAVEN_CLI_OPTS"
 
 build:
   stage: build
