@@ -4,6 +4,7 @@ import com.core.WorkoutObserver;
 import com.core.Exercise;
 import com.core.WorkoutSession;
 import com.fxui.util.GetUser;
+import com.fxui.util.LoadPage;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
@@ -114,13 +115,6 @@ public class MainPageController implements WorkoutObserver {
     barChart.getData().add(series);
   }
 
-  /*
-   * TODO:
-   * 
-   * Hele denne FXML filen må implementeres ferdig, ØVELSER, INNSTILLINGER og PROFIL Disse må da også
-   * ha egne klasser og core-logikk samt lagringslogikk
-   */
-
   @FXML
   void handleHelpClick() {
 
@@ -132,11 +126,7 @@ public class MainPageController implements WorkoutObserver {
 
   @FXML
   void handleNewWorkoutButton() {
-    try {
-      RepsAndRecordsUi.setRoot("newWorkoutData");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+    LoadPage.loadPage("newWorkoutData");
   }
 
   /**
@@ -146,12 +136,7 @@ public class MainPageController implements WorkoutObserver {
 
   @FXML
   void handleRepeatWorkoutButton() {
-    try {
-      RepsAndRecordsUi.setRoot("workoutList");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-
+    LoadPage.loadPage("workoutList");
   }
 
   /**

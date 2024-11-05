@@ -104,13 +104,14 @@ public class NewWorkoutController {
     ExerciseListController exerciseListController = loader.getController();
     exerciseListController.setNewWorkoutController(this);
 
+    Scene scene = new Scene(root);
+    scene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm());
+
     Stage stage = new Stage();
-    stage.setScene(new Scene(root));
+    stage.setScene(scene);
     stage.show();
 
   }
-
-  // TODO //
 
   @FXML
   void handleHelpClick() {
@@ -143,7 +144,7 @@ public class NewWorkoutController {
    * @param exercise a workout session exercise.
    */
   public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
-    WorkoutSession session = DirectUserManagerAccess.getInstance().getCurrentWorkoutSession();
+    WorkoutSession session = UserManagerAccessProvider.getInstance().getCurrentWorkoutSession();
     session.addExerciseToWorkout(exercise);
 
     refreshListView();
@@ -177,6 +178,6 @@ public class NewWorkoutController {
    */
   private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
     return FXCollections
-        .observableArrayList(DirectUserManagerAccess.getInstance().getCurrentWorkoutSession().getExerciseList());
+        .observableArrayList(UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList());
   }
 }

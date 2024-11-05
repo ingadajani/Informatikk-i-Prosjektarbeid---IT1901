@@ -2,7 +2,7 @@ package com.fxui;
 
 import com.core.EmailValidation;
 import com.core.PasswordValidation;
-import com.core.UserManager;
+import com.core.User;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
 import java.io.IOException;
@@ -88,13 +88,9 @@ public class NewUserController {
         DisplayErrorMessage.showError("Please fill in all the fields", "Form Validation Error", "Empty Fields");
       } else {
 
-        DirectUserManagerAccess holder = DirectUserManagerAccess.getInstance();
+        UserManagerAccess holder = UserManagerAccessProvider.getInstance();
 
-        UserManager newUserManager = holder.getUserManager();
-        newUserManager.createNewUser(userName, password, fullName, eMail);
-        holder.setUserManager(newUserManager);
-
-        holder.autoSaveUserManager();
+        holder.createUser(new User(userName, password, fullName, eMail, holder.getUserManager().getExerciseDatabase()));
 
         holder.setUsername(userName);
 

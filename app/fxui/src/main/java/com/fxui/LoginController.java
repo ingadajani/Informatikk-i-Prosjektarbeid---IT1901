@@ -17,16 +17,6 @@ public class LoginController {
   @FXML
   private PasswordField passwordField;
 
-  /*
-   * TODO:
-   * 
-   * Implementere validering av input,
-   * 
-   * Skal ikke kunne logge inn uten at brukernavn og passord eksisterer i
-   * databasen, og at det
-   * stemmer overens med det som er lagret.
-   */
-
   @FXML
   void handleLoginButton() {
 
@@ -34,18 +24,15 @@ public class LoginController {
     String password = passwordField.getText();
 
     if (username.isBlank() || password.isBlank()) {
-      DisplayErrorMessage.showError("Enter your username and password", "Field Validation Error",
-          "Empty Fields");
-          System.out.println("melding 1");
+      DisplayErrorMessage.showError("Enter your username and password", "Field Validation Error", "Empty Fields");
     } else {
-      if (!DirectUserManagerAccess.getInstance().getUserManager().validateUser(username,
-          password)) {
+      if (!UserManagerAccessProvider.getInstance().getUserManager().validateUser(username, password)) {
         DisplayErrorMessage.showError("Enter your username and password", "Field Validation Error",
             "Invalid username or Password");
-            System.out.println("melding 2");
+        System.out.println("melding 2");
 
       } else {
-        DirectUserManagerAccess.getInstance().setUsername(username);
+        UserManagerAccessProvider.getInstance().setUsername(username);
         LoadPage.loadPage("mainPage");
         System.out.println("melding 3");
 

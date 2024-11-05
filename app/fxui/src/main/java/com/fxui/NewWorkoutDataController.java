@@ -5,7 +5,6 @@ import com.core.enums.Intensity;
 import com.core.enums.Type;
 import com.fxui.util.DisplayErrorMessage;
 import com.fxui.util.LoadPage;
-import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,8 +16,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 
 /**
- * Controller class for creating a new workout.
- * Handles the meta data.
+ * Controller class for creating a new workout. Handles the meta data.
  */
 public class NewWorkoutDataController {
 
@@ -43,31 +41,26 @@ public class NewWorkoutDataController {
     List<String> workoutMetaData = getWorkoutInformation();
 
     if (workoutMetaData != null) {
-      WorkoutSession newWorkoutSession = new WorkoutSession(workoutMetaData.get(0),
-          Enum.valueOf(Type.class, workoutMetaData.get(1)),
-          Enum.valueOf(Intensity.class, workoutMetaData.get(2)), LocalDateTime.now());
+      WorkoutSession newWorkoutSession =
+          new WorkoutSession(workoutMetaData.get(0), Enum.valueOf(Type.class, workoutMetaData.get(1)),
+              Enum.valueOf(Intensity.class, workoutMetaData.get(2)), LocalDateTime.now());
 
-      DirectUserManagerAccess.getInstance().setCurrentWorkoutSession(newWorkoutSession);
+      UserManagerAccessProvider.getInstance().setCurrentWorkoutSession(newWorkoutSession);
 
       LoadPage.loadPage("newWorkout");
     } else {
-      DisplayErrorMessage.showError("Fill in all the data", "Empty Field Error",
-          "One or more fields are empty");
+      DisplayErrorMessage.showError("Fill in all the data", "Empty Field Error", "One or more fields are empty");
     }
   }
 
   @FXML
   void handleReturnButton() {
-    try {
-      RepsAndRecordsUi.setRoot("mainPage");
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+    LoadPage.loadPage("mainPage");
   }
 
   /**
    * Retrieves the information from the GUI and converts it to data.
-
+   * 
    * @return workout data.
    */
   public List<String> getWorkoutInformation() {

@@ -13,18 +13,15 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.testfx.api.FxRobot;
 import org.testfx.assertions.api.Assertions;
-import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 import org.testfx.service.query.EmptyNodeQueryException;
+import org.testfx.framework.junit5.ApplicationTest;
 
 /**
  * Test class for Login logic.
  */
-@ExtendWith(ApplicationExtension.class)
-public class LoginTest {
+public class LoginTest extends ApplicationTest {
 
   @BeforeAll
   public static void setupHeadless() {
@@ -32,7 +29,7 @@ public class LoginTest {
   }
 
   @Start
-  private void start(Stage stage) throws Exception {
+  public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
     Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
@@ -46,60 +43,60 @@ public class LoginTest {
 
     mainApp.start(stage);
 
-    Optional<User> user = DirectUserManagerAccess.getInstance().getUserManager().getUsers().stream()
+    Optional<User> user = UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
         .filter(u -> u.getUsername().equals("tester")).findFirst();
 
     if (user.isPresent()) {
-      DirectUserManagerAccess.getInstance().getUserManager().removeUser(user.get());
+      UserManagerAccessProvider.getInstance().getUserManager().removeUser(user.get().getUsername());
     }
 
     LoadPage.loadPage("login");
   }
 
   @Test
-  void testWrongCredentials(FxRobot robot) {
+  void testWrongCredentials() {
 
-    robot.clickOn("#usernameTextField").write("Wrong").clickOn("#passwordField").write("Wrong123!");
+    clickOn("#usernameTextField").write("Wrong").clickOn("#passwordField").write("Wrong123!");
 
     // No such user should be in the database, so login button should display an
     // error message.
 
-    int initialWindowCount = robot.listWindows().size();
+    int initialWindowCount = listWindows().size();
 
-    robot.clickOn("#loginButton");
+    clickOn("#loginButton");
 
-    Assertions.assertThat(robot.listWindows()).hasSize(initialWindowCount + 1);
+    Assertions.assertThat(listWindows()).hasSize(initialWindowCount + 1);
 
-    DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+    DialogPane dialogPane = lookup(".dialog-pane").queryAs(DialogPane.class);
 
     Assertions.assertThat(dialogPane).isNotNull();
     Assertions.assertThat(dialogPane.getContentText()).contains("Enter your username and password");
 
-    robot.clickOn("OK");
+    clickOn("OK");
 
   }
 
   @Test
-  void handleCorrectCredentials(FxRobot robot) {
-    robot.clickOn("#usernameTextField").write("Test");
+  void handleCorrectCredentials() {
+    clickOn("#usernameTextField").write("Test");
 
-    Assertions.assertThat(robot.lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
+    Assertions.assertThat(lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
 
-    robot.clickOn("#passwordField").write("Test123!");
+    clickOn("#passwordField").write("Test123!");
 
-    Assertions.assertThat(robot.lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
+    Assertions.assertThat(lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
 
-    robot.clickOn("#loginButton");
+    clickOn("#loginButton");
 
-    boolean isValid = DirectUserManagerAccess.getInstance().getUserManager().validateUser("Test", "Test123!");
+    boolean isValid = UserManagerAccessProvider.getInstance().getUserManager().validateUser("Test", "Test123!");
 
     System.out.println("ValidateUser result: " + isValid);
-    System.out.println(DirectUserManagerAccess.getInstance().getUserManager());
+    System.out.println(UserManagerAccessProvider.getInstance().getUserManager());
 
-    Assertions.assertThat(robot.lookup("#mainPage")).isNotNull();
+    Assertions.assertThat(lookup("#mainPage")).isNotNull();
 
     try {
-      DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+      DialogPane dialogPane = lookup(".dialog-pane").queryAs(DialogPane.class);
       Assertions.assertThat(dialogPane).isNull();
     } catch (EmptyNodeQueryException e) {
       System.out.println("DialogPane not found, as expected.");
@@ -107,29 +104,30 @@ public class LoginTest {
   }
 
   @Test
-  void testEmptyFields(FxRobot robot) {
-    robot.clickOn("#loginButton");
+  void testEmptyFields() {
+    clickOn("#loginButton");
 
-    DialogPane dialogPane = robot.lookup(".dialog-pane").queryAs(DialogPane.class);
+    DialogPane dialogPane = lookup(".dialog-pane").queryAs(DialogPane.class);
 
     Assertions.assertThat(dialogPane).isNotNull();
   }
 
   @Test
-  void testHandleNewUser(FxRobot robot) throws InterruptedException {
+  void testHandleNewUser() throws InterruptedException {
 
-    robot.clickOn("#newUserButton");
+    clickOn("#newUserButtonHyperlink");
 
-    Assertions.assertThat(robot.lookup("#newUser")).isNotNull();
+    Assertions.assertThat(lookup("#newUser")).isNotNull();
 
-    robot.clickOn("#fullNameField").write("Test Testing").clickOn("#eMailField").write("Test@Test.com")
+    clickOn("#fullNameField").write("Test Testing").clickOn("#eMailField").write("Test@Test.com")
         .clickOn("#userNameField").write("tester").clickOn("#passwordField").write("Test123!");
 
-    Node thumb = robot.lookup(".scroll-bar:vertical .thumb").query();
-    robot.clickOn(thumb).drag(thumb).dropBy(0, 200);
-    robot.sleep(100).clickOn("#confirmPasswordField").write("Test123!");
+    Node thumb =
+        lookup("#newUserPage").lookup(".scroll-bar:vertical").match(node -> node.isVisible()).lookup(".thumb").query();
+    clickOn(thumb).drag(thumb).dropBy(0, 200);
+    sleep(100).clickOn("#confirmPasswordField").write("Test123!");
 
-    robot.clickOn("#newUserTerms").clickOn("#newUserButton");
+    clickOn("#newUserTerms").clickOn("#newUserButton");
   }
 
 }
