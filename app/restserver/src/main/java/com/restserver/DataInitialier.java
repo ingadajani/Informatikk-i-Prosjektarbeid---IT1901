@@ -8,10 +8,7 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
-<<<<<<< HEAD
 import org.springframework.context.annotation.Profile;
-=======
->>>>>>> 5e43f8e0812f404ebdd92d6060e71e37f6f1fcc3
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -41,13 +38,6 @@ public class DataInitialier implements CommandLineRunner {
       try (InputStream inputStream = resource.getInputStream()) {
         content = new String(inputStream.readAllBytes());
       }
-<<<<<<< HEAD
-    }
-
-        UserManager userManager = parseJsonToUsers(content);
-        userManager.getUsers().forEach(userService::addUser);
-=======
->>>>>>> 5e43f8e0812f404ebdd92d6060e71e37f6f1fcc3
     }
 
     UserManager userManager = parseJsonToUsers(content);
