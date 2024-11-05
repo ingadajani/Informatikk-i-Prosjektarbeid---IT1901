@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -23,7 +24,7 @@
                   <Insets left="5.0" />
                </HBox.margin>
             </Hyperlink>
-            <Label alignment="BOTTOM_LEFT" prefHeight="58.0" prefWidth="199.0" text="New Workout" textFill="WHITE">
+            <Label alignment="BOTTOM_LEFT" prefHeight="58.0" prefWidth="199.0" styleClass="header-class-two" text="New Workout" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="20.0" />
                </font>
@@ -31,7 +32,7 @@
          </children>
       </HBox>
       <Line endX="320.0" />
-      <Label alignment="CENTER" prefWidth="320.0" text="Name this session" textFill="WHITE">
+      <Label alignment="CENTER" prefWidth="320.0" styleClass="header-class-two" stylesheets="@styles.css" text="Name this session" textFill="WHITE">
          <VBox.margin>
             <Insets bottom="5.0" top="15.0" />
          </VBox.margin>
@@ -47,7 +48,7 @@
             <Cursor fx:constant="TEXT" />
          </cursor>
       </TextField>
-      <Label alignment="CENTER" prefWidth="320.0" text="Type of exercise" textFill="WHITE">
+      <Label alignment="CENTER" prefWidth="320.0" styleClass="header-class-two" stylesheets="@styles.css" text="Type of exercise" textFill="WHITE">
          <VBox.margin>
             <Insets bottom="5.0" top="20.0" />
          </VBox.margin>
@@ -55,22 +56,25 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" prefWidth="320.0" text="What kind of workout will you do today?" textFill="WHITE">
+      <Label alignment="CENTER" prefWidth="320.0" styleClass="label-small" text="What kind of workout will you do today?" textFill="WHITE">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <HBox alignment="CENTER" prefHeight="69.0" prefWidth="320.0">
+      <HBox alignment="CENTER" prefHeight="69.0" prefWidth="320.0" styleClass="toggle-button-background" stylesheets="@styles.css">
          <children>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="CARDIO">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" selected="true" stylesheets="@styles.css" text="CARDIO">
                <HBox.margin>
-                  <Insets left="60.0" right="20.0" />
+                  <Insets left="3.0" />
                </HBox.margin>
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icons8-runner-48.png" />
+                     </image></ImageView>
                </graphic>
                <toggleGroup>
                   <ToggleGroup fx:id="group1" />
@@ -79,15 +83,18 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="STRENGTH" toggleGroup="$group1">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="150.0" stylesheets="@styles.css" text="STRENGTH" toggleGroup="$group1">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icons8-strength-50.png" />
+                     </image></ImageView>
                </graphic>
                <HBox.margin>
-                  <Insets left="20.0" right="60.0" />
+                  <Insets right="3.0" />
                </HBox.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />
@@ -95,10 +102,10 @@
             </ToggleButton>
          </children>
          <VBox.margin>
-            <Insets top="10.0" />
+            <Insets left="10.0" right="10.0" top="10.0" />
          </VBox.margin>
       </HBox>
-      <Label alignment="CENTER" prefWidth="320.0" text="Intensity" textFill="WHITE">
+      <Label alignment="CENTER" prefWidth="320.0" styleClass="header-class-two" stylesheets="@styles.css" text="Intensity" textFill="WHITE">
          <VBox.margin>
             <Insets bottom="5.0" top="20.0" />
          </VBox.margin>
@@ -106,53 +113,62 @@
             <Font name="System Bold" size="24.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" prefWidth="320.0" text="How intense will this workout be?" textFill="WHITE">
+      <Label alignment="CENTER" prefWidth="320.0" styleClass="label-small" text="How intense will this workout be?" textFill="WHITE">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Label>
-      <HBox alignment="CENTER" prefHeight="70.0" prefWidth="200.0">
+      <HBox alignment="CENTER" prefHeight="70.0" prefWidth="200.0" styleClass="toggle-button-background" stylesheets="@styles.css">
          <children>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="LOW">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" selected="true" stylesheets="@styles.css" text="LOW">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icons8-smile-50.png" />
+                     </image></ImageView>
                </graphic>
                <toggleGroup>
                   <ToggleGroup fx:id="group2" />
                </toggleGroup>
                <HBox.margin>
-                  <Insets right="10.0" />
+                  <Insets left="3.0" />
                </HBox.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="MEDIUM" toggleGroup="$group2">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" stylesheets="@styles.css" text="MEDIUM" toggleGroup="$group2">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icons8-grinning-face-with-sweat-48.png" />
+                     </image></ImageView>
                </graphic>
                <HBox.margin>
-                  <Insets left="10.0" right="10.0" />
+                  <Insets />
                </HBox.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>
             </ToggleButton>
-            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="80.0" text="HIGH" toggleGroup="$group2">
+            <ToggleButton contentDisplay="TOP" mnemonicParsing="false" prefHeight="70.0" prefWidth="100.0" stylesheets="@styles.css" text="HIGH" toggleGroup="$group2">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
                <graphic>
-                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@images/icons8-angry-50.png" />
+                     </image></ImageView>
                </graphic>
                <HBox.margin>
-                  <Insets left="10.0" />
+                  <Insets right="3.0" />
                </HBox.margin>
                <cursor>
                   <Cursor fx:constant="HAND" />
@@ -160,10 +176,10 @@
             </ToggleButton>
          </children>
          <VBox.margin>
-            <Insets top="10.0" />
+            <Insets left="10.0" right="10.0" top="10.0" />
          </VBox.margin>
       </HBox>
-      <Button fx:id="finishedButton" mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="280.0" style="-fx-background-color: #E0CC17;" text="DONE">
+      <Button fx:id="finishedButton" mnemonicParsing="false" onAction="#handleFinishedButton" prefHeight="60.0" prefWidth="280.0" styleClass="finished-button" text="DONE">
          <VBox.margin>
             <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
          </VBox.margin>

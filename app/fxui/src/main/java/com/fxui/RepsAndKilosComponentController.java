@@ -2,6 +2,7 @@ package com.fxui;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 /**
@@ -17,6 +18,9 @@ public class RepsAndKilosComponentController {
 
   @FXML
   private TextField repsTextField;
+
+  @FXML
+  private Label setNumber;
 
   @FXML
   void handleRemoveButton() {
@@ -41,5 +45,9 @@ public class RepsAndKilosComponentController {
 
   public TextField getRepsTextField() {
     return repsTextField;
+  }
+
+  public void setSetNumber(String number) {
+    setNumber.setText(number);
   }
 }

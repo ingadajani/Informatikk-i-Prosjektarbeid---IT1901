@@ -46,6 +46,9 @@ public class WorkoutListController {
 
     });
 
+    workoutListView.setMaxWidth(320);
+    workoutListView.setPrefWidth(320);
+
     // SLUTT PÅ GENERERT KODEBLOKK
 
     workoutListView.setPlaceholder(new Label("No workouts saved yet"));
