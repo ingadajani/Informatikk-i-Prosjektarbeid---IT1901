@@ -27,7 +27,7 @@
                   <Insets left="10.0" top="10.0" />
                </padding>
             </Hyperlink>
-            <Label alignment="BOTTOM_CENTER" prefHeight="78.0" prefWidth="320.0" text="NEW USER">
+            <Label styleClass="header-class" alignment="BOTTOM_CENTER" prefHeight="78.0" prefWidth="320.0" text="NEW USER">
                <font>
                   <Font name="System Bold" size="36.0" />
                </font>

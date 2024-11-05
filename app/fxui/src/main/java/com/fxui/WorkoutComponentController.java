@@ -24,8 +24,6 @@ public class WorkoutComponentController {
   @FXML
   private Button infoButton;
 
-  // TODO: implementere metoden
-
   @FXML
   private void handleInfoButtonClick() {
 

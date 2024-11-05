@@ -41,6 +41,6 @@
             <TextField prefHeight="25.0" prefWidth="217.0" />
          </graphic>
       </Button>
-      <ListView fx:id="exerciseListView" prefHeight="455.0" prefWidth="320.0" style="-fx-background-color: #353535;" />
+      <ListView fx:id="exerciseListView" prefHeight="455.0" prefWidth="320.0" stylesheets="@styles.css" />
    </children>
 </VBox>

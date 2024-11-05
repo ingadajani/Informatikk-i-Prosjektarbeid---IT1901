@@ -115,7 +115,7 @@ public class LoginTest extends ApplicationTest {
   @Test
   void testHandleNewUser() throws InterruptedException {
 
-    clickOn("#newUserButton");
+    clickOn("#newUserButtonHyperlink");
 
     Assertions.assertThat(lookup("#newUser")).isNotNull();
 
