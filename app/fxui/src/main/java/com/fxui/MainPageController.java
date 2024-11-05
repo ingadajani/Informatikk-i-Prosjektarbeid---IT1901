@@ -62,8 +62,8 @@ public class MainPageController {
   @FXML
   void initialize() {
 
-    xAxis.setLabel("Datoer");
-    yAxis.setLabel("Varighet (minutter)");
+    xAxis.setLabel("Dates");
+    yAxis.setLabel("Duration (minutes)");
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
