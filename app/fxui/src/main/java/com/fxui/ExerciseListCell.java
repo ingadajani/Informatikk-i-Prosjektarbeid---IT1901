@@ -1,17 +1,11 @@
 package com.fxui;
 
 import com.core.Exercise;
-import com.core.User;
-import com.fxui.util.GetUser;
 import java.io.IOException;
-import java.util.List;
-import java.util.stream.Collector;
-import java.util.stream.Collectors;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
@@ -43,14 +37,13 @@ public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
         Exercise exercise = getListView().getItems().get(getIndex());
 
         if (exercise != null) {
-
           try {
             FXMLLoader load = new FXMLLoader(getClass().getResource("removeOverlay.fxml"));
             Parent roo = load.load();
 
             RemoveOverlayController controller = load.getController();
             controller.setExercise(exercise);
-            controller.setListView((ListView<Exercise>) getListView());
+            controller.setExerciseListView(getListView());
 
             Stage stage = new Stage();
             stage.setScene(new Scene(roo));
