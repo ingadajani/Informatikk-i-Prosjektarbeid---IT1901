@@ -79,13 +79,13 @@ public class NewWorkoutController {
 
         try {
           FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
+          Parent root = loader.load();
           
           ExerciseSetsController exerciseSetsController = loader.getController();
           exerciseSetsController.setNewWorkoutController(this);
           exerciseSetsController.setExerciseName(selectedExercise.getExerciseName());
           exerciseSetsController.completeInitialization();
           
-          Parent root = loader.load();
           Stage stage = new Stage();
           stage.setScene(new Scene(root));
           stage.initModality(Modality.NONE);
