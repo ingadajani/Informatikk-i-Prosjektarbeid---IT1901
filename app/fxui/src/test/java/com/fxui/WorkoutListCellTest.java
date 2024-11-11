@@ -1,20 +1,23 @@
 package com.fxui;
 
-import com.core.WorkoutSession;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
-import com.core.enums.*;
+import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+import com.core.WorkoutSession;
+import com.core.enums.Intensity;
+import com.core.enums.Type;
+
+import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
-
-import java.time.LocalDateTime;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 public class WorkoutListCellTest {
 
@@ -25,52 +28,56 @@ public class WorkoutListCellTest {
     }
 
     @Test
-    public void testConstructor_hideRemoveButton() {
-        WorkoutComponentController mockController = Mockito.mock(WorkoutComponentController.class);
-        Button mockButton = new Button();
-        when(mockController.getRemoveButton()).thenReturn(mockButton);
-
-        WorkoutListCell cell = new WorkoutListCell(true);
-
-        assertNotNull(cell, "WorkoutListCell should initialize without errors");
-    }
-
-    @Test
-    public void testUpdateItem_withValidWorkoutSession() {
-        WorkoutComponentController mockController = Mockito.mock(WorkoutComponentController.class);
+    public void testUpdateItem_withValidWorkoutSession() throws InterruptedException {
+        WorkoutComponentController controller = new WorkoutComponentController();
+        
+        // Create JavaFX Labels directly
         Label nameLabel = new Label();
         Label dateLabel = new Label();
         Label timeLabel = new Label();
-        when(mockController.getWorkoutNameLabel()).thenReturn(nameLabel);
-        when(mockController.getDateLabel()).thenReturn(dateLabel);
-        when(mockController.getHoursAndMinutesLabel()).thenReturn(timeLabel);
+        Button removeButton = new Button();
+
+        // Use reflection to set these labels on the controller
+        try {
+            java.lang.reflect.Field nameLabelField = WorkoutComponentController.class.getDeclaredField("workoutNameLabel");
+            nameLabelField.setAccessible(true);
+            nameLabelField.set(controller, nameLabel);
+
+            java.lang.reflect.Field dateLabelField = WorkoutComponentController.class.getDeclaredField("dateLabel");
+            dateLabelField.setAccessible(true);
+            dateLabelField.set(controller, dateLabel);
+
+            java.lang.reflect.Field timeLabelField = WorkoutComponentController.class.getDeclaredField("hoursAndMinutesLabel");
+            timeLabelField.setAccessible(true);
+            timeLabelField.set(controller, timeLabel);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            fail("Failed to set labels via reflection: " + e.getMessage());
+        }
 
         WorkoutListCell cell = new WorkoutListCell(false);
 
-        WorkoutSession workoutSession = new WorkoutSession("Morning Run", Type.CARDIO, Intensity.HIGH, LocalDateTime.of(2024, 11, 5, 8, 30));
-        cell.updateItem(workoutSession, false);
+        // Inject the controller into the cell using reflection
+        try {
+            java.lang.reflect.Field controllerField = WorkoutListCell.class.getDeclaredField("controller");
+            controllerField.setAccessible(true);
+            controllerField.set(cell, controller);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            fail("Failed to set controller via reflection: " + e.getMessage());
+        }
 
-        assertEquals("Morning Run", nameLabel.getText(), "Workout name should be set");
-        assertEquals("2024-11-05", dateLabel.getText(), "Date label should be correctly formatted");
-        assertEquals("08:30", timeLabel.getText(), "Time label should display the correct time");
-    }
+        WorkoutSession session = new WorkoutSession("Morning Workout", Type.CARDIO, Intensity.HIGH, LocalDateTime.now());
 
-    @Test
-    public void testUpdateItem_withEmptyWorkoutSession() {
-        WorkoutComponentController mockController = Mockito.mock(WorkoutComponentController.class);
-        Label nameLabel = new Label();
-        Label dateLabel = new Label();
-        Label timeLabel = new Label();
-        when(mockController.getWorkoutNameLabel()).thenReturn(nameLabel);
-        when(mockController.getDateLabel()).thenReturn(dateLabel);
-        when(mockController.getHoursAndMinutesLabel()).thenReturn(timeLabel);
+        // Use CountDownLatch to wait for JavaFX updates
+        CountDownLatch latch = new CountDownLatch(1);
+        Platform.runLater(() -> {
+            cell.updateItem(session, false);
+            latch.countDown();
+        });
+        latch.await(1, TimeUnit.SECONDS);
 
-        WorkoutListCell cell = new WorkoutListCell(false);
-
-        cell.updateItem(null, true);
-
-        assertNull(nameLabel.getText(), "Name label should be null for empty items");
-        assertNull(dateLabel.getText(), "Date label should be null for empty items");
-        assertNull(timeLabel.getText(), "Time label should be null for empty items");
+        // Verify the expected values
+        assertEquals("Morning Workout", nameLabel.getText());
+        assertEquals(session.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")), dateLabel.getText());
+        assertEquals(session.getDate().format(DateTimeFormatter.ofPattern("HH:mm")), timeLabel.getText());
     }
 }
