@@ -80,6 +80,7 @@ public class NewWorkoutController {
 
           ExerciseSetsController exerciseSetsController = loader.getController();
           exerciseSetsController.setNewWorkoutController(this);
+          exerciseSetsController.setExerciseName(selectedExercise.getExerciseName());
           exerciseSetsController.completeInitialization();
 
           Stage stage = new Stage();
@@ -119,7 +120,7 @@ public class NewWorkoutController {
   }
 
   @FXML
-  void handleCloseButton() {    
+  void handleCloseButton() {
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
       Parent root = loader.load();
@@ -136,7 +137,7 @@ public class NewWorkoutController {
       e.printStackTrace();
     }
   }
-  
+
 
   /**
    * Adds a exercise to the current workout session.
