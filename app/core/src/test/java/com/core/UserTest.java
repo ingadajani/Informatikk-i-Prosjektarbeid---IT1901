@@ -1,14 +1,16 @@
 package com.core;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
@@ -75,8 +77,8 @@ public class UserTest {
     WorkoutSession sessionCopy = new WorkoutSession(session1);
     assertEquals(session1.getName(), sessionCopy.getName());
     assertEquals(session1.getDate(), sessionCopy.getDate());
-    assertEquals(session1.getExerciseList().getFirst().getExerciseName(),
-        sessionCopy.getExerciseList().getFirst().getExerciseName());
+    assertEquals(session1.getExerciseList().get(0).getExerciseName(),
+        sessionCopy.getExerciseList().get(0).getExerciseName());
     assertEquals(session1.getType(), sessionCopy.getType());
   }
 
