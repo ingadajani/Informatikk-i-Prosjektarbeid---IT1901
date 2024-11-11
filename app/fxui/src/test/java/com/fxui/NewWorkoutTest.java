@@ -9,6 +9,7 @@ import com.core.WorkoutSessionExercise;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Random;
 import javafx.scene.Node;
 import javafx.scene.control.ListView;
@@ -34,7 +35,7 @@ public class NewWorkoutTest extends ApplicationTest {
   public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
-    Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+    Path testFilePath = Paths.get("src/test/resources/com/fxui/test.json");
     appPersistence.setTestFile(testFilePath);
 
     UserManager userManager = appPersistence.loadUserManager();
