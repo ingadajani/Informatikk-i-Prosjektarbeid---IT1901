@@ -1,10 +1,19 @@
 package com.fxui;
 
 import com.core.Exercise;
+import com.core.User;
+import com.fxui.util.GetUser;
 import java.io.IOException;
+import java.util.List;
+import java.util.stream.Collector;
+import java.util.stream.Collectors;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 
 /**
  * A class that defines what a exercise in a list view should look like.
@@ -16,7 +25,7 @@ public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
 
   /**
    * Initializes a single exercise cell in a list view.
-
+   * 
    * @param hideRemoveButton hides the remove button if true.
    */
   public ExerciseListCell(boolean hideRemoveButton) {
@@ -31,7 +40,26 @@ public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
       }
 
       controller.getRemoveButton().setOnAction(e -> {
-        getListView().getItems().remove(getItem());
+        Exercise exercise = getListView().getItems().get(getIndex());
+
+        if (exercise != null) {
+
+          try {
+            FXMLLoader load = new FXMLLoader(getClass().getResource("removeOverlay.fxml"));
+            Parent roo = load.load();
+
+            RemoveOverlayController controller = load.getController();
+            controller.setExercise(exercise);
+            controller.setListView((ListView<Exercise>) getListView());
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(roo));
+            stage.show();
+
+          } catch (IOException ex) {
+            ex.printStackTrace();
+          }
+        }
       });
 
     } catch (IOException e) {
