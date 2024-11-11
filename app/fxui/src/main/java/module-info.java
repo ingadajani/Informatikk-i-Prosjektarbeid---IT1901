@@ -3,7 +3,10 @@ module com.fxui {
   requires javafx.fxml;
   requires javafx.base;
   requires transitive com.core;
+  requires javafx.graphics;
   requires java.net.http;
+  requires javafx.swing;
+
 
   opens com.fxui to javafx.fxml, javafx.graphics, org.testfx, org.junit.jupiter.api;
 

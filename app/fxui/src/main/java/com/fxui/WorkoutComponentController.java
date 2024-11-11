@@ -50,5 +50,17 @@ public class WorkoutComponentController {
   public void workoutListVersion() {
     removeButton.setVisible(false);
   }
+  public Label getWorkoutNameLabel() {
+    return workoutNameLabel;
+  }
+
+  public Label getDateLabel() {
+    return dateLabel;
+  }
+
+  public Label getHoursAndMinutesLabel() {
+    return hoursAndMinutesLabel;
+  }
+
 
 }
