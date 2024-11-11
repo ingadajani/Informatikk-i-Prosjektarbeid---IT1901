@@ -19,7 +19,7 @@ public class ExerciseListCell<T extends Exercise> extends ListCell<T> {
 
   /**
    * Initializes a single exercise cell in a list view.
-   * 
+
    * @param hideRemoveButton hides the remove button if true.
    */
   public ExerciseListCell(boolean hideRemoveButton) {

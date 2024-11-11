@@ -82,12 +82,11 @@
               <dependency>
                   <groupId>com.puppycrawl.tools</groupId>
                   <artifactId>checkstyle</artifactId>
-                  <version>10.3.4</version>
+                  <version>10.20.1</version>
               </dependency>
           </dependencies>
           <configuration>
-              <configLocation>google_checks.xml</configLocation>
-              <encoding>UTF-8</encoding>
+              <configLocation>config/checkstyle/google_checks.xml</configLocation>
               <consoleOutput>true</consoleOutput>
               <failsOnError>true</failsOnError>
               <linkXRef>false</linkXRef>

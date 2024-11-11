@@ -35,21 +35,40 @@ public class WorkoutComponentController {
     return removeButton;
   }
 
+  /**
+   * Sets the workout name label.
+
+   * @param workout name.
+   */
   public void setWorkoutNameLabel(String workout) {
     workoutNameLabel.setText(workout);
   }
 
+  /**
+   * Sets the date label for a workout.
+
+   * @param date date.
+   */
   public void setDateLabel(String date) {
     dateLabel.setText(date);
   }
 
+  /**
+   * Sets the time spent workout out label.
+
+   * @param hoursAndMinutes time spent working out.
+   */
   public void setHoursAndMinutesLabel(String hoursAndMinutes) {
     hoursAndMinutesLabel.setText(hoursAndMinutes);
   }
 
+  /**
+   * Can be used to remove the visibility of the RemoveButton.
+   */
   public void workoutListVersion() {
     removeButton.setVisible(false);
   }
+
   public Label getWorkoutNameLabel() {
     return workoutNameLabel;
   }

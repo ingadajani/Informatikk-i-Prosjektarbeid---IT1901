@@ -26,11 +26,17 @@ import org.testfx.framework.junit5.Start;
  */
 public class NewWorkoutTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
@@ -76,7 +82,9 @@ public class NewWorkoutTest extends ApplicationTest {
         found = true;
       } catch (FxRobotException e) {
         sleep(100);
-        Node thumb = lookup("#exerciseListView").lookup(".scroll-bar:vertical").match(node -> node.isVisible())
+        Node thumb = 
+            lookup("#exerciseListView")
+            .lookup(".scroll-bar:vertical").match(node -> node.isVisible())
             .lookup(".thumb").query();
         clickOn(thumb).drag(thumb).dropBy(0, 100);
         sleep(100);
@@ -84,9 +92,12 @@ public class NewWorkoutTest extends ApplicationTest {
     }
 
     System.out.println(
-        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
+        UserManagerAccessProvider.getInstance()
+            .getCurrentWorkoutSession().getExerciseList().get(0).getExerciseName());
 
-    Assertions.assertThat(lookup("#newWorkoutPage").lookup("#exerciseListView").queryListView().getItems().size())
+    Assertions.assertThat(
+        lookup("#newWorkoutPage")
+        .lookup("#exerciseListView").queryListView().getItems().size())
         .isEqualTo(1);
 
     ListView<WorkoutSessionExercise> exerciseListView =
@@ -100,12 +111,16 @@ public class NewWorkoutTest extends ApplicationTest {
 
     clickOn("#addWarmupSetButton");
 
-    Assertions.assertThat(lookup("#exerciseSetPage").lookup("#warmupListView").queryListView().getItems().size())
+    Assertions.assertThat(
+        lookup("#exerciseSetPage")
+        .lookup("#warmupListView").queryListView().getItems().size())
         .isEqualTo(1);
 
     clickOn("#addWorkoutSetButton");
 
-    Assertions.assertThat(lookup("#exerciseSetPage").lookup("#worksetListView").queryListView().getItems().size())
+    Assertions.assertThat(
+        lookup("#exerciseSetPage")
+        .lookup("#worksetListView").queryListView().getItems().size())
         .isEqualTo(1);
 
   }

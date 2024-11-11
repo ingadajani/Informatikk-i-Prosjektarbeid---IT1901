@@ -34,7 +34,7 @@ public class AppPersistence {
 
   /**
    * Defensive copy constructor for AppPersistence.
-   * 
+
    * @param appPersistence persistence.
    */
   public AppPersistence(AppPersistence appPersistence) {
@@ -45,6 +45,11 @@ public class AppPersistence {
     this.filePath = appPersistence.filePath;
   }
 
+  /**
+   * Creates a new module.
+
+   * @return new AppModule.
+   */
   public static SimpleModule createJacksonModule() {
     return new AppModule();
   }
@@ -65,7 +70,7 @@ public class AppPersistence {
 
   /**
    * Loads the saved user manager into memory.
-   * 
+
    * @return UserManager.
    * @throws IOException if something is wrong with the Reader.
    * @throws IllegalStateException if the file path is not set.
@@ -84,9 +89,9 @@ public class AppPersistence {
   }
 
   /**
-   * Gets the objectmapper so the JSON object will be available for other classes
-   * 
-   * @return ObjectMapper
+   * Gets the objectmapper so the JSON object will be available for other classes.
+
+   * @return ObjectMapper.
    */
   public ObjectMapper getObjectMapper() {
     return this.mapper;
@@ -94,7 +99,7 @@ public class AppPersistence {
 
   /**
    * Saves the user manager to file.
-   * 
+
    * @param userManager UserManager.
    * @throws IOException if something goes wrong with the writer.
    * @throws IllegalStateException if the file path is not set.

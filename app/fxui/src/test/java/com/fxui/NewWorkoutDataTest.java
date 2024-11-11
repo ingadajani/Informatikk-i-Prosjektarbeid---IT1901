@@ -23,11 +23,17 @@ import org.testfx.framework.junit5.Start;
  */
 public class NewWorkoutDataTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
@@ -46,7 +52,9 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
     // Resetting the workout session list for each test
     UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
+        .filter(
+          (u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername()))
+        .findFirst().get()
         .setWorkoutList(new ArrayList<>());
 
     LoadPage.loadPage("newWorkoutData");
@@ -80,9 +88,14 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
     clickOn("#closeAndSaveButton");
 
-    assertEquals("New Test Workout", UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
-    assertEquals(Type.STRENGTH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
-    assertEquals(Intensity.HIGH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
+    assertEquals("New Test Workout", 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
+
+    assertEquals(Type.STRENGTH, 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
+        
+    assertEquals(Intensity.HIGH, 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
 
   }
 

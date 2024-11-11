@@ -19,8 +19,6 @@ public class DirectUserManagerAccess implements UserManagerAccess {
 
   private WorkoutSession currentWorkoutSession;
 
-  public DirectUserManagerAccess() {}
-
   public AppPersistence getAppPersistence() {
     return appPersistence;
   }
@@ -37,6 +35,9 @@ public class DirectUserManagerAccess implements UserManagerAccess {
     this.userManager = userManager;
   }
 
+  /**
+   * Creates a new user and saves the usermanager.
+   */
   public User createUser(User user) {
     userManager.addUser(user);
     autoSaveUserManager();

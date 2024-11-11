@@ -17,6 +17,12 @@ public class PasswordValidation {
    * Contains at least one special character
    */
 
+  /**
+   * Validates passwords according to matcher pattern.
+
+   * @param password password to validate.
+   * @return true if password is valid.
+   */
   public static boolean validatePassword(String password) {
     return password
         .matches(PASSWORD_PATTERN);

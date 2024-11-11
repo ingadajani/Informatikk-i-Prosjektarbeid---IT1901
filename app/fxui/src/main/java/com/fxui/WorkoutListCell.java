@@ -21,7 +21,7 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
 
   /**
    * Each list cell is a predefined fxml.
-   * 
+
    * @param hideRemoveButton if true then hides the remove button
    */
   public WorkoutListCell(boolean hideRemoveButton) {
@@ -74,10 +74,11 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
 
       controller.setWorkoutNameLabel(workoutSession.getName());
 
-      controller.setDateLabel(workoutSession.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")).toString());
+      controller.setDateLabel(
+            workoutSession.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")).toString());
 
-      controller
-          .setHoursAndMinutesLabel(workoutSession.getDate().format(DateTimeFormatter.ofPattern("HH:mm")).toString());
+      controller.setHoursAndMinutesLabel(
+            workoutSession.getDate().format(DateTimeFormatter.ofPattern("HH:mm")).toString());
 
       setGraphic(root);
     }

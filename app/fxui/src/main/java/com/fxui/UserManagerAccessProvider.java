@@ -1,5 +1,8 @@
 package com.fxui;
 
+/**
+ * Singleton class for providing data access.
+ */
 public class UserManagerAccessProvider {
 
   private static UserManagerAccess instance;
@@ -8,6 +11,12 @@ public class UserManagerAccessProvider {
     // Private constructor to prevent instantiation
   }
 
+  /**
+   * Creates a singleton instance of either DirectUserManagerAccess,
+   * or RemoteUserManagerAccess.
+
+   * @return UserManagerAccess.
+   */
   public static UserManagerAccess getInstance() {
     if (instance == null) {
       throw new IllegalStateException("UserManagerAccess instance has not been set.");

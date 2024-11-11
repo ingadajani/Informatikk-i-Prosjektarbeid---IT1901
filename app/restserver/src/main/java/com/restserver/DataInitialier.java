@@ -1,23 +1,24 @@
 package com.restserver;
 
+import com.core.UserManager;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.json.AppPersistence;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
-import com.core.UserManager;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.json.AppPersistence;
-
+/**
+ * DataInitializer opens previously saved data or creates a new file.
+ */
 @Component
 @Profile("!test")
 public class DataInitialier implements CommandLineRunner {
@@ -44,7 +45,9 @@ public class DataInitialier implements CommandLineRunner {
     userManager.getUsers().forEach(userService::addUser);
   }
 
-  private UserManager parseJsonToUsers(String content) throws JsonMappingException, JsonProcessingException {
+  private UserManager parseJsonToUsers(String content) 
+      throws JsonMappingException, JsonProcessingException {
+        
     AppPersistence appPersistence = new AppPersistence();
     ObjectMapper objectMapper = appPersistence.getObjectMapper();
     return objectMapper.readValue(content, UserManager.class);

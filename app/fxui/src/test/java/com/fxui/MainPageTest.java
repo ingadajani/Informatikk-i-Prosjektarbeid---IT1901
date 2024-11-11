@@ -19,11 +19,17 @@ import org.testfx.framework.junit5.Start;
  */
 public class MainPageTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
@@ -42,8 +48,11 @@ public class MainPageTest extends ApplicationTest {
 
     // Resetting the exercise database for the user between tests
     UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
-        .setExercises(UserManagerAccessProvider.getInstance().getUserManager().getExerciseDatabase());
+        .filter(
+            (u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername()))
+        .findFirst().get()
+        .setExercises(
+          UserManagerAccessProvider.getInstance().getUserManager().getExerciseDatabase());
 
     LoadPage.loadPage("mainPage");
   }

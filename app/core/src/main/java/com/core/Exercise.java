@@ -32,6 +32,9 @@ public class Exercise {
     this.force = force;
   }
 
+  /**
+   * Empty constructor for serialization.
+   */
   public Exercise() {}
 
   public void setExerciseName(String exerciseName) {
