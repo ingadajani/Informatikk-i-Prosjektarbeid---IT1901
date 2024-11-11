@@ -19,7 +19,14 @@ public class UserManagerTest {
   @BeforeAll
   public static void setUp() {
     userManager = new UserManager();
-    testingUser = userManager.createNewUser("tester", "Test123!", null, null);
+    testingUser = userManager.createNewUser("tester", "Test123!", null, "test@gmail.com");
+  }
+
+  @Test
+  public void testCopyConstructor() {
+    UserManager userManager2 = new UserManager(userManager);
+    assertEquals(userManager2.getUsers(), userManager.getUsers());
+    assertEquals(userManager2.getExerciseDatabase(), userManager.getExerciseDatabase());
   }
 
   @Test
@@ -42,7 +49,8 @@ public class UserManagerTest {
     // Adding another user with the same username should throw an error, because usernames should be
     // unique
 
-    assertThrows(IllegalArgumentException.class, () -> userManager.addUser(new User("test", null, null, null, null)));
+    assertThrows(IllegalArgumentException.class,
+        () -> userManager.addUser(new User("test", "Test123!", null, "test@gmail.com", null)));
 
     // Now testing to remove the extra user:
 
@@ -52,7 +60,9 @@ public class UserManagerTest {
 
     // Testing user verification:
 
-    User testUser = userManager.createNewUser("test1", "Test123!", null, null);
+    User testUser = userManager.createNewUser("test1", "Test123!", null, "test@gmail.com");
+
+    assertThrows(IllegalArgumentException.class, () -> userManager.createNewUser("test1", "Test123!", null, null));
 
     // Attempting to login with wrong password gives false
 
@@ -68,6 +78,8 @@ public class UserManagerTest {
 
 
     assertEquals("users: [tester, " + testUser.getUsername() + "]", userManager.toString());
+
+    assertThrows(IllegalArgumentException.class, () -> userManager.addUser(null));
 
   }
 

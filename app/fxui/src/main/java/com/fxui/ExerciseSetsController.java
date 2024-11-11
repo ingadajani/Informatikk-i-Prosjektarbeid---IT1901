@@ -109,6 +109,9 @@ public class ExerciseSetsController {
   }
 
   // METODER
+  public void setExerciseName(String name) {
+    this.exerciseLabel.setText(name);
+  }
 
   private void startClock() { // Denne metoden er lik som i [NewWorkoutController]
     Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {

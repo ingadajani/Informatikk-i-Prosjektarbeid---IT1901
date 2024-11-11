@@ -3,8 +3,8 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.Group?>
+<?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
-<?import javafx.scene.chart.LineChart?>
 <?import javafx.scene.chart.NumberAxis?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
@@ -19,7 +19,7 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-padding: 0;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
+<BorderPane fx:id="mainPage" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="568.0" prefWidth="320.0" style="-fx-padding: 0;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.fxui.MainPageController">
    <center>
       <TabPane prefHeight="568.0" prefWidth="320.0" side="BOTTOM" style="-fx-padding: 0;" stylesheets="@styles.css" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
         <tabs>
@@ -50,17 +50,16 @@
                            <children>
                               <Group>
                                  <children>
-                                    <LineChart prefHeight="342.0" prefWidth="319.0">
-                                      <xAxis>
-                                        <CategoryAxis side="BOTTOM" tickLabelFill="WHITE" />
-                                      </xAxis>
-                                      <yAxis>
-                                        <NumberAxis side="LEFT" tickLabelFill="WHITE" />
-                                      </yAxis>
-                                       <padding>
-                                          <Insets bottom="20.0" right="10.0" top="20.0" />
-                                       </padding>
-                                    </LineChart>
+                                    <AnchorPane layoutY="14.0" stylesheets="@styles2.css">
+                                       <BarChart fx:id="barChart" legendVisible="false" prefHeight="329.0" prefWidth="316.0">
+                                       <xAxis>
+                                          <CategoryAxis side="BOTTOM" fx:id="xAxis" /> 
+                                       </xAxis>
+                                       <yAxis>
+                                          <NumberAxis fx:id="yAxis" side="LEFT" /> 
+                                       </yAxis>
+                                       </BarChart>
+                                    </AnchorPane>
                                  </children>
                               </Group>
                               <Line endX="320.0" />
@@ -93,6 +92,11 @@
                               <Line endX="320.0" />
                            </children>
                         </VBox>
+                        <Label alignment="CENTER" contentDisplay="TOP" layoutX="116.0" layoutY="48.0" prefHeight="23.0" prefWidth="89.0" text="Last 30 days" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="14.0" />
+                           </font>
+                        </Label>
                      </children>
                   </AnchorPane>
             </content>

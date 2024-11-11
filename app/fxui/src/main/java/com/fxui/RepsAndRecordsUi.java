@@ -55,11 +55,14 @@ public class RepsAndRecordsUi extends Application {
 
     }
 
-    // Can uncomment this if we want to add a shutdown hook save functionality
-
-    // Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-    // DirectUserManagerAccess.autoSaveUserManager();
-    // }));
+    /*
+     * 
+     * Can uncomment this if we want to add a shutdown hook save functionality
+     * 
+     * Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+     * DirectUserManagerAccess.autoSaveUserManager(); }));
+     * 
+     */
 
     initScene(stage);
     stage.show();
@@ -71,7 +74,13 @@ public class RepsAndRecordsUi extends Application {
     stage.setScene(scene);
   }
 
-  // Bruker denne metoden for å bytte mellom scene's
+
+  /**
+   * Method for changing between scenes.
+   * 
+   * @param fxml
+   * @throws IOException
+   */
 
   public static void setRoot(String fxml) throws IOException {
     scene.setRoot(loadFxml(fxml));
@@ -105,8 +114,6 @@ public class RepsAndRecordsUi extends Application {
         System.out.println("Couldn't load userManager from local file, creating new file. . .");
       }
     }
-
-    // If data was not loaded, create a new user manager.
 
     if (userManager == null) {
       userManager = new UserManager();

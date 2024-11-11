@@ -54,11 +54,8 @@ public class ExerciseListController {
 
     // SLUTT PÅ GENERERT KODEBLOKK
 
-    // Må lage en metode for å laste inn alle øvelser i databasen
-
     exerciseListView.setItems(getExerciseDatabase());
 
-    // Denne legger celle-elementet til i workout listen.
     exerciseListView.setOnMouseClicked(event -> {
       Exercise selectedExercise = exerciseListView.getSelectionModel().getSelectedItem();
       if (selectedExercise != null) {
@@ -102,7 +99,11 @@ public class ExerciseListController {
     stage.close();
   }
 
-  // Method for loading all exercises:
+  /**
+   * Method for loading all exercises.
+   * 
+   * @return exercise database
+   */
 
   private ObservableList<Exercise> getExerciseDatabase() {
     return FXCollections.observableArrayList(GetUser.getUser().getExerciseDatabase());

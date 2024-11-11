@@ -46,8 +46,11 @@ public class NewWorkoutController {
 
   private WorkoutSessionExercise selectedExercise;
 
+
   @FXML
   private void initialize() {
+
+
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -61,6 +64,7 @@ public class NewWorkoutController {
     exerciseListView.setPlaceholder(new Label("Add a workout!"));
 
     // SLUTT PÅ GENERERT KODEBLOKK
+
 
     exerciseListView.setItems(getWorkoutSessionExercises());
 
@@ -76,6 +80,7 @@ public class NewWorkoutController {
 
           ExerciseSetsController exerciseSetsController = loader.getController();
           exerciseSetsController.setNewWorkoutController(this);
+          exerciseSetsController.setExerciseName(selectedExercise.getExerciseName());
           exerciseSetsController.completeInitialization();
 
           Stage stage = new Stage();
@@ -109,8 +114,6 @@ public class NewWorkoutController {
 
   }
 
-  // TODO //
-
   @FXML
   void handleHelpClick() {
 
@@ -118,13 +121,13 @@ public class NewWorkoutController {
 
   @FXML
   void handleCloseButton() {
-
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
       Parent root = loader.load();
 
       CloseOverlayController controller = loader.getController();
       controller.setSessionDurationTime(this.currentTimeTotal);
+
 
       Stage stage = new Stage();
       stage.setScene(new Scene(root));
@@ -134,6 +137,7 @@ public class NewWorkoutController {
       e.printStackTrace();
     }
   }
+
 
   /**
    * Adds a exercise to the current workout session.

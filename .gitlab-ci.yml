@@ -17,7 +17,6 @@ test:
   stage: test
   script:
     - "cd app; mvn clean verify $MAVEN_CLI_OPTS"
-
 build:
   stage: build
   when: manual
