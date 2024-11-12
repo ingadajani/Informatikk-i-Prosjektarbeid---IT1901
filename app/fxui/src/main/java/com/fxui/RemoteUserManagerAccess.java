@@ -236,6 +236,40 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
     }
   }
 
+  /**
+   * Adds a workout session to the given user.
+
+   * @param user user to add session to.
+   * @param workoutSession session to add.
+   */
+  public void addWorkoutSessionToUser(User user, WorkoutSession workoutSession) {
+    try {
+      System.out.println("Made a http request to add session to: " + user.getUsername());
+      String json = objectMapper.writeValueAsString(workoutSession);
+
+      HttpRequest request = 
+          HttpRequest
+          .newBuilder(endpointBaseUri.resolve("/api/users/" 
+              + user.getUsername()
+              + "/workoutSessions"))
+          .header("Content-Type", "application/json")
+          .POST(HttpRequest.BodyPublishers.ofString(json)).build();
+
+          
+      HttpResponse<String> response = 
+          httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+                
+      autoSaveUserManager();
+
+      if (response.statusCode() != 201) {
+        throw new RuntimeException("Unexpected response code: " + response.statusCode());
+      }
+
+    } catch (IOException | InterruptedException e) {
+      throw new RuntimeException("Failed to create exercise for user on server", e);
+    }
+  }
+
   public String getUsername() {
     return username;
   }

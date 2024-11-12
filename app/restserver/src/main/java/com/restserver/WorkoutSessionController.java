@@ -37,9 +37,9 @@ public class WorkoutSessionController {
   @PostMapping
   public ResponseEntity<WorkoutSession> addWorkoutSession(@PathVariable String username,
       @RequestBody WorkoutSession workoutSession) {
-    User user = userService.getUserByUsername(username);
-    workoutSessionService.setCurrentUser(user);
-    workoutSessionService.addWorkoutSession(workoutSession);
+
+    System.out.println("Recived HTTP Request");
+    workoutSessionService.addWorkoutSession(username, workoutSession);
     userService.autoSaveUserManager();
     return new ResponseEntity<>(workoutSession, HttpStatus.CREATED);
   }

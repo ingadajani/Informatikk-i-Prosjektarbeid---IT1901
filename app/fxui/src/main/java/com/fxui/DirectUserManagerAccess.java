@@ -61,6 +61,16 @@ public class DirectUserManagerAccess implements UserManagerAccess {
   }
 
   /**
+   * Adds a workout session to the given user.
+
+   * @param user user to add session to.
+   * @param workoutSession session to add.
+   */
+  public void addWorkoutSessionToUser(User user, WorkoutSession workoutSession) {
+    user.addSession(workoutSession);
+  }
+
+  /**
    * Automatically save the UserManager to file.
    */
   public void autoSaveUserManager() {

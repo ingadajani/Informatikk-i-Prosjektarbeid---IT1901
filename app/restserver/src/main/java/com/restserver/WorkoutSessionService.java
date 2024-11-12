@@ -3,6 +3,7 @@ package com.restserver;
 import com.core.User;
 import com.core.WorkoutSession;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -12,6 +13,9 @@ import org.springframework.stereotype.Service;
 public class WorkoutSessionService {
 
   private User currentUser;
+
+  @Autowired
+  private UserService userService;
 
   public void setCurrentUser(User currentUser) {
     this.currentUser = currentUser;
@@ -34,11 +38,12 @@ public class WorkoutSessionService {
 
    * @param workoutSession workout session.
    */
-  public void addWorkoutSession(WorkoutSession workoutSession) {
-    if (currentUser == null) {
-      throw new IllegalStateException("User must be set before attempting to add a session");
-    }
-    currentUser.addSession(workoutSession);
+  public void addWorkoutSession(String username, WorkoutSession workoutSession) {
+    // if (currentUser == null) {
+    //   throw new IllegalStateException("User must be set before attempting to add a session");
+    // }
+    // currentUser.addSession(workoutSession);
+    userService.getUserByUsername(username).addSession(workoutSession);
   }
 
   /**

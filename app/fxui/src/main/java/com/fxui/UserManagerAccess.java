@@ -78,4 +78,12 @@ public interface UserManagerAccess {
    * @param appPersistence persistence.
    */
   public void setAppPersistence(AppPersistence appPersistence);
+
+  /**
+   * Adds a workout session to the given user.
+
+   * @param user user to add session to.
+   * @param workoutSession session to add.
+   */
+  public void addWorkoutSessionToUser(User user, WorkoutSession workoutSession);
 }
