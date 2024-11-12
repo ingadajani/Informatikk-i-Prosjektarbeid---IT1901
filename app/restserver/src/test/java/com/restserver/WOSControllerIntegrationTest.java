@@ -2,6 +2,7 @@ package com.restserver;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 
 import com.core.User;
@@ -45,8 +46,10 @@ public class WOSControllerIntegrationTest {
    */
   @BeforeEach
   public void setUp() {
+
     mockUser = new User("testuser", "password", "Test User", "test@example.com", null);
     mockSession = new WorkoutSession("Session 1", Type.CARDIO, Intensity.HIGH, LocalDateTime.now());
+    doNothing().when(userService).autoSaveUserManager();
   }
 
   @Test

@@ -8,6 +8,8 @@ import static org.mockito.Mockito.when;
 
 import com.core.User;
 import com.core.UserManager;
+import java.io.IOException;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
@@ -16,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.test.context.ActiveProfiles;
 
 /**
@@ -36,6 +39,15 @@ public class UserServiceIntegrationTest {
    */
   @BeforeEach
   public void setUp() {
+
+    ClassPathResource resource = new ClassPathResource("restserver-users-test.json");
+
+    try {
+      userService.getAppPersistence().setTestFile(Paths.get(resource.getURI()));
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+
     clearInvocations(userManager);
     List<User> testUsers = new ArrayList<>();
     when(userManager.getUsers()).thenReturn(testUsers);
@@ -58,6 +70,7 @@ public class UserServiceIntegrationTest {
         userManager.getExerciseDatabase());
 
     // When the user is created, the mock should not throw any exception
+
     User createdUser = userService.createUser(newUser);
     assertNotNull(createdUser);
     assertEquals("SuccessUser", createdUser.getUsername());

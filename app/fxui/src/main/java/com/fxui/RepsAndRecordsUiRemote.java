@@ -47,9 +47,6 @@ public class RepsAndRecordsUiRemote extends Application {
       holder = UserManagerAccessProvider.getInstance();
     }
 
-    this.appPersistence = holder.getAppPersistence();
-    appPersistence.setSaveFile("restserver-users.json");
-
     holder.setUserManager(getInitialUserManager());
 
     // Can uncomment this if we want to add a shutdown hook save functionality
@@ -105,6 +102,15 @@ public class RepsAndRecordsUiRemote extends Application {
         userManager = appPersistence.loadUserManager();
       } catch (IOException | IllegalStateException e) {
         System.out.println("Couldn't load userManager from local file, creating new file. . .");
+      }
+    }
+
+    if (userManager == null) {
+      try {
+        userManager = UserManagerAccessProvider.getInstance().getUserManager();
+        System.out.println("Loaded user manager from server.");
+      } catch (RuntimeException e) {
+        System.out.println("Could not load the user manager from the server.");
       }
     }
 

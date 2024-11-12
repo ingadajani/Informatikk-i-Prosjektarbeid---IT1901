@@ -59,7 +59,7 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
    * @throws RuntimeException if there is an error during the HTTP request or if the response cannot
    *         be parsed.
    */
-  public UserManager getUserManager() {
+  public UserManager getUserManager() throws RuntimeException {
     if (userManager == null) {
       HttpRequest request = HttpRequest.newBuilder(endpointBaseUri.resolve("/usermanager")).GET()
           .header("Accept", "application/json").build();
@@ -258,9 +258,8 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
   public void autoSaveUserManager() {
     if (appPersistence != null) {
       try {
-        appPersistence.saveUserManager(userManager);
         setUserManager(userManager);
-      } catch (IllegalStateException | IOException e) {
+      } catch (IllegalStateException e) {
         e.printStackTrace();
       }
     }

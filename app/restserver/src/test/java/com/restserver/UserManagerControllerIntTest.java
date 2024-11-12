@@ -1,5 +1,6 @@
 package com.restserver;
 
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -37,7 +38,7 @@ public class UserManagerControllerIntTest {
   private ObjectMapper objectMapper;
 
   @MockBean
-  private UserService userService; // Mock UserService instead of UserManager
+  private UserService userService;
 
   @MockBean
   private UserManager testUserManager;
@@ -49,6 +50,7 @@ public class UserManagerControllerIntTest {
    */
   @BeforeEach
   public void setUp() {
+
     testUserList = new ArrayList<>();
     testUserList.add(new User("testuser", 
         "Password123!", 
@@ -59,6 +61,8 @@ public class UserManagerControllerIntTest {
     when(userService.getUserManager()).thenReturn(testUserManager);
     // Mock UserManager to return the list of users
     when(testUserManager.getUsers()).thenReturn(testUserList);
+
+    doNothing().when(userService).autoSaveUserManager();
   }
 
   /**

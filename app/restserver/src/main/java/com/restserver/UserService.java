@@ -127,9 +127,14 @@ public class UserService {
     if (appPersistence != null) {
       try {
         appPersistence.saveUserManager(userManager);
+        System.out.println("User Manager was saved!");
       } catch (IllegalArgumentException | IOException e) {
         System.out.println("Could not save user manager");
       }
     }
+  }
+
+  public AppPersistence getAppPersistence() {
+    return appPersistence;
   }
 }

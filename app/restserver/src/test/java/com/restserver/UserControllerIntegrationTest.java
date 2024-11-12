@@ -1,6 +1,7 @@
 package com.restserver;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -51,6 +52,7 @@ public class UserControllerIntegrationTest {
    */
   @BeforeEach
   public void setUp() {
+
     AppPersistence appPersistence = new AppPersistence();
     objectMapper = appPersistence.getObjectMapper();
 
@@ -68,6 +70,8 @@ public class UserControllerIntegrationTest {
     // Mock the behavior for createUser and removeUser in userManager
     when(userManager.removeUser("TesterTest")).thenReturn(true);
     when(userService.createUser(any(User.class))).thenReturn(testUser);
+
+    doNothing().when(userService).autoSaveUserManager();
   }
 
   @Test
