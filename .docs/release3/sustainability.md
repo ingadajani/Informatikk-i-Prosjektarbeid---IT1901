@@ -1,6 +1,4 @@
-## Sustainability
-
-![SusAD for Reps&Records](images/SusAD.png)
+# Sustainability
 
 Reps&Records is an application designed to help users organize workout sessions, establish routines, boost motivation, and simplify workout planning. While its primary impact lies in the individual sustainability dimension, it also creates positive ripple effects across social and economic dimensions.
 
@@ -15,3 +13,5 @@ In terms of environmental impact, the application itself has minimal direct effe
 However, the applications' motivational aspect does come with potential downsides. Overtraining is a risk, especially if users are driven to exceed healthy limits based on their tracked data. Without proper technique or rest, some may experience injuries or even develop unhealthy relationships with exercise or food.
 
 From a technical perspective, we have committed to maintaining a clean and well-documented codebase, adhering to common conventions for both code structure and Git practices. We’ve integrated tools like SpotBugs and Checkstyle and thoroughly tested our code to minimize technical debt, facilitate collaboration, future development and bug fixing. Although the application currently uses JavaFX, the flexible codebase allows for easy updates, including a potential migration to native user interface frameworks like React Native, SwiftUI, or Kotlin in the future.
+
+![SusAD for Reps&Records](images/susAD.png) ![SusAD Table for Reps&Records](images/susADTable.png)
