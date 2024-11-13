@@ -23,7 +23,8 @@ We wanted to organize our development tasks to improve code quality and prevent 
 
 We all agreed on that it is easier to stay creative, motivated and ask eachother for help if we enjoy each other's company, so we completed a retrospective - taco evening where we reflected about the first release. We divided a table into four quadrants and used the four L´s: Liked, learned, lacked, longed for to visualize progression. 
 
-<img src="/Users/mirjamliodden/Desktop/MTDT/h24/IT1901/gr2425/docs/images/retrospectiveBefore.jpeg" width="400" height="200"> <img src="/Users/mirjamliodden/Desktop/MTDT/h24/IT1901/gr2425/docs/images/retrospectiveAfter.jpeg" width="400" height="200">
+<img src="images/retrospectiveBefore.jpeg" width="400" height="200"> 
+<img src="images/retrospectiveAfter.jpeg" width="400" height="200">
 
 After reflecting over the last period, we created a common vision/goal for the application Reps&Records. The product goal is set to be:
 
@@ -35,13 +36,15 @@ With all of the notes in front of us, we all got 3 dods each to color the ideas 
 
  After this first iteration, we did the same process once again. We chose new notes with important functionality - but not as crucial as the first ones. The ideas got prioritized in a decreasing order of dots, and got categorized as "nice to haves".
 
-<img src="/Users/mirjamliodden/Desktop/MTDT/h24/IT1901/gr2425/docs/images/prioritizedNotes.png" width="400" height="200"> <img src="/Users/mirjamliodden/Desktop/MTDT/h24/IT1901/gr2425/docs/images/productBacklog.jpeg" width="400" height="200"> 
+<img src="images/prioritizedNotes.png" width="400" height="200">
+
+<img src="images/productBacklog.jpeg" width="400" height="200"> 
 
 After writing individually, we discussed all of the ideas written down, and formulated them into user stories on the format:
 
 **“As [a user persona], I want [to perform this action] so that [I can accomplish this goal].”**
 
-<img src="/Users/mirjamliodden/Desktop/MTDT/h24/IT1901/gr2425/docs/images/sprintPlanning.jpeg" width="400" height="200"> 
+<img src="images/sprintPlanning.jpeg" width="400" height="200"> 
 
 Then we created a product backlog and chose the crucial ones to become a part of the next sprint with end 10. october 2024. These user stories is the foundation of the issueboard in GitLab. We decided that the green user stories in MIRO was the absolute minimum, but that we aimd for completing all of the user stories under "Current sprint". If tasks were completed, we agreed on focusing on formatting, testing and code quality rather than implementing more functionality.
 
