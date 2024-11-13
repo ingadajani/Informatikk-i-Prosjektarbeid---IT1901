@@ -1,5 +1,7 @@
 ## Sustainability
 
+![SusAD for Reps&Records](images/SusAD.png)
+
 Reps&Records is an application with purpose of organizing the users workoutsessions to enable training routins, increase motivation and simplify the planning process. Based on the Sustainability dimentions, we agreed in that the highest impact the application gives, is in the individual dimention. 
 
 Reps&Records is a tool that can increase the motivation of the user to work out. If the user does not work out on a aregular basis already, or uses the application to set their gym sessions in system, this motivation will probably lead to self improvement, feeling of mastery and improve the immune system. The user will also get more energized and efficient as a direct effect of exercising. This will propably lead to a healthier and longer life for the user. If the application leads more people to work out more often, then we have acchieved to use technology to fight against lifestyle diseases, that among others,  technology has caused. This will hopefully lead to a healthier and happier population, decrease the number of sick notices and hospitalizions. Now, the effects that is impacting the individual dimention also has a huge impact on the social dimention and the economical dimention. 
