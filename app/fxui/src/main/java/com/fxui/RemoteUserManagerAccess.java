@@ -76,11 +76,9 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
 
         userManager = objectMapper.readValue(response.body(), UserManager.class);
 
-      } catch (IOException e) {
-        throw new RuntimeException("Failed to parse UserManager from server response", e);
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt(); // Restore the interrupted status
-        throw new RuntimeException("Request to fetch UserManager was interrupted", e);
+      } catch (IOException | InterruptedException e) {
+
+        throw new RuntimeException("Failed to fetch UserManager from server", e);
       }
     }
     return userManager;
