@@ -61,21 +61,31 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
    */
   public UserManager getUserManager() throws RuntimeException {
     if (userManager == null) {
-      HttpRequest request = HttpRequest.newBuilder(endpointBaseUri.resolve("/usermanager")).GET()
-          .header("Accept", "application/json").build();
+      HttpRequest request = HttpRequest.newBuilder(endpointBaseUri.resolve("/usermanager"))
+              .GET()
+              .header("Accept", "application/json")
+              .build();
       try {
-
         HttpResponse<String> response = 
             httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
+        if (response.statusCode() != 200) {
+          throw new RuntimeException("Failed to fetch UserManager from server: HTTP status " 
+              + response.statusCode());
+        }
+
         userManager = objectMapper.readValue(response.body(), UserManager.class);
 
-      } catch (IOException | InterruptedException e) {
-        throw new RuntimeException("Failed to fetch UserManager from server", e);
+      } catch (IOException e) {
+        throw new RuntimeException("Failed to parse UserManager from server response", e);
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt(); // Restore the interrupted status
+        throw new RuntimeException("Request to fetch UserManager was interrupted", e);
       }
     }
     return userManager;
   }
+
 
   /**
    * Fetches all usernames from the remote server.
@@ -95,6 +105,7 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
       return objectMapper.readValue(response.body(), new TypeReference<List<String>>() {});
 
     } catch (IOException | InterruptedException e) {
+      e.printStackTrace();
       throw new RuntimeException("Failed to fetch usernames from server", e);
     }
   }
@@ -181,13 +192,12 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
   /**
    * Creates and saves Exercise for User on remote server .
    *
-   * @param username of the user to create exercise for
-   * @param exercise created for user
-   * @return the Exercise instance.
+   * @param user of the user to create exercise for
+   * @param exercise created for user.
    * @throws RuntimeException if the server responds with an unexpected status code or if there is a
    *         failure during the HTTP request.
    */
-  public Exercise createExerciseForUser(String username, Exercise exercise) {
+  public void addExerciseToUser(User user, Exercise exercise) {
     try {
 
       String json = objectMapper.writeValueAsString(exercise);
@@ -204,7 +214,12 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
         throw new RuntimeException("Unexpected response code: " + response.statusCode());
       }
 
-      return objectMapper.readValue(response.body(), Exercise.class);
+      User userToAddExercise = userManager.getUsers().stream()
+          .filter(u -> u.getUsername().equals(username)).findAny().orElseThrow();
+      userToAddExercise.addExercise(exercise);
+
+      autoSaveUserManager();
+
     } catch (IOException | InterruptedException e) {
       throw new RuntimeException("Failed to create exercise for user on server", e);
     }
@@ -258,7 +273,11 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
           
       HttpResponse<String> response = 
           httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-                
+      
+      User userToAddWorkout = userManager.getUsers().stream()
+          .filter(u -> u.getUsername().equals(user.getUsername())).findAny().orElseThrow();
+      userToAddWorkout.addSession(workoutSession);
+      
       autoSaveUserManager();
 
       if (response.statusCode() != 201) {

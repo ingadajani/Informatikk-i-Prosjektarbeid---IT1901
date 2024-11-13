@@ -3,6 +3,7 @@ package com.restserver;
 import com.core.User;
 import com.core.WorkoutSession;
 import java.util.List;
+import java.util.NoSuchElementException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -38,10 +39,15 @@ public class WorkoutSessionController {
   public ResponseEntity<WorkoutSession> addWorkoutSession(@PathVariable String username,
       @RequestBody WorkoutSession workoutSession) {
 
-    System.out.println("Recived HTTP Request");
-    workoutSessionService.addWorkoutSession(username, workoutSession);
-    userService.autoSaveUserManager();
-    return new ResponseEntity<>(workoutSession, HttpStatus.CREATED);
+    try {
+
+      workoutSessionService.addWorkoutSession(username, workoutSession);
+      userService.autoSaveUserManager();
+      
+      return new ResponseEntity<>(workoutSession, HttpStatus.CREATED);
+    } catch (NoSuchElementException e) {
+      return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+    }
   }
 
   /**

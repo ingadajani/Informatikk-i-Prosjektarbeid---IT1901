@@ -163,7 +163,11 @@ public class User {
 
     for (WorkoutSession session : workoutList) {
       if (comparator.compare(session, wsession) == 0) {
-        throw new IllegalArgumentException("Workout Sessions can not have the same name");
+        System.out.println(session.getDate());
+        System.out.println(wsession.getDate());
+        throw new IllegalArgumentException(
+          "Workout Sessions can not have the same name, session1: " 
+            + wsession.getDate() + " session2: " + session.getDate());
       }
     }
 

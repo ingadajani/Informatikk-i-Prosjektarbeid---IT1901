@@ -9,8 +9,8 @@
   <name>app</name>
 
   <properties>
-        <jackson.version>2.14.0-rc2</jackson.version>
-        <org.junit.version>5.7.0</org.junit.version>
+        <jackson.version>2.15.2</jackson.version>
+        <org.junit.version>5.11.3</org.junit.version>
         <spotbugs.annotations.version>4.8.6</spotbugs.annotations.version>
         <skipUiTests>false</skipUiTests>
         <headlessTests>false</headlessTests>

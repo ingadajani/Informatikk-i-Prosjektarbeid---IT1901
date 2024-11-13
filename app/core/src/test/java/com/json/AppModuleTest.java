@@ -152,42 +152,42 @@ public class AppModuleTest {
 
   @Test
   public void testDeserializers() {
-      // JSON string representing a User object
-      String userJson = "{"
-          + "\"username\": \"milospi\","
-          + "\"password\": \"Voff123!\","
-          + "\"eMail\": \"mp@gmail.com\","
-          + "\"fullName\": \"mp mp\","
-          + "\"workoutList\": [{"
-          + "    \"name\": \"Mid day Workout\","
-          + "    \"type\": \"STRENGTH\","
-          + "    \"intensity\": \"HIGH\","
-          + "    \"date\": \"2023-10-05T10:10\","
-          + "    \"sessionDurationTime\":\"00:00\","
-          + "    \"exerciseList\": [{"
-          + "        \"exerciseName\": \"Benchpress\","
-          + "        \"purpose\": \"CHEST\","
-          + "        \"mechanics\": \"COMPOUND\","
-          + "        \"force\": \"PUSH\","
-          + "        \"workoutSets\": [{"
-          + "            \"setNumber\": 1,"
-          + "            \"kilosLifted\": 50,"
-          + "            \"reps\": 10"
-          + "        }, {"
-          + "            \"setNumber\": 2,"
-          + "            \"kilosLifted\": 80,"
-          + "            \"reps\": 8"
-          + "        }],"
-          + "        \"warmupSets\":[]"
-          + "    }]"
-          + "}],"
-          + "\"exerciseDatabase\": [{"
-          + "      \"exerciseName\": \"Benchpress\","
-          + "      \"purpose\": \"CHEST\","
-          + "      \"mechanics\": \"COMPOUND\","
-          + "      \"force\": \"PUSH\""
-          + "    }]"
-          + "}";
+    // JSON string representing a User object
+    String userJson = "{"
+        + "\"username\": \"milospi\","
+        + "\"password\": \"Voff123!\","
+        + "\"eMail\": \"mp@gmail.com\","
+        + "\"fullName\": \"mp mp\","
+        + "\"workoutList\": [{"
+        + "    \"name\": \"Mid day Workout\","
+        + "    \"type\": \"STRENGTH\","
+        + "    \"intensity\": \"HIGH\","
+        + "    \"date\": \"2023-10-05T10:10\","
+        + "    \"sessionDurationTime\":\"00:00\","
+        + "    \"exerciseList\": [{"
+        + "        \"exerciseName\": \"Benchpress\","
+        + "        \"purpose\": \"CHEST\","
+        + "        \"mechanics\": \"COMPOUND\","
+        + "        \"force\": \"PUSH\","
+        + "        \"workoutSets\": [{"
+        + "            \"setNumber\": 1,"
+        + "            \"kilosLifted\": 50,"
+        + "            \"reps\": 10"
+        + "        }, {"
+        + "            \"setNumber\": 2,"
+        + "            \"kilosLifted\": 80,"
+        + "            \"reps\": 8"
+        + "        }],"
+        + "        \"warmupSets\":[]"
+        + "    }]"
+        + "}],"
+        + "\"exerciseDatabase\": [{"
+        + "      \"exerciseName\": \"Benchpress\","
+        + "      \"purpose\": \"CHEST\","
+        + "      \"mechanics\": \"COMPOUND\","
+        + "      \"force\": \"PUSH\""
+        + "    }]"
+        + "}";
 
 
     try {
@@ -379,14 +379,14 @@ public class AppModuleTest {
 
       // First user assertions (milospi)
       User user1 = users[0];
-      assertEquals("milospi" , user1.getUsername());
+      assertEquals("milospi", user1.getUsername());
       assertEquals("MipMip00!", user1.getPassword());
       assertEquals("mp@gmail.com", user1.getEmail());
       assertEquals("Mil Pil", user1.getFullName());
 
       // Assert that user1 has two workout sessions
       List<WorkoutSession> sessions1 = user1.getSessions();
-      assertEquals(2, sessions1.size() );
+      assertEquals(2, sessions1.size());
 
       // First session
       WorkoutSession session1 = sessions1.get(0);

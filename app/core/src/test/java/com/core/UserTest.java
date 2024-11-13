@@ -1,30 +1,40 @@
 package com.core;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.NoSuchElementException;
-
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 import com.core.enums.Force;
 import com.core.enums.Mechanics;
 import com.core.enums.Purpose;
 import com.core.enums.Type;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.NoSuchElementException;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
+/**
+ * Test user class.
+ */
 public class UserTest {
 
   private static UserManager userManager;
   private static User testUser;
 
+  /**
+   * Sets up test environment.
+   */
   @BeforeEach
   public void setUp() {
     userManager = new UserManager();
-    testUser = new User("Test", "Test123!", "Test Testing", "Test@Testing.com", userManager.getExerciseDatabase());
+    testUser = 
+          new User("Test", 
+          "Test123!", 
+          "Test Testing", 
+          "Test@Testing.com", 
+          userManager.getExerciseDatabase());
   }
 
   @Test
@@ -48,8 +58,10 @@ public class UserTest {
 
   @Test
   public void testAddSameWorkout() {
-    WorkoutSession session1 = new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
-    WorkoutSession session2 = new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
+    WorkoutSession session1 = 
+        new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
+    WorkoutSession session2 = 
+        new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
 
     assertDoesNotThrow(() -> testUser.addSession(session1));
 
@@ -58,7 +70,8 @@ public class UserTest {
 
   @Test
   public void testRemoveWorkout() {
-    WorkoutSession session1 = new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
+    WorkoutSession session1 = 
+        new WorkoutSession("Evening Workout", null, null, LocalDateTime.now());
     testUser.addSession(session1);
     assertEquals(1, testUser.getSessions().size());
 
@@ -69,7 +82,8 @@ public class UserTest {
 
   @Test
   public void testDefensiveConstructorWorkout() {
-    WorkoutSession session1 = new WorkoutSession("Evening Workout", Type.STRENGTH, null, LocalDateTime.now());
+    WorkoutSession session1 = 
+        new WorkoutSession("Evening Workout", Type.STRENGTH, null, LocalDateTime.now());
     WorkoutSessionExercise exercise =
         new WorkoutSessionExercise("Bench Press", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
     session1.addExerciseToWorkout(exercise);
@@ -84,7 +98,8 @@ public class UserTest {
 
   @Test
   public void testRemoveExerciseFromWorkout() {
-    WorkoutSession session1 = new WorkoutSession("Evening Workout", Type.STRENGTH, null, LocalDateTime.now());
+    WorkoutSession session1 = 
+        new WorkoutSession("Evening Workout", Type.STRENGTH, null, LocalDateTime.now());
     WorkoutSessionExercise exercise =
         new WorkoutSessionExercise("Bench Press", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
 
@@ -95,7 +110,8 @@ public class UserTest {
     assertEquals(0, session1.getExerciseList().size());
 
     assertThrows(NoSuchElementException.class,
-        () -> session1.removeExerciseFromWorkout(new WorkoutSessionExercise("Not Bench Press", null, null, null)));
+        () -> session1.removeExerciseFromWorkout(
+          new WorkoutSessionExercise("Not Bench Press", null, null, null)));
   }
 
   @Test
@@ -115,8 +131,10 @@ public class UserTest {
     exercise.setWorkoutSets(workoutSets);
     assertEquals(3, exercise.getWorkoutSets().size());
 
-    assertThrows(NoSuchElementException.class, () -> exercise.removeWarmuptSet(new WorkoutSet(30, 8)));
-    assertThrows(NoSuchElementException.class, () -> exercise.removeWorkoutSet(new WorkoutSet(30, 8)));
+    assertThrows(NoSuchElementException.class, 
+        () -> exercise.removeWarmuptSet(new WorkoutSet(30, 8)));
+    assertThrows(NoSuchElementException.class, 
+        () -> exercise.removeWorkoutSet(new WorkoutSet(30, 8)));
 
     exercise.removeWarmuptSet(set3);
     assertEquals(2, exercise.getWarmupSets().size());

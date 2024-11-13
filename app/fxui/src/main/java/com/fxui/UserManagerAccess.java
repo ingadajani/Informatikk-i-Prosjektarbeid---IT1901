@@ -1,5 +1,6 @@
 package com.fxui;
 
+import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
@@ -86,4 +87,12 @@ public interface UserManagerAccess {
    * @param workoutSession session to add.
    */
   public void addWorkoutSessionToUser(User user, WorkoutSession workoutSession);
+
+  /**
+   * Creates and saves Exercise for User.
+   *
+   * @param user of the user to create exercise for
+   * @param exercise created for user
+   */
+  public void addExerciseToUser(User user, Exercise exercise);
 }

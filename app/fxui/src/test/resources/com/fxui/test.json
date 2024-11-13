@@ -8,8 +8,8 @@
       "name" : "New Test Workout",
       "type" : "STRENGTH",
       "intensity" : "HIGH",
-      "date" : "2024-11-12T15:12",
-      "sessionDurationTime" : "00:00:03",
+      "date" : "2024-11-13T15:50",
+      "sessionDurationTime" : "00:00",
       "exerciseList" : [ ]
     } ],
     "exerciseDatabase" : [ {
