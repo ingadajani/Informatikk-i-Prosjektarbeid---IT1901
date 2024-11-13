@@ -64,10 +64,9 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
       HttpRequest request = HttpRequest.newBuilder(endpointBaseUri.resolve("/usermanager")).GET()
           .header("Accept", "application/json").build();
       try {
-
         HttpResponse<String> response = 
             httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
+        
         userManager = objectMapper.readValue(response.body(), UserManager.class);
 
       } catch (IOException | InterruptedException e) {
@@ -76,7 +75,6 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
     }
     return userManager;
   }
-
   /**
    * Fetches all usernames from the remote server.
 
@@ -108,19 +106,27 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
    *         request or response parsing.
    */
   public User getUserByUsername(String username) {
-    HttpRequest request = 
-        HttpRequest.newBuilder(endpointBaseUri.resolve("/api/users/" + username)).GET()
-        .header("Accept", "application/json").build();
+    URI uri = endpointBaseUri.resolve("/api/users/" + username);
+    
+    HttpRequest request = HttpRequest.newBuilder(uri)
+        .GET()
+        .header("Accept", "application/json")
+        .build();
 
     try {
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-      HttpResponse<String> response = 
-          httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-      return objectMapper.readValue(response.body(), User.class);
-
+        if (response.body() == null) {
+            throw new RuntimeException("Response body is null");
+        }
+        
+        try {
+            return objectMapper.readValue(response.body(), User.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to parse user JSON", e);
+        }
     } catch (IOException | InterruptedException e) {
-      throw new RuntimeException("Failed to fetch user from server", e);
+        throw new RuntimeException("Failed to fetch user from server", e);
     }
   }
 
@@ -277,5 +283,6 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
     this.appPersistence = appPersistence;
     this.objectMapper = appPersistence.getObjectMapper();
   }
+
 
 }
