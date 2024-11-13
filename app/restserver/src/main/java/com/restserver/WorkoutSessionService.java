@@ -34,9 +34,10 @@ public class WorkoutSessionService {
 
    * @param workoutSession workout session.
    */
-  public void addWorkoutSession(WorkoutSession workoutSession) {
+  public void addWorkoutSession(String username, WorkoutSession workoutSession) 
+      throws IllegalArgumentException, IllegalStateException {
     if (currentUser == null) {
-      throw new IllegalStateException("User must be set before attempting to add a session");
+      throw new IllegalStateException("User must be set before retrieving all sessions");
     }
     currentUser.addSession(workoutSession);
   }

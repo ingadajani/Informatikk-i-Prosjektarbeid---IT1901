@@ -57,7 +57,7 @@ public class WOSServiceIntegrationTest {
 
     WorkoutSession newSession = 
         new WorkoutSession("New Session", Type.STRENGTH, Intensity.MEDIUM, LocalDateTime.now());
-    workoutSessionService.addWorkoutSession(newSession);
+    workoutSessionService.addWorkoutSession(mockUser.getUsername(), newSession);
 
     verify(mockUser, times(1)).addSession(newSession);
   }
@@ -65,7 +65,7 @@ public class WOSServiceIntegrationTest {
   @Test
   public void testAddWorkoutSessionWithoutUserThrowsException() {
     assertThrows(IllegalStateException.class, 
-        () -> workoutSessionService.addWorkoutSession(mockSession));
+        () -> workoutSessionService.addWorkoutSession(mockUser.getUsername(), mockSession));
   }
 
   @Test

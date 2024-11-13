@@ -61,6 +61,11 @@ public class UserService {
     userManager.addUser(user);
   }
 
+  /**
+   * Sets the user manager and saves it.
+
+   * @param userManager usermanager.
+   */
   public void setUserManager(UserManager userManager) {
     this.userManager = userManager;
   }
@@ -82,7 +87,7 @@ public class UserService {
    * @param username username to find.
    * @return user.
    */
-  public User getUserByUsername(String username) {
+  public User getUserByUsername(String username) throws NoSuchElementException {
     return userManager.getUsers().stream()
         .filter((u) -> u.getUsername().equals(username))
         .findAny()

@@ -3,6 +3,7 @@ package com.json;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
@@ -54,21 +55,31 @@ public class AppPersistenceTest {
 
     WorkoutSet workoutSet3 = new WorkoutSet(100, 5);
     WorkoutSessionExercise exercise2 =
-        new WorkoutSessionExercise("Incline Benchpress", Purpose.CHEST, Mechanics.COMPOUND, Force.PUSH);
+        new WorkoutSessionExercise("Incline Benchpress", 
+            Purpose.CHEST, 
+            Mechanics.COMPOUND, 
+            Force.PUSH);
     exercise2.addWorkoutSet(workoutSet3);
     exercise2.addWarmupSet(workoutSet3);
 
     WorkoutSession session1 =
-        new WorkoutSession("Early Morning Workout", Type.STRENGTH, Intensity.HIGH, LocalDateTime.now());
+        new WorkoutSession("Early Morning Workout", 
+            Type.STRENGTH, 
+            Intensity.HIGH, 
+            LocalDateTime.now());
 
     WorkoutSession session2 =
-        new WorkoutSession("Late Workout", Type.STRENGTH, Intensity.HIGH, LocalDateTime.of(2023, 10, 5, 10, 10));
+        new WorkoutSession("Late Workout", 
+            Type.STRENGTH, 
+            Intensity.HIGH, 
+            LocalDateTime.of(2023, 10, 5, 10, 10));
 
     session2.addExerciseToWorkout(exercise2);
     session1.addExerciseToWorkout(exercise1);
     session1.addExerciseToWorkout(exercise2);
 
-    User user1 = userManager.createNewUser("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
+    User user1 = 
+        userManager.createNewUser("chripaul", "Voff123!", "christoffer p", "chris@gmail.com");
 
     user1.addSession(session1);
     user1.addSession(session2);
@@ -88,6 +99,9 @@ public class AppPersistenceTest {
 
   }
 
+  /**
+   * Remove temp files.
+   */
   @AfterEach
   public void initialize() {
 
