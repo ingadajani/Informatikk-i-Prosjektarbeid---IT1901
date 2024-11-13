@@ -40,12 +40,14 @@ public class WorkoutSessionController {
       @RequestBody WorkoutSession workoutSession) {
 
     try {
+      User user = userService.getUserByUsername(username);
+      workoutSessionService.setCurrentUser(user);
 
       workoutSessionService.addWorkoutSession(username, workoutSession);
       userService.autoSaveUserManager();
       
       return new ResponseEntity<>(workoutSession, HttpStatus.CREATED);
-    } catch (NoSuchElementException e) {
+    } catch (NoSuchElementException | IllegalArgumentException | IllegalStateException e) {
       return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
   }

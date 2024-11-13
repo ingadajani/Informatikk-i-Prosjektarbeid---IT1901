@@ -127,19 +127,20 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
         .build();
 
     try {
-        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+      HttpResponse<String> response = 
+          httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-        if (response.body() == null) {
-            throw new RuntimeException("Response body is null");
-        }
-        
-        try {
-            return objectMapper.readValue(response.body(), User.class);
-        } catch (Exception e) {
-            throw new RuntimeException("Failed to parse user JSON", e);
-        }
+      if (response.body() == null) {
+        throw new RuntimeException("Response body is null");
+      }
+      
+      try {
+        return objectMapper.readValue(response.body(), User.class);
+      } catch (Exception e) {
+        throw new RuntimeException("Failed to parse user JSON", e);
+      }
     } catch (IOException | InterruptedException e) {
-        throw new RuntimeException("Failed to fetch user from server", e);
+      throw new RuntimeException("Failed to fetch user from server", e);
     }
   }
 
@@ -211,7 +212,8 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
       String json = objectMapper.writeValueAsString(exercise);
 
       HttpRequest request = 
-          HttpRequest.newBuilder(endpointBaseUri.resolve("/api/users/" + username + "/exercises"))
+          HttpRequest
+          .newBuilder(endpointBaseUri.resolve("/api/users/" + user.getUsername() + "/exercises"))
           .header("Content-Type", "application/json")
           .POST(HttpRequest.BodyPublishers.ofString(json)).build();
 
@@ -223,39 +225,14 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
       }
 
       User userToAddExercise = userManager.getUsers().stream()
-          .filter(u -> u.getUsername().equals(username)).findAny().orElseThrow();
+          .filter(u -> u.getUsername().equals(user.getUsername())).findAny().orElseThrow();
       userToAddExercise.addExercise(exercise);
 
       autoSaveUserManager();
 
     } catch (IOException | InterruptedException e) {
+      e.printStackTrace();
       throw new RuntimeException("Failed to create exercise for user on server", e);
-    }
-  }
-
-  /**
-   * Deletes User from server.
-
-   * @param username the username of the user to delete.
-   * @throws RuntimeException if there is an error when deleting the user.
-   *         Or if the server response is not as expected
-   */
-  public void deleteUser(String username) {
-
-    HttpRequest request = 
-        HttpRequest.newBuilder(endpointBaseUri.resolve("/api/users/" + username)).DELETE().build();
-
-    try {
-
-      HttpResponse<String> response = 
-          httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-
-      if (response.statusCode() != 204) {
-        throw new RuntimeException("Failed to delete user from server, status code: "
-          + response.statusCode());
-      }
-    } catch (IOException | InterruptedException e) {
-      throw new RuntimeException("Failed to delete user from server", e);
     }
   }
 
