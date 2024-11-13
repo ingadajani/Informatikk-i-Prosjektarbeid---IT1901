@@ -101,7 +101,7 @@ public class ExerciseListController {
 
   /**
    * Method for loading all exercises.
-   * 
+
    * @return exercise database
    */
 

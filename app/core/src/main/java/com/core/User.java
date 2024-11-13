@@ -2,15 +2,16 @@ package com.core;
 
 import com.core.comparators.ExerciseComparator;
 import com.core.comparators.WorkoutSessionComparator;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.time.LocalDate;
-
 
 /**
- * User Class. A user has a username and password. A user also has an email and a full name. A user
- * has a workout list that includes all the workout sessions and an exercise database that can be
+ * User Class. A user has a username and password. A user also has an email and
+ * a full name. A user
+ * has a workout list that includes all the workout sessions and an exercise
+ * database that can be
  * modified.
  */
 public class User {
@@ -25,14 +26,18 @@ public class User {
 
   /**
    * Constructor initialization of a user object.
-   * 
-   * @param username username.
-   * @param password password.
-   * @param fullName fullname.
-   * @param eMail email address,
+
+   * @param username         username.
+   * @param password         password.
+   * @param fullName         fullname.
+   * @param eMail            email address,
    * @param exerciseDatabase exercise database.
    */
-  public User(String username, String password, String fullName, String eMail, List<Exercise> exerciseDatabase) {
+  public User(String username,
+      String password, 
+      String fullName, 
+      String eMail,
+      List<Exercise> exerciseDatabase) {
     this.username = username;
     this.password = password;
     this.eMail = eMail;
@@ -40,11 +45,15 @@ public class User {
     this.exerciseDatabase = exerciseDatabase;
   }
 
-  public User() {}
+  /**
+   * Empty Constructor for Serialization.
+   */
+  public User() {
+  }
 
   /**
    * Defensive copy constructor for User.
-   * 
+
    * @param user a user object.
    */
   public User(User user) {
@@ -57,9 +66,10 @@ public class User {
   }
 
   /**
-   * Collects workout data for last 30 days, makes and returns HashMap with date as key and workout
+   * Collects workout data for last 30 days, makes and returns HashMap with date
+   * as key and workout
    * duration as value.
-   * 
+
    * @return workoutData object
    */
   public HashMap<LocalDate, Integer> getLast30DaysWorkouts() {
@@ -92,7 +102,7 @@ public class User {
 
   /**
    * Sets a user's password. Password must be a valid password to be set.
-   * 
+
    * @param password valid password.
    */
   public void setPassword(String password) {
@@ -105,7 +115,7 @@ public class User {
 
   /**
    * Setter method for eMail field.
-   * 
+
    * @param eMail eMail.
    */
   public void setEMail(String eMail) {
@@ -122,9 +132,10 @@ public class User {
 
   /**
    * Method that adds exercises to a users exercise database.
-   * 
+
    * @param exercise is an exercise object.
-   * @throws IllegalArgumentException if the exercise already exists in the database
+   * @throws IllegalArgumentException if the exercise already exists in the
+   *                                  database
    * 
    */
 
@@ -142,23 +153,26 @@ public class User {
 
   /**
    * Method that adds Workout Sessions to the users database.
-   * 
+
    * @param wsession workout session.
-   * @throws IllegalArgumentException if an existing workout session has the same name
+   * @throws IllegalArgumentException if an existing workout session has the same
+   *                                  name
    */
   public void addSession(WorkoutSession wsession) throws IllegalArgumentException {
     WorkoutSessionComparator comparator = new WorkoutSessionComparator();
 
     for (WorkoutSession session : workoutList) {
       if (comparator.compare(session, wsession) == 0) {
-        throw new IllegalArgumentException("Workout Sessions can not have the same name");
+        System.out.println(session.getDate());
+        System.out.println(wsession.getDate());
+        throw new IllegalArgumentException(
+          "Workout Sessions can not have the same name, session1: " 
+            + wsession.getDate() + " session2: " + session.getDate());
       }
     }
 
     workoutList.add(wsession);
   }
-
-
 
   public void setWorkoutList(List<WorkoutSession> workoutList) {
     this.workoutList = workoutList;
@@ -166,7 +180,7 @@ public class User {
 
   /**
    * Removes a workoutsession from the user's workout list.
-   * 
+
    * @param wsession workout session
    */
   public void removeWorkout(WorkoutSession wsession) {

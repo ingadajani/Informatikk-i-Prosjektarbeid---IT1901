@@ -8,6 +8,7 @@ import com.core.enums.Type;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import javafx.scene.control.DialogPane;
 import javafx.stage.Stage;
@@ -22,16 +23,22 @@ import org.testfx.framework.junit5.Start;
  */
 public class NewWorkoutDataTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
-    Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+    Path testFilePath = Paths.get("src/test/resources/com/fxui/test.json");
     appPersistence.setTestFile(testFilePath);
 
     UserManager userManager = appPersistence.loadUserManager();
@@ -45,7 +52,9 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
     // Resetting the workout session list for each test
     UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
+        .filter(
+          (u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername()))
+        .findFirst().get()
         .setWorkoutList(new ArrayList<>());
 
     LoadPage.loadPage("newWorkoutData");
@@ -79,9 +88,14 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
     clickOn("#closeAndSaveButton");
 
-    assertEquals("New Test Workout", UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
-    assertEquals(Type.STRENGTH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
-    assertEquals(Intensity.HIGH, UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
+    assertEquals("New Test Workout", 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getName());
+
+    assertEquals(Type.STRENGTH, 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getType());
+        
+    assertEquals(Intensity.HIGH, 
+        UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getIntensity());
 
   }
 

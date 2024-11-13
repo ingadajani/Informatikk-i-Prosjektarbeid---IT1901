@@ -9,11 +9,20 @@ public class WorkoutSet {
   private int kilosLifted;
   private int reps;
 
+  /**
+   * Constructor for instantiating a new workout set.
+
+   * @param kilosLifted kilos.
+   * @param reps reps.
+   */
   public WorkoutSet(int kilosLifted, int reps) {
     this.kilosLifted = kilosLifted;
     this.reps = reps;
   }
 
+  /**
+   * Empty constructor for serialization.
+   */
   public WorkoutSet() {}
 
   public void setSetNumber(int setNumber) {
@@ -26,14 +35,6 @@ public class WorkoutSet {
 
   public void setReps(int reps) {
     this.reps = reps;
-  }
-
-  public void changeKg(int newKg) {
-    this.kilosLifted = newKg;
-  }
-
-  public void changeReps(int newReps) {
-    this.reps = newReps;
   }
 
   public int getKilos() {

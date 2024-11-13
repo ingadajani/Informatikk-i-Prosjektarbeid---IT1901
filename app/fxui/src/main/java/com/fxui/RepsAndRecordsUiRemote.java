@@ -47,9 +47,6 @@ public class RepsAndRecordsUiRemote extends Application {
       holder = UserManagerAccessProvider.getInstance();
     }
 
-    this.appPersistence = holder.getAppPersistence();
-    appPersistence.setSaveFile("restserver-users.json");
-
     holder.setUserManager(getInitialUserManager());
 
     // Can uncomment this if we want to add a shutdown hook save functionality
@@ -64,24 +61,30 @@ public class RepsAndRecordsUiRemote extends Application {
 
   private void initScene(Stage stage) throws IOException {
     scene = new Scene(loadFxml("login"), 320, 568);
-    scene.getStylesheets().add(RepsAndRecordsUiRemote.class.getResource("styles.css").toExternalForm());
+    scene.getStylesheets()
+        .add(RepsAndRecordsUiRemote.class.getResource("styles.css").toExternalForm());
     stage.setScene(scene);
   }
 
-  // Bruker denne metoden for å bytte mellom scene's
+  /**
+   * Used for switching between scenes.
 
+   * @param fxml fxml file.
+   * @throws IOException if fxml file is not found.
+   */
   public static void setRoot(String fxml) throws IOException {
     scene.setRoot(loadFxml(fxml));
   }
 
   private static Parent loadFxml(String fxml) throws IOException {
-    FXMLLoader fxmlLoader = new FXMLLoader(RepsAndRecordsUiRemote.class.getResource(fxml + ".fxml"));
+    FXMLLoader fxmlLoader = 
+        new FXMLLoader(RepsAndRecordsUiRemote.class.getResource(fxml + ".fxml"));
     return fxmlLoader.load();
   }
 
   /**
    * Method for setting up test environment.
-   * 
+
    * @param appPersistence the app persistence.
    * @param userManager the provided user manager.
    */
@@ -102,6 +105,16 @@ public class RepsAndRecordsUiRemote extends Application {
       }
     }
 
+    if (userManager == null) {
+      try {
+        userManager = UserManagerAccessProvider.getInstance().getUserManager();
+        System.out.println("Loaded user manager from server.");
+      } catch (RuntimeException e) {
+        e.printStackTrace();
+        System.out.println("Could not load the user manager from the server.");
+      }
+    }
+
     // If data was not loaded, create a new user manager.
 
     if (userManager == null) {
@@ -111,6 +124,11 @@ public class RepsAndRecordsUiRemote extends Application {
     return userManager;
   }
 
+  /**
+   * Launches the remoteapp version.
+
+   * @param args args.
+   */
   public static void main(String[] args) {
     launch();
   }

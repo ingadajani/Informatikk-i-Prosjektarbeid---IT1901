@@ -16,6 +16,9 @@ public class UserManagerTest {
   private static UserManager userManager;
   private static User testingUser;
 
+  /**
+   * Set up test environment.
+   */
   @BeforeAll
   public static void setUp() {
     userManager = new UserManager();
@@ -62,7 +65,8 @@ public class UserManagerTest {
 
     User testUser = userManager.createNewUser("test1", "Test123!", null, "test@gmail.com");
 
-    assertThrows(IllegalArgumentException.class, () -> userManager.createNewUser("test1", "Test123!", null, null));
+    assertThrows(IllegalArgumentException.class, 
+        () -> userManager.createNewUser("test1", "Test123!", null, null));
 
     // Attempting to login with wrong password gives false
 
@@ -98,7 +102,8 @@ public class UserManagerTest {
 
     // Attempting to add an existing exercise throws an error, they are compared by name
 
-    assertThrows(IllegalArgumentException.class, () -> testingUser.addExercise(new Exercise("test", null, null, null)));
+    assertThrows(IllegalArgumentException.class, 
+        () -> testingUser.addExercise(new Exercise("test", null, null, null)));
   }
 
 }

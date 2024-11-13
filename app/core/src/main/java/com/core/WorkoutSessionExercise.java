@@ -21,6 +21,14 @@ public class WorkoutSessionExercise extends Exercise {
   @JsonSerialize(using = WorkoutSetSerializer.class)
   private List<WorkoutSet> warmupSets = new ArrayList<>();
 
+  /**
+   * Constructor for creating a new workout session exercise.
+
+   * @param exerciseName name.
+   * @param purpose purpose.
+   * @param mechanics mechanics.
+   * @param force force.
+   */
   public WorkoutSessionExercise(String exerciseName, 
       Purpose purpose, 
       Mechanics mechanics, 
@@ -40,6 +48,9 @@ public class WorkoutSessionExercise extends Exercise {
           exercise.getForce());
   }
 
+  /**
+   * Empty constructor for serialization.
+   */
   public WorkoutSessionExercise() {}
 
   /**
@@ -58,6 +69,11 @@ public class WorkoutSessionExercise extends Exercise {
     return workoutSets;
   }
 
+  /**
+   * Adds a set to the exercise.
+
+   * @param workoutSet workout set.
+   */
   public void addWorkoutSet(WorkoutSet workoutSet) {
     workoutSet.setSetNumber(workoutSets.size() + 1);
     workoutSets.add(workoutSet);
@@ -93,6 +109,11 @@ public class WorkoutSessionExercise extends Exercise {
     return warmupSets;
   }
 
+  /**
+   * Adds a warmup set to the exercise.
+
+   * @param warmupSet warmup set.
+   */
   public void addWarmupSet(WorkoutSet warmupSet) {
     warmupSet.setSetNumber(warmupSets.size() + 1);
     warmupSets.add(warmupSet);

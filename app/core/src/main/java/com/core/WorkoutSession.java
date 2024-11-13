@@ -2,7 +2,6 @@ package com.core;
 
 import com.core.enums.Intensity;
 import com.core.enums.Type;
-
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -25,7 +24,7 @@ public class WorkoutSession {
 
   /**
    * Constructor for a new Workout Session.
-   * 
+
    * @param name workout name
    * @param type type of workout
    * @param intensity intensity of workout
@@ -40,7 +39,7 @@ public class WorkoutSession {
 
   /**
    * Defensive copy constructor for WorkoutSession.
-   * 
+
    * @param workoutSession workout session object.
    */
   public WorkoutSession(WorkoutSession workoutSession) {
@@ -56,6 +55,9 @@ public class WorkoutSession {
     }
   }
 
+  /**
+   * Empty constructor for serialization.
+   */
   public WorkoutSession() {}
 
   public void setName(String name) {
@@ -82,13 +84,18 @@ public class WorkoutSession {
     this.sessionDurationTime = duration;
   }
 
+  /**
+   * Adds a workout exercise to the session.
+
+   * @param exercise exercise to be added.
+   */
   public void addExerciseToWorkout(WorkoutSessionExercise exercise) {
     exerciseList.add(exercise);
   }
 
   /**
    * Removes an exercise from the workout session.
-   * 
+
    * @param exercise exercise
    * @throws NoSuchElementException if no such exercise exists.
    */
@@ -124,6 +131,11 @@ public class WorkoutSession {
     return this.sessionDurationTime;
   }
 
+  /**
+   * Gets the session time for the current session.
+
+   * @return total time a user has spent on the session.
+   */
   public Duration getDuration() {
     LocalTime startTime = LocalTime.of(0, 0, 0);
     LocalTime nowTime = sessionDurationTime;

@@ -4,6 +4,7 @@ import com.core.UserManager;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
@@ -18,16 +19,22 @@ import org.testfx.framework.junit5.Start;
  */
 public class MainPageTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
-    Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+    Path testFilePath = Paths.get("src/test/resources/com/fxui/test.json");
     appPersistence.setTestFile(testFilePath);
 
     UserManager userManager = appPersistence.loadUserManager();
@@ -41,8 +48,11 @@ public class MainPageTest extends ApplicationTest {
 
     // Resetting the exercise database for the user between tests
     UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
-        .filter((u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername())).findFirst().get()
-        .setExercises(UserManagerAccessProvider.getInstance().getUserManager().getExerciseDatabase());
+        .filter(
+            (u) -> u.getUsername().equals(UserManagerAccessProvider.getInstance().getUsername()))
+        .findFirst().get()
+        .setExercises(
+          UserManagerAccessProvider.getInstance().getUserManager().getExerciseDatabase());
 
     LoadPage.loadPage("mainPage");
   }

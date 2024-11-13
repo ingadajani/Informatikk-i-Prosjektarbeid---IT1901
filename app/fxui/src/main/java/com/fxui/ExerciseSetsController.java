@@ -45,8 +45,11 @@ public class ExerciseSetsController {
   @FXML
   public void initialize() {
 
-    warmupListView.prefHeightProperty().bind(Bindings.size(warmupListView.getItems()).multiply(60));
-    worksetListView.prefHeightProperty().bind(Bindings.size(worksetListView.getItems()).multiply(60));
+    warmupListView.prefHeightProperty()
+        .bind(Bindings.size(warmupListView.getItems()).multiply(60));
+
+    worksetListView.prefHeightProperty()
+        .bind(Bindings.size(worksetListView.getItems()).multiply(60));
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
@@ -108,7 +111,14 @@ public class ExerciseSetsController {
     stage.close();
   }
 
-  // METODER
+  /**
+   * Sets the exercise label.
+
+   * @param name exercise name.
+   */
+  public void setExerciseName(String name) {
+    this.exerciseLabel.setText(name);
+  }
 
   private void startClock() { // Denne metoden er lik som i [NewWorkoutController]
     Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
@@ -125,10 +135,12 @@ public class ExerciseSetsController {
   }
 
   private ObservableList<WorkoutSet> getExerciseWorkoutSets() {
-    return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
+    return FXCollections
+      .observableArrayList(newWorkoutController.getSelectedExercise().getWorkoutSets());
   }
 
   private ObservableList<WorkoutSet> getExerciseWarmupSets() {
-    return FXCollections.observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
+    return FXCollections
+      .observableArrayList(newWorkoutController.getSelectedExercise().getWarmupSets());
   }
 }

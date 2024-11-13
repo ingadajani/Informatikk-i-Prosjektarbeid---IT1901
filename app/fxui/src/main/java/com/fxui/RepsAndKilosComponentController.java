@@ -31,10 +31,20 @@ public class RepsAndKilosComponentController {
     return removeButton;
   }
 
+  /**
+   * Sets the kilos label.
+
+   * @param kilos amount of kilos.
+   */
   public void setKilosLabel(String kilos) {
     kilosTextField.setText(kilos);
   }
 
+  /**
+   * Sets the reps label.
+
+   * @param reps amount of reps.
+   */
   public void setRepsLabel(String reps) {
     repsTextField.setText(reps);
   }
@@ -47,6 +57,11 @@ public class RepsAndKilosComponentController {
     return repsTextField;
   }
 
+  /**
+   * Sets the set-number.
+
+   * @param number set-number.
+   */
   public void setSetNumber(String number) {
     setNumber.setText(number);
   }

@@ -2,7 +2,7 @@ package com.core.comparators;
 
 import com.core.WorkoutSession;
 import java.io.Serializable;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Comparator;
 
 /**
@@ -30,8 +30,8 @@ public class WorkoutSessionComparator implements Comparator<WorkoutSession>, Ser
       return nameComparison;
     }
 
-    LocalDate date1 = o1.getDate().toLocalDate();
-    LocalDate date2 = o2.getDate().toLocalDate();
+    LocalDateTime date1 = o1.getDate();
+    LocalDateTime date2 = o2.getDate();
 
     // If names are equal, compare dates
     if (date1 == null && date2 == null) {
@@ -43,6 +43,9 @@ public class WorkoutSessionComparator implements Comparator<WorkoutSession>, Ser
     if (date2 == null) {
       return 1;
     }
+
+    System.out.println(date1);
+    System.out.println(date2);
 
     return date1.compareTo(date2);
   }

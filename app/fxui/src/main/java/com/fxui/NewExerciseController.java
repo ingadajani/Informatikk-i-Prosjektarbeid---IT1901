@@ -68,13 +68,18 @@ public class NewExerciseController {
     List<String> exerciseInfo = getExerciseInformation();
 
     Exercise exercise =
-        new Exercise(exerciseInfo.get(0), Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase()),
+        new Exercise(exerciseInfo.get(0), 
+            Enum.valueOf(Purpose.class, exerciseInfo.get(1).toUpperCase()),
             Enum.valueOf(Mechanics.class, exerciseInfo.get(2).toUpperCase()),
             Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase()));
 
     User user = GetUser.getUser();
-    user.addExercise(exercise);
-    UserManagerAccessProvider.getInstance().autoSaveUserManager();
+
+    UserManagerAccess holder = UserManagerAccessProvider.getInstance();
+
+    holder.addExerciseToUser(user, exercise);
+
+    holder.autoSaveUserManager();
 
     if (mainPageController != null) {
       mainPageController.getExerciseDatabaseListView().setItems(getExerciseDatabase());
@@ -96,7 +101,7 @@ public class NewExerciseController {
 
   /**
    * Collects the user data from the GUI and converts to data.
-   * 
+
    * @return exercise information.
    */
   public List<String> getExerciseInformation() {
@@ -107,7 +112,8 @@ public class NewExerciseController {
     ToggleButton buttonGroupTwo = (ToggleButton) group2.getSelectedToggle();
     ToggleButton buttonGroupThree = (ToggleButton) group3.getSelectedToggle();
 
-    if (newExerciseName != null && buttonGroupOne != null && buttonGroupTwo != null && buttonGroupThree != null) {
+    if (newExerciseName != null && buttonGroupOne != null 
+          && buttonGroupTwo != null && buttonGroupThree != null) {
       exerciseData.add(newExerciseName.getText());
       exerciseData.add(buttonGroupOne.getText());
       exerciseData.add(buttonGroupTwo.getText());
@@ -121,7 +127,7 @@ public class NewExerciseController {
 
   /**
    * Method that converts a List to ObservableList. Needed for JavaFX ListView.
-   * 
+
    * @return exercise database.
    */
   private ObservableList<Exercise> getExerciseDatabase() {

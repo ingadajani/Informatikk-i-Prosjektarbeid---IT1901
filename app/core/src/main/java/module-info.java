@@ -6,4 +6,7 @@ module com.core {
   exports com.core;
   exports com.core.enums;
   exports com.json;
+
+  opens com.core to com.fasterxml.jackson.databind;
+
 }

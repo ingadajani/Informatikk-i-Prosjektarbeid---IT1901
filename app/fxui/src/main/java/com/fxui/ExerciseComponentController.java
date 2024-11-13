@@ -30,14 +30,27 @@ public class ExerciseComponentController {
     return removeButton;
   }
 
+  /**
+   * Sets the name label.
+
+   * @param exercise exerciseName.
+   */
   public void setExerciseNameLabel(String exercise) {
     exerciseNameLabel.setText(exercise);
   }
 
+  /**
+   * Sets the muscle label.
+
+   * @param muscle muscle name.
+   */
   public void setTargetMuscleLabel(String muscle) {
     targetMuscleLabel.setText(muscle);
   }
 
+  /**
+   * Makes the removeButton invisible if wanted.
+   */
   public void exerciseListVersion() {
     removeButton.setVisible(false);
   }

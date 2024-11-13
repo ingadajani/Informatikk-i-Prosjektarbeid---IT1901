@@ -4,8 +4,12 @@ import com.core.WorkoutSession;
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 
 /**
  * Class that defines a workout cell.
@@ -32,7 +36,26 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
       }
 
       controller.getRemoveButton().setOnAction(e -> {
-        getListView().getItems().remove(getItem());
+        WorkoutSession workoutSession = getListView().getItems().get(getIndex());
+
+        if (workoutSession != null) {
+          try {
+            FXMLLoader load = new FXMLLoader(getClass().getResource("removeOverlay.fxml"));
+            Parent roo = load.load();
+
+            RemoveOverlayController controller = load.getController();
+            controller.setWorkoutSession(workoutSession);
+            controller.setWorkoutSessionListView((ListView<WorkoutSession>) getListView());
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(roo));
+            stage.show();
+
+          } catch (IOException ex) {
+            ex.printStackTrace();
+          }
+        }
+
       });
 
     } catch (IOException e) {
@@ -52,10 +75,10 @@ public class WorkoutListCell extends ListCell<WorkoutSession> {
       controller.setWorkoutNameLabel(workoutSession.getName());
 
       controller.setDateLabel(
-          workoutSession.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")).toString());
+            workoutSession.getDate().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")).toString());
 
       controller.setHoursAndMinutesLabel(
-          workoutSession.getDate().format(DateTimeFormatter.ofPattern("HH:mm")).toString());
+            workoutSession.getDate().format(DateTimeFormatter.ofPattern("HH:mm")).toString());
 
       setGraphic(root);
     }

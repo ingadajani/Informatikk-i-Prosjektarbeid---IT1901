@@ -54,12 +54,15 @@ public class NewWorkoutController {
 
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-    exerciseListView.setCellFactory(new Callback<ListView<WorkoutSessionExercise>, ListCell<WorkoutSessionExercise>>() {
-      @Override
-      public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
-        return new ExerciseListCell<WorkoutSessionExercise>(false);
-      }
-    });
+    exerciseListView.setCellFactory(
+        new Callback<ListView<WorkoutSessionExercise>, 
+        ListCell<WorkoutSessionExercise>>() {
+
+        @Override
+        public ListCell<WorkoutSessionExercise> call(ListView<WorkoutSessionExercise> listView) {
+          return new ExerciseListCell<WorkoutSessionExercise>(false);
+        }
+      });
 
     exerciseListView.setPlaceholder(new Label("Add a workout!"));
 
@@ -77,11 +80,12 @@ public class NewWorkoutController {
         try {
           FXMLLoader loader = new FXMLLoader(getClass().getResource("exerciseSets.fxml"));
           Parent root = loader.load();
-
+          
           ExerciseSetsController exerciseSetsController = loader.getController();
           exerciseSetsController.setNewWorkoutController(this);
+          exerciseSetsController.setExerciseName(selectedExercise.getExerciseName());
           exerciseSetsController.completeInitialization();
-
+          
           Stage stage = new Stage();
           stage.setScene(new Scene(root));
           stage.initModality(Modality.NONE);
@@ -119,7 +123,7 @@ public class NewWorkoutController {
   }
 
   @FXML
-  void handleCloseButton() {    
+  void handleCloseButton() {
     try {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("closeOverlay.fxml"));
       Parent root = loader.load();
@@ -136,11 +140,11 @@ public class NewWorkoutController {
       e.printStackTrace();
     }
   }
-  
+
 
   /**
    * Adds a exercise to the current workout session.
-   * 
+
    * @param exercise a workout session exercise.
    */
   public void addExerciseToWorkoutSession(WorkoutSessionExercise exercise) {
@@ -154,6 +158,9 @@ public class NewWorkoutController {
     return selectedExercise;
   }
 
+  /**
+   * Refreshes the list view so the user sees updated logic.
+   */
   public void refreshListView() {
     exerciseListView.setItems(getWorkoutSessionExercises());
   }
@@ -173,11 +180,12 @@ public class NewWorkoutController {
 
   /**
    * Converts List to ObservableList.
-   * 
+
    * @return a list of workout session exercises, that javafx understands.
    */
   private ObservableList<WorkoutSessionExercise> getWorkoutSessionExercises() {
     return FXCollections
-        .observableArrayList(UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList());
+        .observableArrayList(
+          UserManagerAccessProvider.getInstance().getCurrentWorkoutSession().getExerciseList());
   }
 }
