@@ -6,7 +6,8 @@ module com.fxui {
   requires javafx.graphics;
   requires java.net.http;
   requires javafx.swing;
-requires com.fasterxml.jackson.datatype.jsr310;
+  requires com.fasterxml.jackson.datatype.jsr310;
+requires com.fasterxml.jackson.databind;
 
 
   opens com.fxui to javafx.fxml, javafx.graphics, org.testfx, org.junit.jupiter.api;
