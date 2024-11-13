@@ -203,7 +203,7 @@
                     <vendor>app</vendor>
                     <destination>target/dist</destination>
                     <module>com.fxui/com.fxui.RepsAndRecordsUi</module>
-                    <runtimeImage>target/todolistfx</runtimeImage>
+                    <runtimeImage>target/repsandrecordsfx</runtimeImage>
                     <javaOptions>
                         <option>-Dfile.encoding=UTF-8</option>
                     </javaOptions>
