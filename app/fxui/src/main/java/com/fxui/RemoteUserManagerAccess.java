@@ -70,6 +70,7 @@ public class RemoteUserManagerAccess implements UserManagerAccess {
         userManager = objectMapper.readValue(response.body(), UserManager.class);
 
       } catch (IOException | InterruptedException e) {
+
         throw new RuntimeException("Failed to fetch UserManager from server", e);
       }
     }
