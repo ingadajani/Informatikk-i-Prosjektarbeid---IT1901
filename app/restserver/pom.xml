@@ -15,7 +15,7 @@
 	<description>REST Server for Reps And Records</description>
 
 	<properties>
-		<java.version>21</java.version>
+		<java.version>17</java.version>
 	</properties>
 
   <profiles>
