@@ -37,14 +37,15 @@ public class WorkoutListController {
   public void initialize() {
     // DENNE KODEBLOKKEN BLE GENERERT VED HJELP AV CHATGPT
 
-    workoutListView.setCellFactory(new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
+    workoutListView.setCellFactory(
+          new Callback<ListView<WorkoutSession>, ListCell<WorkoutSession>>() {
 
-      @Override
-      public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
-        return new WorkoutListCell(false);
-      }
+          @Override
+          public ListCell<WorkoutSession> call(ListView<WorkoutSession> listView) {
+            return new WorkoutListCell(false);
+          }
 
-    });
+        });
 
     workoutListView.setMaxWidth(320);
     workoutListView.setPrefWidth(320);
@@ -77,8 +78,7 @@ public class WorkoutListController {
 
   /**
    * Method that converts a List to ObservableList.
-   * 
-   * 
+
    * @return an observable list containing the user's workout sessions.
    */
   private ObservableList<WorkoutSession> getSessions() {

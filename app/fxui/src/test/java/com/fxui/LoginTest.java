@@ -5,6 +5,7 @@ import com.core.UserManager;
 import com.fxui.util.LoadPage;
 import com.json.AppPersistence;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Optional;
 import javafx.scene.Node;
 import javafx.scene.control.DialogPane;
@@ -14,25 +15,31 @@ import javafx.stage.Stage;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.testfx.assertions.api.Assertions;
+import org.testfx.framework.junit5.ApplicationTest;
 import org.testfx.framework.junit5.Start;
 import org.testfx.service.query.EmptyNodeQueryException;
-import org.testfx.framework.junit5.ApplicationTest;
 
 /**
  * Test class for Login logic.
  */
 public class LoginTest extends ApplicationTest {
 
+  /**
+   * Sets headless settings.
+   */
   @BeforeAll
   public static void setupHeadless() {
     RepsAndRecordsUi.supportHeadless();
   }
 
+  /**
+   * Starts the test environment.
+   */
   @Start
   public void start(final Stage stage) throws Exception {
 
     AppPersistence appPersistence = new AppPersistence();
-    Path testFilePath = Path.of(getClass().getResource("test.json").toURI());
+    Path testFilePath = Paths.get("src/test/resources/com/fxui/test.json");
     appPersistence.setTestFile(testFilePath);
 
     UserManager userManager = appPersistence.loadUserManager();
@@ -43,7 +50,8 @@ public class LoginTest extends ApplicationTest {
 
     mainApp.start(stage);
 
-    Optional<User> user = UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
+    Optional<User> user = 
+        UserManagerAccessProvider.getInstance().getUserManager().getUsers().stream()
         .filter(u -> u.getUsername().equals("tester")).findFirst();
 
     if (user.isPresent()) {
@@ -80,15 +88,18 @@ public class LoginTest extends ApplicationTest {
   void handleCorrectCredentials() {
     clickOn("#usernameTextField").write("Test");
 
-    Assertions.assertThat(lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
+    Assertions.assertThat(
+      lookup("#usernameTextField").queryAs(TextField.class).getText()).isEqualTo("Test");
 
     clickOn("#passwordField").write("Test123!");
 
-    Assertions.assertThat(lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
+    Assertions.assertThat(
+      lookup("#passwordField").queryAs(PasswordField.class).getText()).isEqualTo("Test123!");
 
     clickOn("#loginButton");
 
-    boolean isValid = UserManagerAccessProvider.getInstance().getUserManager().validateUser("Test", "Test123!");
+    boolean isValid = 
+        UserManagerAccessProvider.getInstance().getUserManager().validateUser("Test", "Test123!");
 
     System.out.println("ValidateUser result: " + isValid);
     System.out.println(UserManagerAccessProvider.getInstance().getUserManager());
@@ -123,7 +134,11 @@ public class LoginTest extends ApplicationTest {
         .clickOn("#userNameField").write("tester").clickOn("#passwordField").write("Test123!");
 
     Node thumb =
-        lookup("#newUserPage").lookup(".scroll-bar:vertical").match(node -> node.isVisible()).lookup(".thumb").query();
+        lookup("#newUserPage")
+        .lookup(".scroll-bar:vertical")
+        .match(node -> node.isVisible())
+        .lookup(".thumb").query();
+        
     clickOn(thumb).drag(thumb).dropBy(0, 200);
     sleep(100).clickOn("#confirmPasswordField").write("Test123!");
 

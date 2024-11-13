@@ -139,7 +139,7 @@ public class MainPageController {
   /**
    * Method that converts a list to ObservableList so JavaFX understands how to add and remove from
    * the exercise ListView.
-   * 
+
    * @return a list of exercises, that javafx can understand.
    */
   private ObservableList<Exercise> getExerciseDatabase() {
@@ -149,8 +149,8 @@ public class MainPageController {
   /**
    * Button that opens list of exercises where the user has the option of adding exercise to workout
    * session.
-   * 
-   * @throws IOException
+
+   * @throws IOException if fxml file is not found.
    */
   @FXML
   private void handleAddNewExercise() throws IOException {

@@ -8,9 +8,9 @@ import org.springframework.test.context.ActiveProfiles;
 @ActiveProfiles("test")
 class RestserverIntegrationTest {
 
-    @Test
-    public void testMain() {
-        RestserverApplication.main(new String[]{});
-    }
+  @Test
+  public void testMain() {
+    RestserverApplication.main(new String[] {});
+  }
 
 }

@@ -42,14 +42,18 @@ public class NewWorkoutDataController {
 
     if (workoutMetaData != null) {
       WorkoutSession newWorkoutSession =
-          new WorkoutSession(workoutMetaData.get(0), Enum.valueOf(Type.class, workoutMetaData.get(1)),
-              Enum.valueOf(Intensity.class, workoutMetaData.get(2)), LocalDateTime.now());
+          new WorkoutSession(
+            workoutMetaData.get(0), 
+            Enum.valueOf(Type.class, 
+            workoutMetaData.get(1)),
+            Enum.valueOf(Intensity.class, workoutMetaData.get(2)), LocalDateTime.now());
 
       UserManagerAccessProvider.getInstance().setCurrentWorkoutSession(newWorkoutSession);
 
       LoadPage.loadPage("newWorkout");
     } else {
-      DisplayErrorMessage.showError("Fill in all the data", "Empty Field Error", "One or more fields are empty");
+      DisplayErrorMessage
+        .showError("Fill in all the data", "Empty Field Error", "One or more fields are empty");
     }
   }
 
@@ -60,7 +64,7 @@ public class NewWorkoutDataController {
 
   /**
    * Retrieves the information from the GUI and converts it to data.
-   * 
+
    * @return workout data.
    */
   public List<String> getWorkoutInformation() {
