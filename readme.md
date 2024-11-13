@@ -63,22 +63,22 @@ During the project we have used Scrum practices such as daily standups, sprint p
 
 Before starting implementing code to the project, we created Figma sheets for the different screens we wanted to include in our project. You can see some of the screens we created as inspiration underneath. 
 
-<img src=".docs/images/login.png" width="150"> 
+<img src="images/login.png" width="150"> 
 
-<img src=".docs/images/newUser.png" width="150"> 
+<img src="images/newUser.png" width="150"> 
 
-<img src=".docs/images/mainPage.png" width="150"> 
+<img src="images/mainPage.png" width="150"> 
 
-<img src=".docs/images/newSession.png" width="150"> 
+<img src="images/newSession.png" width="150"> 
 
-<img src=".docs/images/workoutSession.png" width="150"> 
+<img src="images/workoutSession.png" width="150"> 
 
-<img src=".docs/images/addExercise.png" width="150"> 
+<img src="images/addExercise.png" width="150"> 
 
-<img src=".docs/images/newExercise.png" width="150"> 
+<img src="images/newExercise.png" width="150"> 
 
-<img src=".docs/images/exercise.png" width="150"> 
+<img src="images/exercise.png" width="150"> 
 
-<img src=".docs/images/workoutSession2.png" width="150"> 
+<img src="images/workoutSession2.png" width="150"> 
 
-<img src=".docs/images/exitOptions.png" width="150"> 
+<img src="images/exitOptions.png" width="150"> 
