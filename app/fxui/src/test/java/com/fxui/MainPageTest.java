@@ -96,4 +96,11 @@ public class MainPageTest extends ApplicationTest {
     Assertions.assertThat(lookup("#newWorkoutDataPage")).isNotNull();
   }
 
+  @Test
+  void testHandleRepeatWorkoutButton() {
+    clickOn("#repeatWorkoutButton");
+    
+    // Verify that workoutList page is loaded
+    Assertions.assertThat(lookup("#workoutListPage")).isNotNull();
+  }
 }
