@@ -1,14 +1,16 @@
 package com.restserver;
 
-import com.core.Exercise;
-import com.core.User;
-import com.core.UserManager;
-import com.json.AppPersistence;
 import java.io.IOException;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
+
+import com.core.Exercise;
+import com.core.User;
+import com.core.UserManager;
+import com.json.AppPersistence;
 
 /**
  * Spring boot service for users.
@@ -110,6 +112,10 @@ public class UserService {
    * @return the exercise to add.
    */
   public Exercise addExerciseToUser(String username, Exercise exercise) {
+    System.out.println("Users in manager: " + userManager.getUsers().size());
+    userManager.getUsers().forEach(u -> System.out.println("User: " + u.getUsername()));
+    System.out.println("Looking for: " + username);
+    
     User user = 
         userManager.getUsers().stream()
             .filter((u) -> u.getUsername().equals(username))
