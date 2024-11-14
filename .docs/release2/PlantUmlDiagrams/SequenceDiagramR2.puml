@@ -1,4 +1,4 @@
-@startuml SequenceDiagram
+@startuml SequenceDiagramR2
 actor User
 
 participant "UserManager" as UM

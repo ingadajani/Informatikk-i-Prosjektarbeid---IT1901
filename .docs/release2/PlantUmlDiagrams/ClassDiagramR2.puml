@@ -1,4 +1,4 @@
-@startuml
+@startuml ClassDiagramR2
 class User {
     - String username
     - String password
