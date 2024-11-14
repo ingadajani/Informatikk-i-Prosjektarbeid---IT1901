@@ -1,10 +1,10 @@
-REST API Documentation for RemoteUserManagerAccess
+**Reps&Records API**
 
-Base URI
+**Base URI**
 All requests are sent to the base URI:
 http://localhost:8080/
 
-Endpoints
+**Endpoints**
 1. Get UserManager
 - Description: Retrieves the UserManager instance from the server.
 - URI: http://localhost:8080/usermanager
