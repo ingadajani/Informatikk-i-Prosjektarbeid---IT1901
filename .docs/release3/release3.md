@@ -1,6 +1,5 @@
 # Release 3
 
-<<<<<<< HEAD
 During the third release, our main focus has been to enable remote data storage instead of local storage on the client’s computer, using a server-client setup. We also implemented a graph to show the minutes a user has worked out over the last 30 days, aiming to motivate consistent gym attendance and establish healthy routines.
 
 This release emphasized code quality over new features to reduce technical debt. We actively used SpotBugs and Checkstyle to maintain code clarity and catch potential bugs. We also decided to continue using JavaFX rather than switching to another UI framework like React, SwiftUI, or Kotlin. The team concluded it was better to focus on delivering a high-quality, functional application than to spend time learning a new technology.
@@ -59,9 +58,11 @@ We have primarily used MIRO for sprint planning and retrospectives in this proje
 
 Class, Sequence and package diagram for Reps&Records made with PlantUml is shown underneath.
 
+**Class diagram**
 <img src="plantUmlDiagrams/ClassDiagramR3.png" width="600">
 
+**Sequence diagram**
 <img src="plantUmlDiagrams/SequenceDiagramR3.png" width="600">
 
-<img src="images/miroSustainability.png" width="300">
->>>>>>> 120303ebe85f28d3bd05e63e2745b6f7fb782ac3
+**Package diagram**
+<img src="plantUmlDiagrams/PackageDiagram.png" width="600">
