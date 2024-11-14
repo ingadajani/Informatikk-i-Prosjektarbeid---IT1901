@@ -30,6 +30,7 @@ public class DataInitializer implements CommandLineRunner {
     Path filePath = Paths.get(System.getProperty("user.home"), "restserver-users.json");
 
     if (Files.exists(filePath)) {
+      System.out.println("Populating server with data...");
 
       List<String> lines = Files.readAllLines(filePath);
       content = String.join("", lines);

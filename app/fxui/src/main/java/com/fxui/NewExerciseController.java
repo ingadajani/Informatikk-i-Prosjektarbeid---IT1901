@@ -74,8 +74,12 @@ public class NewExerciseController {
             Enum.valueOf(Force.class, exerciseInfo.get(3).toUpperCase()));
 
     User user = GetUser.getUser();
-    user.addExercise(exercise);
-    UserManagerAccessProvider.getInstance().autoSaveUserManager();
+
+    UserManagerAccess holder = UserManagerAccessProvider.getInstance();
+
+    holder.addExerciseToUser(user, exercise);
+
+    holder.autoSaveUserManager();
 
     if (mainPageController != null) {
       mainPageController.getExerciseDatabaseListView().setItems(getExerciseDatabase());
