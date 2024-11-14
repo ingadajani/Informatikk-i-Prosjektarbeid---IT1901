@@ -54,3 +54,7 @@ The navigation bar at the bottom links to the “Exercises” page. Here, users 
 When logging a workout, you can add exercises from the database or create new ones directly within the session, which will then be saved for future use. For each exercise, you can add multiple sets and log repetitions and weight as you go. After completing a workout, a line indicating time spent is added to the homepage graph, and the session becomes available for future repetition. To save the session you clock on "Cancel", and then "Finish and save". Repeated sessions include the same exercises, but sets and repetitions will be blank for new input.
 
 Exercises are organized by attributes like purpose (for example legs or arms), mechanics (compound or isolation), and force type (push or pull), making it easier to select exercises that align with specific workout goals. In future versions of the application, it would be exciting to add a feature that generates complete workout templates, using these attributes to create personalized sessions.
+
+## Documentation
+
+More documentation for the project and development process is to be found in [release1](.docs/release1/release1.md), [release2](.docs/release2/release2.md) and [release3](.docs/release3/release3.md)
