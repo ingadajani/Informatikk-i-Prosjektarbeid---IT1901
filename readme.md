@@ -4,24 +4,41 @@
 
 This project is for group 25 in the course IT1901 fall 2024. The project is an application named **Reps&Records** with a purpose of keeping track of progression of gym sessions.
 
-**How to run this application**
+**How to run the remote application**
 
-To run this application you have to have java and maven installed. After cloning the repository locally to your computer, you have to change to the correct directiory by following this instructions in the terminal: 
+To run this application, please ensure that Java (version 17) and Maven are installed on your system. After cloning the repository to your local machine, run the following commands in your terminal to start the server:
 
 `cd app`
+`mvn clean install -Pheadless` (optional to run with headless)
+`cd restserver`
+`mvn spring-boot:run`
+
+Open a new terminal and open the remote application with following commands:
+`cd app/fxui`
+`mvn -Premoteapp javafx:run`
+
+Now, Reps&Records will open. To view stored data, navigate to [this URL](http://localhost:8080/api/users) in your browser. You’ll see one user, "Testing." When you create a new user in the interface, it will be added to this list.
+
+To view details for a specific user, change the endpoint to api/users/{yourUsername}, which will display your login details and the default exercises associated with all new users. These exercises can also be found under the "Exercises" tab in the app.
+
+If you add or remove exercises within the app, these changes will be updated on both the server and the user interface. New users start with an empty "workoutList." After creating a workout session with exercises, sets, repetitions, and weights, refresh the server page to see the updated data.
+
+You can also repeat a workout session by selecting "Repeat Workout Session" and modifying it as desired. When saved, it will appear as a new workout session linked to your user.
+
+**How to run the local application**
 `mvn clean install`
 `cd app/fxui`
 `mvn javafx:run`
 
 **How to run the tests**
 
-To run the tests for the project, you have to change the directory to app, and then enter the following command in the terminal: 
+When starting the application with `mvn clean install`, the project tests will run automatically. If they don’t, navigate to the app directory and use `mvn test` in the terminal to run them manually.
 
-`mvn test`
+We found that sometimes it’s necessary to run the `mvn clean install` command twice, as the project occasionally doesn’t locate the aggregate report on the first attempt.
 
-## Project setup ##
+## Project setup
 
-** Java Version **
+**Java Version**
 
 This project requires Java version 11 or later.
 
@@ -29,7 +46,7 @@ This project requires Java version 11 or later.
 
 This project uses Maven version 3.9.9 or later.
 
-** Dependencies **
+**Dependencies**
 
 This project requires the following dependencies:
 
@@ -39,24 +56,22 @@ This project requires the following dependencies:
 
 - org.openjfx version 21 for JavaFX
 
-## AI usage ##
+## AI usage
 
-This project is an opportunity to learn how to develop an application from scratch, and we think that it is better to have simple code made by our own, than heavy functionality made with AI. if we still have used artificial intelligence, mainly focused on language models as ChatGPT and Claude, this will be commented in the documentation for the current part of the project. 
+This project is an opportunity to learn how to develop an application from scratch, and we think that it is better to have simple code made by our own, than heavy functionality made with AI. if we still have used artificial intelligence, mainly focused on language models as ChatGPT and Claude, this will be commented in the documentation for the current part of the project.
 
-**This file is describing wished functionality for the completed product, and all of the features will not be completed in the first releases**
+## Functionality
 
-## Functionality ##
+As a [user](app/core/src/main/java/com/core/User.java), you can either create a new account with a name, email, username, and password, or log into an existing account. Upon successful login, you are directed to the Reps&Records homepage. Here, you’ll see a graph showing the time spent on workouts over the last 30 days. Each workout session you log adds a red line on the graph, indicating the minutes tracked for each date.
 
-As a [user](app/core/src/main/java/com/core/User.java) you can create an account with username and password. When using the application, you can create your own [workoutSessions](app/core/src/main/java/com/core/WorkoutSession.java) containing [sets](app/core/src/main/java/com/core/WorkoutSet.java) of [exersices](app/core/src/main/java/com/core/Exercise.java). Here you can track what kind of exercises you have completed, how many repetitions you have done, and how many sets you have in your workout session.
+Underneath the graph, there are two buttons for tracking a new workout session. On the left side you can create a new [workoutSession](app/core/src/main/java/com/core/WorkoutSession.java) of [exersices](app/core/src/main/java/com/core/Exercise.java) containing [sets](app/core/src/main/java/com/core/WorkoutSet.java), and on the right side you can repeat workout sessions you have tracked earlier. 
 
-The exercises is structured to contain a purpose that can be for example legs or arms, depending on what kind of focus you have in the exercise. An exercise also contains mechanics that can be either compound or isolating and a force that can be push or pull. With these attributes connected to the exersices, it is supposed to be easier to choose exercises connected to what kind of purpose you have with your gym sessions. Functionality connected to this is not a part of the MVP.
+The navigation bar at the bottom links to the “Exercises” page. Here, users start with a set of basic exercises but can add or remove exercises freely. You can remove exercises you don´t need, and add own exercises to the database. These exercises can easily be used in the workout sessions. 
 
-Every set is containing an exercise, a number of repetitions and amount of kg (if it is a strenght exersice with external load).
+When logging a workout, you can add exercises from the database or create new ones directly within the session, which will then be saved for future use. For each exercise, you can add multiple sets and log repetitions and weight as you go. After completing a workout, a line indicating time spent is added to the homepage graph, and the session becomes available for future repetition. To save the session you clock on "Cancel", and then "Finish and save". Repeated sessions include the same exercises, but sets and repetitions will be blank for new input.
 
-As a user, you can log in or sign up to the application and then continiously add sets of exersices to a workout session. The login page is the first interface you meet as a user, and this is the figma sheet made for inspiration before implementing the user interface:
+Exercises are organized by attributes like purpose (for example legs or arms), mechanics (compound or isolation), and force type (push or pull), making it easier to select exercises that align with specific workout goals. In future versions of the application, it would be exciting to add a feature that generates complete workout templates, using these attributes to create personalized sessions.
 
-<img src="docs/images/login.png" width="200" height="400"> <img src="docs/images/newUser.png" width="200" height="400">
+## Documentation
 
-When logged in with existing user or signing up with new user, you come to a new page that is supposed to show a graph of the workout sessions you have completed the last month. There will be a navigation tab in the bottom part of the screen, and two buttons. One for adding a new workout session, and another for repeating an existing one. If the user wants to create a new workout session, they will be navigated to a page for that. When creating a new workout you will get options to name the workout, choose kind of workout and intensity. When the workout session is created, there will be a timer that tracks minutes used on the session, and you can add sets of exercises. When adding a new exercise, you make your own database of exercises that can be reused in new workout sessions later. After added or created an exercise, you create a new set. Here you can add sets of the exercise with different number of repetitions and amount of kg added. When the workout session is completed, the user has a complete workout with sets of exercises. If you press the "Avslutt" button, you can choose between exit, or exit and save. Exit is supposed to save your workout, but only as a completed session, and not as a template for later workouts. If you choose exit and save, the session will also be save as a template for later workouts, so you can create your favorite workout sessions and reuse them without creating new sessions for each time attending the gym. "Exit" and "Exit and save" is not that intuitive, and will probably be changed later.
-
-<img src="docs/images/mainPage.png" width="200" height="400"> <img src="docs/images/newSession.png" width="200" height="400"> <img src="docs/images/workoutSession.png" width="200" height="400"> <img src="docs/images/addExercise.png" width="200" height="400"> <img src="docs/images/newExercise.png" width="200" height="400"> <img src="docs/images/workoutSession2.png" width="200" height="400"> <img src="docs/images/exercise.png" width="200" height="400"> <img src="docs/images/exitOptions.png" width="200" height="200">
+More documentation for the project and development process is to be found in [release1](.docs/release1/release1.md), [release2](.docs/release2/release2.md) and [release3](.docs/release3/release3.md)
