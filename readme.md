@@ -40,7 +40,7 @@ We found that sometimes it’s necessary to run the `mvn clean install` command 
 
 **Java Version**
 
-This project requires Java version 11 or later.
+This project requires Java version 17 or later.
 
 **Maven Version**
 
