@@ -37,3 +37,13 @@ In release 2, we also implemented spotbugs and checkstyle to improve the quality
 We have primarily used MIRO for sprint planning and retrospectives in this project, and this release was no exception. During the third release, we also held a workshop on sustainability and project challenges, conducted in MIRO. For each dimension of sustainability, group members spent three minutes reflecting individually before sharing and discussing insights as a group. We repeated this approach for identifying challenges, and the team showed strong alignment on both sustainability aspects and development process challenges. The pictures underneath shows an insight into the process of gaining reflections around the sustainability aspects of the Reps&Records application.
 
 <img src="images/miroSustainability.png" width="300"> <img src="images/miroSocial.png" width="300">
+
+### Diagrams
+
+Class, Sequence and package diagram for Reps&Records made with PlantUml is shown underneath.
+
+<img src="plantUmlDiagrams/ClassDiagramR3.png" width="600">
+
+<img src="plantUmlDiagrams/SequenceDiagramR3.png" width="600">
+
+<img src="images/miroSustainability.png" width="300">
