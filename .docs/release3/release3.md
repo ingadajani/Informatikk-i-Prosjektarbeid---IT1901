@@ -1,14 +1,18 @@
 # Release 3
 
-### RESTful
+### RESTful Architecture
 
-During the third release, our main focus has been to enable remote data storage instead of local storage on the client’s computer, using a server-client setup. The motivation for this is that with remote storage of data connected to the user, you can get the data regardless of what device you use. We have availed ourselves of the RESTful architecture, with REST API and REST server as the most important components. The REST API is a set of rules and conventions for how the client/user interface can interact with the server over HTTP. The REST API specifies the endpints, methods and status codes. For example will the designated endpointapi/users/{name} allow the client to `PUT`, `POST`, `GET` or `DELETE` workout sessions or exercises from the personalized database for the user with given name. 
+For our third release, the focus was on enabling remote data storage via a server-client setup rather than local storage on the user’s device. This change allows users to access their data across multiple devices. The REST API specifies endpoints, methods, and status codes, defining how the client/user interface interacts with the server over HTTP. For instance, the endpoint api/users/{name} allows the client to `PUT`, `POST`, `GET`, or `DELETE` workout sessions or exercises in a personalized database for the user specified by {name}.
 
-The REST server is the server where the REST API is implemented and hosted. This server is responsible for processing requests from the client and returning the correct responses according to the logic defined in the REST API and the corresponding HTTP requests from the client. The responseses are sent back to the client in a JSON format including data and status codes. 
+The REST server hosts the REST API and is responsible for processing client requests and returning appropriate responses according to the API logic and HTTP specifications. Responses are sent back to the client in JSON format, containing both the data and relevant status codes. Below is a diagram illustrating this setup created in lucidchart.
+
+<img src="images/restful.png" width="600">
+
+The format that requests supported is JSON, and an example of a response for a new user can be inspected in app/restserver/src/test/resources/restserver-users-test.json.
 
 ### Postman
 
-To ensure our client and server communicates correctly through the HTTP requests, we have used Postman to check the status codes recieved from the requests. We have tested all of the validated endpoints, and gets the status codes 200 for `GET` and `PUT`, 201 for `POST` and 204 for `DELETE` requests. This indicates that the comminication works successfully.
+To ensure our client and server communicates correctly through the HTTP requests, we have used Postman to check the status codes recieved from the requests. We have tested all of the validated endpoints, and gets the status codes 200 for `GET` and `PUT`, 201 for `POST` and 204 for `DELETE` requests.
 
 ### Frontend choice
 
@@ -24,7 +28,7 @@ The team has maintained the practices introduced earlier in development. We’ve
 
 ### Code quality
 
-Maintaining high code quality has been a priority throughout this release. To support this, we provided more constructive feedback in code reviews and merge requests, helping us not only review each other’s code for quality but also stay updated on small changes that improve readability and structure for further development. We have of course also continued stribing for a high precentage of test coverage. 
+Maintaining high code quality has been a priority throughout this release. To support this, we provided more constructive feedback in code reviews and merge requests, helping us not only review each other’s code for quality but also stay updated on small changes that improve readability and structure for further development. We have of course also continued stribing for a high precentage of test coverage.
 
 In release 2, we also implemented spotbugs and checkstyle to improve the quality. Throughut this release we have focused on removing as much checkstyle violations as possible to make our code more readable due to the google convention.
 

@@ -43,8 +43,6 @@ This project requires the following dependencies:
 
 This project is an opportunity to learn how to develop an application from scratch, and we think that it is better to have simple code made by our own, than heavy functionality made with AI. if we still have used artificial intelligence, mainly focused on language models as ChatGPT and Claude, this will be commented in the documentation for the current part of the project.
 
-**This file is describing wished functionality for the completed product, and all of the features will not be completed in the first releases**
-
 ## Functionality
 
 As a [user](app/core/src/main/java/com/core/User.java), you can either create a new account with a name, email, username, and password, or log into an existing account. Upon successful login, you are directed to the Reps&Records homepage. Here, you’ll see a graph showing the time spent on workouts over the last 30 days. Each workout session you log adds a red line on the graph, indicating the minutes tracked for each date.
@@ -56,29 +54,3 @@ The navigation bar at the bottom links to the “Exercises” page. Here, users 
 When logging a workout, you can add exercises from the database or create new ones directly within the session, which will then be saved for future use. For each exercise, you can add multiple sets and log repetitions and weight as you go. After completing a workout, a line indicating time spent is added to the homepage graph, and the session becomes available for future repetition. To save the session you clock on "Cancel", and then "Finish and save". Repeated sessions include the same exercises, but sets and repetitions will be blank for new input.
 
 Exercises are organized by attributes like purpose (for example legs or arms), mechanics (compound or isolation), and force type (push or pull), making it easier to select exercises that align with specific workout goals. In future versions of the application, it would be exciting to add a feature that generates complete workout templates, using these attributes to create personalized sessions.
-
-## Work habits 
-
-During the project we have used Scrum practices such as daily standups, sprint planning and retrospectives. More information about this process is in the designated release markdown files. 
-
-Before starting implementing code to the project, we created Figma sheets for the different screens we wanted to include in our project. You can see some of the screens we created as inspiration underneath. 
-
-<img src="images/login.png" width="150"> 
-
-<img src="images/newUser.png" width="150"> 
-
-<img src="images/mainPage.png" width="150"> 
-
-<img src="images/newSession.png" width="150"> 
-
-<img src="images/workoutSession.png" width="150"> 
-
-<img src="images/addExercise.png" width="150"> 
-
-<img src="images/newExercise.png" width="150"> 
-
-<img src="images/exercise.png" width="150"> 
-
-<img src="images/workoutSession2.png" width="150"> 
-
-<img src="images/exitOptions.png" width="150"> 
