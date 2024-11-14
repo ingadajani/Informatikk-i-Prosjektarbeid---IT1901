@@ -14,8 +14,7 @@ To run this application, please ensure that Java (version 17) and Maven are inst
 `mvn spring-boot:run`
 
 Open a new terminal and open the remote application with following commands:
-`cd app`
-`cd fxui`
+`cd app/fxui`
 `mvn -Premoteapp javafx:run`
 
 Now, Reps&Records will open. To view stored data, navigate to [this URL](http://localhost:8080/api/users) in your browser. You’ll see one user, "Testing." When you create a new user in the interface, it will be added to this list.
