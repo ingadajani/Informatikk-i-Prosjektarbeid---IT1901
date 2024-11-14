@@ -129,6 +129,17 @@ public class AppPersistenceTest {
   }
 
   @Test
+  public void testDefensiveConstructor() {
+    AppPersistence appPersistence = new AppPersistence();
+
+    appPersistence.setSaveFile("TESTFILEPATH");
+
+    AppPersistence copyPersistence = new AppPersistence(appPersistence);
+
+    assertEquals(appPersistence.getFilePath(), copyPersistence.getFilePath());
+  }
+
+  @Test
   public void testSave() {
 
     // should now not throw any exceptions
