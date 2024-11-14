@@ -1,6 +1,6 @@
 # User stories
 
-This is a collection of our user stories. The two most important user stories is filled in depth here, while the oter user stories in the project is discussed and formulated in sprint planning in MIRO. Our product backlog is collected in prioritized order at the bottom of the page.
+This is a collection of our user stories. The two most important user stories is filled in depth here, while the oter user stories in the project is discussed and formulated in sprint planning in MIRO. Our product backlog is collected in prioritized order at the bottom of the page. For more information about the planning process, check out [release2](.docs/release2/release2.md) 
 
 ## Essential functionality
 
