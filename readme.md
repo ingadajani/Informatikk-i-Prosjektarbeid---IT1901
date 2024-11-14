@@ -6,7 +6,7 @@ This project is for group 25 in the course IT1901 fall 2024. The project is an a
 
 **How to run the remote application**
 
-To run this application you have to have java and maven installed. After cloning the repository locally to your computer, you have to run the following instructions in the terminal to start the server:
+To run this application, please ensure that Java (version 17) and Maven are installed on your system. After cloning the repository to your local machine, run the following commands in your terminal to start the server:
 
 `cd app`
 `mvn clean install -Pheadless` (optional to run with headless)
@@ -18,9 +18,13 @@ Open a new terminal and open the remote application with following commands:
 `cd fxui`
 `mvn -Premoteapp javafx:run`
 
-Now, you will have Reps&Records open. To check out the stored data, you can open [this URL](http://localhost:8080/api/users) in your web browser. You will see that there is one user with name "Testing", and when you create a new user in the user interface, your username will be added to the list.
+Now, Reps&Records will open. To view stored data, navigate to [this URL](http://localhost:8080/api/users) in your browser. You’ll see one user, "Testing." When you create a new user in the interface, it will be added to this list.
 
-If you change the endpint of the base URL to api/users/{yourName}, you will get all your login information as well as all of the exercises in the database that is added to all new users. This is the same exercises as you see under "exercises" in the navigation bar in the application. If you add or remove an exercice in the application, it will both be updated in the user interface and the server. As a new user, you have not completed any workout sessions yet, and the attribute "workoutList" is therefore empty. If you add a new workout session with exercises of associated sets, repititions and kg, it will appear in the server by refreshing the page. If you want to repeat this, or a similar session for a later time, you can click on "Repeat Workout Session" and modify the session as you want to. If you finish and save, this will be saved and appear as a new workout session connected to your user.
+To view details for a specific user, change the endpoint to api/users/{yourUsername}, which will display your login details and the default exercises associated with all new users. These exercises can also be found under the "Exercises" tab in the app.
+
+If you add or remove exercises within the app, these changes will be updated on both the server and the user interface. New users start with an empty "workoutList." After creating a workout session with exercises, sets, repetitions, and weights, refresh the server page to see the updated data.
+
+You can also repeat a workout session by selecting "Repeat Workout Session" and modifying it as desired. When saved, it will appear as a new workout session linked to your user.
 
 **How to run the local application**
 `mvn clean install`
