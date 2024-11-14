@@ -14,6 +14,6 @@ However, the applications' motivational aspect does come with potential downside
 
 From a technical perspective, we have committed to maintaining a clean and well-documented codebase, adhering to common conventions for both code structure and Git practices. We’ve integrated tools like SpotBugs and Checkstyle and thoroughly tested our code to minimize technical debt, facilitate collaboration, future development and bug fixing. Although the application currently uses JavaFX, the flexible codebase allows for easy updates, including a potential migration to native user interface frameworks like React Native, SwiftUI, or Kotlin in the future.
 
-<img src="images/susAD.png" width="600"> 
+<img src="images/sustainabilityDiagram.jpeg" width="600"> 
 
 <img src="images/susADTable.png" width="600"> 
