@@ -5,7 +5,7 @@ All requests are sent to the base URI:
 http://localhost:8080/
 
 **Endpoints**
-1. Get UserManager
+1. getUserManager
 - Description: Retrieves the UserManager instance from the server.
 - URI: http://localhost:8080/usermanager
 - Parameters: none
@@ -17,7 +17,7 @@ http://localhost:8080/
 - Success (200): Returns a JSON representation of UserManager.
 - Failure: Throws an exception if the response cannot be parsed.
 
-2. Get All Usernames
+2. getAllUsernames
 - Description: Retrieves a list of all usernames from the remote server.
 - URI: http://localhost:8080/api/users
 - Parameters: none
@@ -30,7 +30,7 @@ http://localhost:8080/
     ["username","name"]
 - Failure: Throws an exception if there is an error in the HTTP request or response parsing.
 
-3. Get User by Username
+3. getUserByUsername
 - Description: Fetches a specific user by username.
 - URI: http://localhost:8080//api/users/{username}
 - Parameters: String username
@@ -73,7 +73,7 @@ http://localhost:8080/
 - Success (201): Returns the created Exercise object.
 - Failure: Returns an error if the server responds with an unexpected status code.
 
-6. Save UserManager
+6. setUserManager
 - Description: Saves the current UserManager to the server.
 - URI: http://localhost:8080/usermanager
 - Parameters: UserManager userManager
