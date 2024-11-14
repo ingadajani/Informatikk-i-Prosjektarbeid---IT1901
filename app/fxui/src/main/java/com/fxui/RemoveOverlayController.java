@@ -94,4 +94,12 @@ public class RemoveOverlayController {
     Stage stage = (Stage) closeButton.getScene().getWindow();
     stage.close();
   }
+
+  public void setCloseButton(Button closeButton) {
+    this.closeButton = closeButton;
+  }
+
+  public Button getCloseButton() {
+    return closeButton;
+}
 }

@@ -110,6 +110,7 @@ public class RepsAndRecordsUiRemote extends Application {
         userManager = UserManagerAccessProvider.getInstance().getUserManager();
         System.out.println("Loaded user manager from server.");
       } catch (RuntimeException e) {
+        e.printStackTrace();
         System.out.println("Could not load the user manager from the server.");
       }
     }

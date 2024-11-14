@@ -73,6 +73,7 @@ public class NewWorkoutDataTest extends ApplicationTest {
 
   @Test
   void testFilledFields() {
+
     clickOn("#newWorkoutName");
     write("New Test Workout");
 

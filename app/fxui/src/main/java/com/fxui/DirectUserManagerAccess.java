@@ -1,5 +1,6 @@
 package com.fxui;
 
+import com.core.Exercise;
 import com.core.User;
 import com.core.UserManager;
 import com.core.WorkoutSession;
@@ -58,6 +59,26 @@ public class DirectUserManagerAccess implements UserManagerAccess {
 
   public void setCurrentWorkoutSession(WorkoutSession workoutSession) {
     this.currentWorkoutSession = workoutSession;
+  }
+
+  /**
+   * Creates and saves Exercise for User.
+   *
+   * @param user of the user to create exercise for
+   * @param exercise created for user
+   */
+  public void addExerciseToUser(User user, Exercise exercise) {
+    user.addExercise(exercise);
+  }
+
+  /**
+   * Adds a workout session to the given user.
+
+   * @param user user to add session to.
+   * @param workoutSession session to add.
+   */
+  public void addWorkoutSessionToUser(User user, WorkoutSession workoutSession) {
+    user.addSession(workoutSession);
   }
 
   /**
