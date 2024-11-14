@@ -4,20 +4,34 @@
 
 This project is for group 25 in the course IT1901 fall 2024. The project is an application named **Reps&Records** with a purpose of keeping track of progression of gym sessions.
 
-**How to run this application**
+**How to run the remote application**
 
-To run this application you have to have java and maven installed. After cloning the repository locally to your computer, you have to change to the correct directiory by following this instructions in the terminal: 
+To run this application you have to have java and maven installed. After cloning the repository locally to your computer, you have to run the following instructions in the terminal to start the server:
 
 `cd app`
+`mvn clean install -Pheadless` (optional to run with headless)
+`cd restserver`
+`mvn spring-boot:run`
+
+Open a new terminal and open the remote application with following commands:
+`cd app`
+`cd fxui`
+`mvn -Premoteapp javafx:run`
+
+Now, you will have Reps&Records open. To check out the stored data, you can open [this URL](http://localhost:8080/api/users) in your web browser. You will see that there is one user with name "Testing", and when you create a new user in the user interface, your username will be added to the list.
+
+If you change the endpint of the base URL to api/users/{yourName}, you will get all your login information as well as all of the exercises in the database that is added to all new users. This is the same exercises as you see under "exercises" in the navigation bar in the application. If you add or remove an exercice in the application, it will both be updated in the user interface and the server. As a new user, you have not completed any workout sessions yet, and the attribute "workoutList" is therefore empty. If you add a new workout session with exercises of associated sets, repititions and kg, it will appear in the server by refreshing the page. If you want to repeat this, or a similar session for a later time, you can click on "Repeat Workout Session" and modify the session as you want to. If you finish and save, this will be saved and appear as a new workout session connected to your user.
+
+**How to run the local application**
 `mvn clean install`
 `cd app/fxui`
 `mvn javafx:run`
 
 **How to run the tests**
 
-To run the tests for the project, you have to change the directory to app, and then enter the following command in the terminal: 
+When starting the application with `mvn clean install`, the project tests will run automatically. If they don’t, navigate to the app directory and use `mvn test` in the terminal to run them manually.
 
-`mvn test`
+We found that sometimes it’s necessary to run the `mvn clean install` command twice, as the project occasionally doesn’t locate the aggregate report on the first attempt.
 
 ## Project setup
 
