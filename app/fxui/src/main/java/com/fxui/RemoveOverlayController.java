@@ -101,5 +101,5 @@ public class RemoveOverlayController {
 
   public Button getCloseButton() {
     return closeButton;
-}
+  }
 }

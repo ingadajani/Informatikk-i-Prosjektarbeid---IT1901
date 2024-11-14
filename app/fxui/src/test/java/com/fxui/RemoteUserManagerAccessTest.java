@@ -23,6 +23,8 @@ import com.core.enums.Purpose;
 import com.core.enums.Type;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.json.AppPersistence;
+import java.io.OutputStream;
+import java.io.PrintStream;
 import java.net.URI;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -38,10 +40,10 @@ import org.junit.jupiter.api.Test;
  */
 public class RemoteUserManagerAccessTest {
 
-  private WireMockServer mockServer = new WireMockServer(options().port(8080));
+  private WireMockServer mockServer = new WireMockServer(options().port(8089));
 
   private RemoteUserManagerAccess remoteUserManagerAccess;
-  private static final String BASE_URL = "http://localhost:8080";
+  private static final String BASE_URL = "http://localhost:8089";
 
   /**
    * Start server.
@@ -398,66 +400,80 @@ public void testGetAllUsernames() throws Exception {
 
   @Test
   public void testGetUserManagerFailedResponse() {
-      mockServer.stubFor(get(urlEqualTo("/usermanager"))
+    mockServer.stubFor(get(urlEqualTo("/usermanager"))
           .withHeader("Accept", equalTo("application/json"))
           .willReturn(aResponse()
               .withStatus(500)
               .withHeader("Content-Type", "application/json")
           )
-      );
+    );
   
-      RuntimeException exception = assertThrows(RuntimeException.class, 
+    RuntimeException exception = assertThrows(RuntimeException.class, 
           () -> remoteUserManagerAccess.getUserManager());
-      assertEquals("Failed to fetch UserManager from server: HTTP status 500", 
+    assertEquals("Failed to fetch UserManager from server: HTTP status 500", 
           exception.getMessage());
   }
 
   @Test
-public void testNetworkFailureHandling() {
+  public void testNetworkFailureHandling() {
+
+    PrintStream originalErr = System.err;  // Since we are expecting the 
+    System.setErr(new PrintStream(new OutputStream() { // requests to throw out ConnectExceptions
+        @Override                                       // We temporarily disable the error printing
+        public void write(int b) {
+            
+        }
+    }));
+
     // Create a mock server that simulates network failure
-    mockServer.stop(); // Stop the server to simulate network issues
+    try {
+      mockServer.stop(); // Stop the server to simulate network issues
 
-    // Test getUserManager
-    RuntimeException getUserManagerEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.getUserManager());
-    assertEquals("Failed to fetch UserManager from server", getUserManagerEx.getMessage());
+      // Test getUserManager
+      RuntimeException getUserManagerEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.getUserManager());
+      assertEquals("Failed to fetch UserManager from server", getUserManagerEx.getMessage());
 
-    // Test getAllUsernames
-    RuntimeException getAllUsernamesEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.getAllUsernames());
-    assertEquals("Failed to fetch usernames from server", getAllUsernamesEx.getMessage());
+      // Test getAllUsernames
+      RuntimeException getAllUsernamesEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.getAllUsernames());
+      assertEquals("Failed to fetch usernames from server", getAllUsernamesEx.getMessage());
 
-    // Test getUserByUsername
-    RuntimeException getUserByUsernameEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.getUserByUsername("testUser"));
-    assertEquals("Failed to fetch user from server", getUserByUsernameEx.getMessage());
+      // Test getUserByUsername
+      RuntimeException getUserByUsernameEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.getUserByUsername("testUser"));
+      assertEquals("Failed to fetch user from server", getUserByUsernameEx.getMessage());
 
-    // Test setUserManager
-    UserManager testManager = new UserManager();
-    RuntimeException setUserManagerEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.setUserManager(testManager));
-    assertEquals("Failed to save UserManager to server", setUserManagerEx.getMessage());
+      // Test setUserManager
+      UserManager testManager = new UserManager();
+      RuntimeException setUserManagerEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.setUserManager(testManager));
+      assertEquals("Failed to save UserManager to server", setUserManagerEx.getMessage());
 
-    // Test createUser
-    User testUser = new User("test", "pass", "Test User", "test@test.com", new ArrayList<>());
-    RuntimeException createUserEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.createUser(testUser));
-    assertEquals("Failed to create user on server", createUserEx.getMessage());
+      // Test createUser
+      User testUser = new User("test", "pass", "Test User", "test@test.com", new ArrayList<>());
+      RuntimeException createUserEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.createUser(testUser));
+      assertEquals("Failed to create user on server", createUserEx.getMessage());
 
-    // Test addExerciseToUser
-    Exercise testExercise = new Exercise("Test", Purpose.STAMINA, Mechanics.COMPOUND, Force.STATIC);
-    RuntimeException addExerciseEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.addExerciseToUser(testUser, testExercise));
-    assertEquals("Failed to create exercise for user on server", addExerciseEx.getMessage());
+      // Test addExerciseToUser
+      Exercise testExercise = 
+          new Exercise("Test", Purpose.STAMINA, Mechanics.COMPOUND, Force.STATIC);
+      RuntimeException addExerciseEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.addExerciseToUser(testUser, testExercise));
+      assertEquals("Failed to create exercise for user on server", addExerciseEx.getMessage());
 
-    // Test addWorkoutSessionToUser
-    WorkoutSession testSession = new WorkoutSession("Test", Type.STRENGTH, Intensity.HIGH, 
-        LocalDateTime.now());
-    RuntimeException addWorkoutEx = assertThrows(RuntimeException.class, 
-        () -> remoteUserManagerAccess.addWorkoutSessionToUser(testUser, testSession));
-    assertEquals("Failed to create exercise for user on server", addWorkoutEx.getMessage());
+      // Test addWorkoutSessionToUser
+      WorkoutSession testSession = new WorkoutSession("Test", Type.STRENGTH, Intensity.HIGH, 
+          LocalDateTime.now());
+      RuntimeException addWorkoutEx = assertThrows(RuntimeException.class, 
+          () -> remoteUserManagerAccess.addWorkoutSessionToUser(testUser, testSession));
+      assertEquals("Failed to create exercise for user on server", addWorkoutEx.getMessage());
 
-    // Restart the server for other tests
-    mockServer.start();
-}
+      // Restart the server for other tests
+      mockServer.start();
+    } finally {
+      System.setErr(originalErr);
+    }
+  }
 }
