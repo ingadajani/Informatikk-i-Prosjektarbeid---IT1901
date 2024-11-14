@@ -75,3 +75,11 @@ We have also integrated the project with checkstyle, where we use the google sta
 ## Spotbugs
 
 In addition to explicit tests, we have integrated our project with spotbugs to catch bugs and errors before we merge the changes to the project. We want spotbugs to ignore local self-comparisons and if representations or an internal fiels is exposed outside the class to focus on the real bugs in code. These exclusions is represented in the exclusion.xml file under "config".
+
+## Diagrams
+
+Class and sequence diagram made with PlantUML: 
+
+<img src="plantUmlDiagrams/ClassDiagramR2.png" width="600">
+
+<img src="plantUmlDiagrams/SequenceDiagramR2.png" width="600">

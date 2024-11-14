@@ -43,8 +43,6 @@ This project requires the following dependencies:
 
 This project is an opportunity to learn how to develop an application from scratch, and we think that it is better to have simple code made by our own, than heavy functionality made with AI. if we still have used artificial intelligence, mainly focused on language models as ChatGPT and Claude, this will be commented in the documentation for the current part of the project.
 
-**This file is describing wished functionality for the completed product, and all of the features will not be completed in the first releases**
-
 ## Functionality
 
 As a [user](app/core/src/main/java/com/core/User.java), you can either create a new account with a name, email, username, and password, or log into an existing account. Upon successful login, you are directed to the Reps&Records homepage. Here, you’ll see a graph showing the time spent on workouts over the last 30 days. Each workout session you log adds a red line on the graph, indicating the minutes tracked for each date.
@@ -57,28 +55,6 @@ When logging a workout, you can add exercises from the database or create new on
 
 Exercises are organized by attributes like purpose (for example legs or arms), mechanics (compound or isolation), and force type (push or pull), making it easier to select exercises that align with specific workout goals. In future versions of the application, it would be exciting to add a feature that generates complete workout templates, using these attributes to create personalized sessions.
 
-## Work habits 
+## Documentation
 
-During the project we have used Scrum practices such as daily standups, sprint planning and retrospectives. More information about this process is in the designated release markdown files. 
-
-Before starting implementing code to the project, we created Figma sheets for the different screens we wanted to include in our project. You can see some of the screens we created as inspiration underneath. 
-
-<img src="images/login.png" width="150"> 
-
-<img src="images/newUser.png" width="150"> 
-
-<img src="images/mainPage.png" width="150"> 
-
-<img src="images/newSession.png" width="150"> 
-
-<img src="images/workoutSession.png" width="150"> 
-
-<img src="images/addExercise.png" width="150"> 
-
-<img src="images/newExercise.png" width="150"> 
-
-<img src="images/exercise.png" width="150"> 
-
-<img src="images/workoutSession2.png" width="150"> 
-
-<img src="images/exitOptions.png" width="150"> 
+More documentation for the project and development process is to be found in [release1](.docs/release1/release1.md), [release2](.docs/release2/release2.md) and [release3](.docs/release3/release3.md)
