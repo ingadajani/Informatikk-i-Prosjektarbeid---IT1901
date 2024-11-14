@@ -2,8 +2,6 @@
 
 During the third release, our main focus has been to enable remote data storage instead of local storage on the client’s computer, using a server-client setup. We also implemented a graph to show the minutes a user has worked out over the last 30 days, aiming to motivate consistent gym attendance and establish healthy routines.
 
-This release emphasized code quality over new features to reduce technical debt. We actively used SpotBugs and Checkstyle to maintain code clarity and catch potential bugs. We also decided to continue using JavaFX rather than switching to another UI framework like React, SwiftUI, or Kotlin. The team concluded it was better to focus on delivering a high-quality, functional application than to spend time learning a new technology.
-
 ## Team development
 
 The team has maintained the practices introduced earlier in development. We’ve held two meetings each week with daily standups, planned development tasks before coding, and worked to improve Git commit messages by linking them to their respective branches. Additionally, we’ve dedicated more of our weekly meeting time for pair programming. While pair programming requires more time, it significantly increases the learning experience. Pair programming is also a great way to perform code inspecton, that can increase the code quality.
