@@ -13,6 +13,8 @@
 
 ## Inga Haifa Kvernberg Dajani
 
+In this project, I focused on implementing and refining core functionality and user interface elements related to workout session tracking, user interaction, and data visualization. One of my contributions to the first release is Core Module setup, where I created the initial structure and foundational classes in the core module, implementing essential methods and functionality for managing usernames, sessions, session types, exercises, and intensity. This core framework provided the groundwork for further development by the team. For the second release, I worked more on the FXUI Module, where I implemented the option "Repeat Workout" on the main page, so that users can repeat the workouts they have saved. For the third release, I have developed client-side features to allow users to view and update their personal records. Christoffer Paulsen and I have also worked together on the Workout Progression Graph and on methods to add saved workouts to remote storage. These features, combined with additional documentation and refactoring, enhance user engagement and streamline workout management.
+
 ## Mirjam Liodden
 
 My primary focus in this project has been on facilitating agile development and promoting effective teamwork in addition to contribute to the technical development. We believe that development is more than just programming, so I have concentrated on implementing Scrum practices, Git conventions, and organizing workshops to simplify the programming part.
